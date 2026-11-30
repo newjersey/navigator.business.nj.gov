@@ -2,6 +2,7 @@ import type { ConfigType } from "@businessnjgovnavigator/shared/contexts";
 import type { CheckoffStatus } from "@businessnjgovnavigator/shared/license";
 import type { ReactElement } from "react";
 import { Icon } from "@/components/njwds/Icon";
+import type { IconName } from "@/components/njwds/iconNames";
 import { useConfig } from "@/lib/data-hooks/useConfig";
 
 interface Props {
@@ -9,7 +10,7 @@ interface Props {
 }
 
 interface LicenseStatusMetadata {
-  iconName: string;
+  iconName: IconName;
   iconColor: string;
   statusText: string;
   backgroundColor: string;
@@ -42,7 +43,7 @@ const getStatusLookup = (Config: ConfigType): Record<CheckoffStatus, LicenseStat
       backgroundColor: "bg-base-lightest",
     },
     NOT_APPLICABLE: {
-      iconName: "do-not-disturb",
+      iconName: "do_not_disturb",
       iconColor: "text-base",
       statusText: Config.licenseSearchTask.notApplicableStatusText,
       backgroundColor: "bg-base-lightest",

@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 import { Icon } from "@/components/njwds/Icon";
+import type { IconName } from "@/components/njwds/iconNames";
 import { CtaContainer } from "@/components/njwds-extended/cta/CtaContainer";
 import { PrimaryButton, type PrimaryButtonColors } from "@/components/njwds-extended/PrimaryButton";
 import { ActionBarLayout } from "@/components/njwds-layout/ActionBarLayout";
@@ -13,7 +14,7 @@ interface Props {
   buttonColor?: PrimaryButtonColors;
   noBackgroundColor?: boolean;
   alignLeft?: boolean;
-  iconName?: string;
+  iconName?: IconName;
 }
 
 export const SingleCtaLink = (props: Props): ReactElement => {

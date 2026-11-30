@@ -32,6 +32,6 @@ describe("<ChecklistTag />", () => {
   it("renders the Not Applicable tag with the correct text and icon", () => {
     render(<ChecklistTag status="NOT_APPLICABLE" />);
     expect(screen.getByText(Config.licenseSearchTask.notApplicableStatusText)).toBeInTheDocument();
-    expect(screen.getByTestId("do-not-disturb-checklist-tag-icon")).toBeInTheDocument();
+    expect(screen.getByTestId("do_not_disturb-checklist-tag-icon")).toBeInTheDocument();
   });
 });
