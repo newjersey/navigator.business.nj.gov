@@ -14,12 +14,12 @@ import {
 import type { FormationDbaDisplayContent, Task } from "@businessnjgovnavigator/shared/types";
 import type { GetStaticPathsResult, GetStaticPropsResult } from "next";
 import { useRouter } from "next/compat/router";
-import { NextSeo } from "next-seo";
 import { type ReactElement, useMemo } from "react";
 import { Icon } from "@/components/njwds/Icon";
 import { UnStyledButton } from "@/components/njwds-extended/UnStyledButton";
 import { PageSkeleton } from "@/components/njwds-layout/PageSkeleton";
 import { PageCircularIndicator } from "@/components/PageCircularIndicator";
+import { PageSeo } from "@/components/Seo";
 import { TaskPageSwitchComponent } from "@/components/TaskPageSwitchComponent";
 import { TaskSidebarPageLayout } from "@/components/TaskSidebarPageLayout";
 import { HousingMunicipalitiesContext } from "@/contexts/housingMunicipalitiesContext";
@@ -99,7 +99,7 @@ const TaskPage = (props: Props): ReactElement => {
       <HousingMunicipalitiesContext.Provider
         value={{ municipalities: props.housingMunicipalities }}
       >
-        <NextSeo title={getNextSeoTitle(props.task.name)} />
+        <PageSeo title={getNextSeoTitle(props.task.name)} />
         <PageSkeleton showNavBar showSidebar task={props.task}>
           <TaskSidebarPageLayout
             task={props.task}

@@ -257,5 +257,5 @@
   "lint-staged": {
     "*.{js,mjs,cjs,mts,cts,jsx,ts,tsx,css,scss,json,jsonc,yml,yaml,md,html}": "biome check --write --error-on-warnings --no-errors-on-unmatched"
   },
-  "packageManager": "pnpm@12.18.0"
+  "packageManager": "pnpm@12.23.0"
 }

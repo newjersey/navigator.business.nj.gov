@@ -11,7 +11,6 @@ import {
 import type { Filing, TaxFilingMethod } from "@businessnjgovnavigator/shared/types";
 import { Accordion, AccordionDetails, AccordionSummary } from "@mui/material";
 import type { GetStaticPathsResult, GetStaticPropsResult } from "next";
-import { NextSeo } from "next-seo";
 import type { ReactElement } from "react";
 import { ArrowTooltip } from "@/components/ArrowTooltip";
 import { Content, ExternalLink } from "@/components/Content";
@@ -22,6 +21,7 @@ import { SingleCtaLink } from "@/components/njwds-extended/cta/SingleCtaLink";
 import { Heading } from "@/components/njwds-extended/Heading";
 import { Tag } from "@/components/njwds-extended/Tag";
 import { PageSkeleton } from "@/components/njwds-layout/PageSkeleton";
+import { PageSeo } from "@/components/Seo";
 import { TaskSidebarPageLayout } from "@/components/TaskSidebarPageLayout";
 import { useConfig } from "@/lib/data-hooks/useConfig";
 import { useUserData } from "@/lib/data-hooks/useUserData";
@@ -228,7 +228,7 @@ const FilingPage = (props: Props): ReactElement => {
 
   return (
     <>
-      <NextSeo title={getNextSeoTitle(props.filing.name)} />
+      <PageSeo title={getNextSeoTitle(props.filing.name)} />
       <PageSkeleton showNavBar showSidebar hideMiniRoadmap>
         <TaskSidebarPageLayout hideMiniRoadmap={true}>
           <FilingElement filing={props.filing} dueDate={matchingFiling?.dueDate ?? ""} />

@@ -1,13 +1,13 @@
 import { getMergedConfig } from "@businessnjgovnavigator/shared/contexts";
 import { LinearProgress } from "@mui/material";
 import type { GetServerSidePropsResult } from "next";
-import { NextSeo } from "next-seo";
 import { type ReactElement, useCallback, useEffect, useRef, useState } from "react";
 import { MgmtAuth } from "@/components/auth/MgmtAuth";
 import { SingleColumnContainer } from "@/components/njwds/SingleColumnContainer";
 import { Heading } from "@/components/njwds-extended/Heading";
 import { PrimaryButton } from "@/components/njwds-extended/PrimaryButton";
 import { PageSkeleton } from "@/components/njwds-layout/PageSkeleton";
+import { PageSeo } from "@/components/Seo";
 import { getNextSeoTitle } from "@/lib/domain-logic/getNextSeoTitle";
 import type { ContentDeadLink, FoundUrl } from "@/lib/static/admin/deadLinkTypes";
 import { generateDeadLinksCsv } from "@/lib/static/admin/generateDeadLinksCsv";
@@ -313,7 +313,7 @@ ${collectionEntries
 
   return (
     <PageSkeleton>
-      <NextSeo title={getNextSeoTitle(config.pagesMetadata.deadUrlsTitle)} noindex={true} />
+      <PageSeo title={getNextSeoTitle(config.pagesMetadata.deadUrlsTitle)} noindex={true} />
       <main>
         <SingleColumnContainer>
           {isAuthed ? (

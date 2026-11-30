@@ -32,9 +32,6 @@ jest.mock("@/lib/utils/analytics", () => ({
     },
   },
 }));
-jest.mock("next-seo", () => ({
-  NextSeo: (): null => null,
-}));
 jest.mock("@/components/njwds/Icon", () => ({
   Icon: (): null => null,
 }));

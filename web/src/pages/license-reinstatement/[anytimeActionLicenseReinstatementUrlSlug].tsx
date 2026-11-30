@@ -5,9 +5,9 @@ import {
 } from "@businessnjgovnavigator/shared/static";
 import type { AnytimeActionLicenseReinstatement } from "@businessnjgovnavigator/shared/types";
 import type { GetStaticPathsResult, GetStaticPropsResult } from "next";
-import { NextSeo } from "next-seo";
 import type { ReactElement } from "react";
 import { PageSkeleton } from "@/components/njwds-layout/PageSkeleton";
+import { PageSeo } from "@/components/Seo";
 import { TaskSidebarPageLayout } from "@/components/TaskSidebarPageLayout";
 import { AnytimeActionLicenseReinstatementElement } from "@/components/tasks/anytime-action/AnytimeActionLicenseReinstatementElement";
 import { getNextSeoTitle } from "@/lib/domain-logic/getNextSeoTitle";
@@ -19,7 +19,7 @@ interface Props {
 const AnytimeActionLicenseReinstatementPage = (props: Props): ReactElement => {
   return (
     <>
-      <NextSeo title={getNextSeoTitle(props.anytimeActionLicenseReinstatement.name)} />
+      <PageSeo title={getNextSeoTitle(props.anytimeActionLicenseReinstatement.name)} />
       <PageSkeleton showNavBar showSidebar hideMiniRoadmap>
         <TaskSidebarPageLayout hideMiniRoadmap={true}>
           <AnytimeActionLicenseReinstatementElement

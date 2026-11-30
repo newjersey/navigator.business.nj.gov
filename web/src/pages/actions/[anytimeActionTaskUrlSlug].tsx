@@ -5,9 +5,9 @@ import {
 } from "@businessnjgovnavigator/shared/static";
 import type { AnytimeActionTask } from "@businessnjgovnavigator/shared/types";
 import type { GetStaticPathsResult, GetStaticPropsResult } from "next";
-import { NextSeo } from "next-seo";
 import type { ReactElement } from "react";
 import { PageSkeleton } from "@/components/njwds-layout/PageSkeleton";
+import { PageSeo } from "@/components/Seo";
 import { TaskSidebarPageLayout } from "@/components/TaskSidebarPageLayout";
 import { AnytimeActionSwitchComponent } from "@/components/tasks/anytime-action/AnytimeActionSwitchComponent";
 import { getNextSeoTitle } from "@/lib/domain-logic/getNextSeoTitle";
@@ -19,7 +19,7 @@ interface Props {
 const AnytimeActionTaskPage = (props: Props): ReactElement => {
   return (
     <>
-      <NextSeo title={getNextSeoTitle(props.anytimeActionTask.name)} />
+      <PageSeo title={getNextSeoTitle(props.anytimeActionTask.name)} />
       <PageSkeleton showNavBar showSidebar hideMiniRoadmap>
         <TaskSidebarPageLayout hideMiniRoadmap={true}>
           <AnytimeActionSwitchComponent anytimeActionTask={props.anytimeActionTask} />
