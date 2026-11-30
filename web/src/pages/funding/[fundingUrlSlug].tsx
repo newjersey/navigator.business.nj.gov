@@ -7,12 +7,12 @@ import {
 import type { Funding } from "@businessnjgovnavigator/shared/types";
 import { useMediaQuery } from "@mui/material";
 import type { GetStaticPathsResult, GetStaticPropsResult } from "next";
-import { NextSeo } from "next-seo";
 import type { ReactElement } from "react";
 import { Content } from "@/components/Content";
 import { HorizontalLine } from "@/components/HorizontalLine";
 import { SingleCtaLink } from "@/components/njwds-extended/cta/SingleCtaLink";
 import { PageSkeleton } from "@/components/njwds-layout/PageSkeleton";
+import { PageSeo } from "@/components/Seo";
 import { TaskSidebarPageLayout } from "@/components/TaskSidebarPageLayout";
 import { useConfig } from "@/lib/data-hooks/useConfig";
 import { useUserData } from "@/lib/data-hooks/useUserData";
@@ -92,7 +92,7 @@ export const FundingElement = (props: { funding: Funding }): ReactElement => {
 const FundingPage = (props: Props): ReactElement => {
   return (
     <>
-      <NextSeo title={getNextSeoTitle(props.funding.name)} />
+      <PageSeo title={getNextSeoTitle(props.funding.name)} />
       <PageSkeleton showNavBar showSidebar hideMiniRoadmap>
         <TaskSidebarPageLayout hideMiniRoadmap={true}>
           <FundingElement funding={props.funding} />

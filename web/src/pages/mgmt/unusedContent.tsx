@@ -1,12 +1,12 @@
 import { getMergedConfig } from "@businessnjgovnavigator/shared/contexts";
 import type { GetServerSidePropsResult } from "next";
-import { NextSeo } from "next-seo";
 import { type ReactElement, useState } from "react";
 import { MgmtAuth } from "@/components/auth/MgmtAuth";
 import { SingleColumnContainer } from "@/components/njwds/SingleColumnContainer";
 import { Heading } from "@/components/njwds-extended/Heading";
 import { PrimaryButton } from "@/components/njwds-extended/PrimaryButton";
 import { PageSkeleton } from "@/components/njwds-layout/PageSkeleton";
+import { PageSeo } from "@/components/Seo";
 import { getNextSeoTitle } from "@/lib/domain-logic/getNextSeoTitle";
 import { findDeadLicenseTasks, findDeadTasks } from "@/lib/static/admin/findDeadLinks";
 
@@ -96,7 +96,7 @@ const UnusedContent = (props: Props): ReactElement => {
 
   return (
     <PageSkeleton>
-      <NextSeo title={getNextSeoTitle(config.pagesMetadata.deadLinksTitle)} noindex={true} />
+      <PageSeo title={getNextSeoTitle(config.pagesMetadata.deadLinksTitle)} noindex={true} />
       <main>
         <SingleColumnContainer>
           {isAuthed ? (

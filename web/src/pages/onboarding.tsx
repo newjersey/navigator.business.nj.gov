@@ -24,7 +24,6 @@ import type {
 import { useMediaQuery } from "@mui/material";
 import type { GetStaticPropsResult } from "next";
 import { useRouter } from "next/compat/router";
-import { NextSeo } from "next-seo";
 import {
   type ReactElement,
   useCallback,
@@ -41,6 +40,7 @@ import { DevOnlySkipOnboardingButton } from "@/components/onboarding/DevOnlySkip
 import { OnboardingButtonGroup } from "@/components/onboarding/OnboardingButtonGroup";
 import { onboardingFlows as onboardingFlowObject } from "@/components/onboarding/OnboardingFlows";
 import { ReturnToPreviousBusinessBar } from "@/components/onboarding/ReturnToPreviousBusinessBar";
+import { PageSeo } from "@/components/Seo";
 import { CssTransition } from "@/components/transitions/CssTransition";
 import { UserDataErrorAlert } from "@/components/UserDataErrorAlert";
 import { AuthContext } from "@/contexts/authContext";
@@ -574,7 +574,7 @@ const OnboardingPage = (props: Props): ReactElement => {
             onBack,
           }}
         >
-          <NextSeo title={getNextSeoTitle(`${pageTitle}`)} />
+          <PageSeo title={getNextSeoTitle(`${pageTitle}`)} />
           <PageSkeleton
             showNavBar
             previousBusinessId={previousBusiness?.id}
