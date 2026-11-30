@@ -2,7 +2,6 @@ import { type ConfigType, getMergedConfig } from "@businessnjgovnavigator/shared
 import type { GetStaticPaths, GetStaticProps } from "next";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { NextSeo } from "next-seo";
 import type { ReactElement } from "react";
 import { LearnTaskSidebarPageLayout } from "@/components/LearnTaskSidebarPageLayout";
 import { BusinessStructure } from "@/components/learn/BusinessStructure";
@@ -13,6 +12,7 @@ import { OpenAccount } from "@/components/learn/OpenAccount";
 import { RegisterTaxes } from "@/components/learn/RegisterTaxes";
 import { Icon } from "@/components/njwds/Icon";
 import { PageSkeleton } from "@/components/njwds-layout/PageSkeleton";
+import { PageSeo } from "@/components/Seo";
 import { useConfig } from "@/lib/data-hooks/useConfig";
 import { getNextSeoTitle } from "@/lib/domain-logic/getNextSeoTitle";
 import analytics from "@/lib/utils/analytics";
@@ -88,7 +88,7 @@ const LearnTaskPage = (props: Props): ReactElement => {
   };
   return (
     <>
-      <NextSeo title={getNextSeoTitle(props.learnStep.name || "")} />
+      <PageSeo title={getNextSeoTitle(props.learnStep.name || "")} />
       <PageSkeleton showNavBar showSidebar hideMiniRoadmap>
         <LearnTaskSidebarPageLayout
           taskId={props.learnStep.id}

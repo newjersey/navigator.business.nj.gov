@@ -1,12 +1,12 @@
 import { getMergedConfig } from "@businessnjgovnavigator/shared/contexts";
 import { useMediaQuery } from "@mui/material";
 import { useRouter } from "next/compat/router";
-import { NextSeo } from "next-seo";
 import { type ReactElement, useContext, useEffect, useRef, useState } from "react";
 import { LegalMessage } from "@/components/LegalMessage";
 import { Hero } from "@/components/njwds/Hero";
 import { Heading } from "@/components/njwds-extended/Heading";
 import { PageSkeleton } from "@/components/njwds-layout/PageSkeleton";
+import { PageSeo } from "@/components/Seo";
 import { SupportExploreSignUpChatCards } from "@/components/SupportExploreSignUpChatCards";
 import { AuthContext } from "@/contexts/authContext";
 import { IsAuthenticated } from "@/lib/auth/AuthContext";
@@ -141,7 +141,7 @@ const Home = (): ReactElement => {
 
   return (
     <>
-      <NextSeo title={getNextSeoTitle(config.pagesMetadata.homeTitle)} />
+      <PageSeo title={getNextSeoTitle(config.pagesMetadata.homeTitle)} />
       <PageSkeleton showNavBar landingPage>
         <main data-testid="main">
           <Hero />

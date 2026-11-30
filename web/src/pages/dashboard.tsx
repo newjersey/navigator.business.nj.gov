@@ -24,12 +24,12 @@ import type {
 import { useMediaQuery } from "@mui/material";
 import type { GetStaticPropsResult } from "next";
 import { useRouter } from "next/compat/router";
-import { NextSeo } from "next-seo";
 import { type ReactElement, useState } from "react";
 import { Dashboard } from "@/components/dashboard/Dashboard";
 import { DashboardAlerts } from "@/components/dashboard/DashboardAlerts";
 import { PageSkeleton } from "@/components/njwds-layout/PageSkeleton";
 import { PageCircularIndicator } from "@/components/PageCircularIndicator";
+import { PageSeo } from "@/components/Seo";
 import { MunicipalitiesContext } from "@/contexts/municipalitiesContext";
 import * as api from "@/lib/api-client/apiClient";
 import { usePageWithNeedsAccountSnackbar } from "@/lib/auth/usePageWithNeedsAccountSnackbar";
@@ -129,7 +129,7 @@ const DashboardPage = (props: Props): ReactElement => {
 
   return (
     <MunicipalitiesContext.Provider value={{ municipalities: props.municipalities }}>
-      <NextSeo title={getNextSeoTitle(Config.pagesMetadata.dashboardTitle)} />
+      <PageSeo title={getNextSeoTitle(Config.pagesMetadata.dashboardTitle)} />
       <PageSkeleton showNavBar>
         <main id="main">
           <DashboardAlerts />

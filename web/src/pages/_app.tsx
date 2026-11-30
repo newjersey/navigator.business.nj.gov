@@ -13,6 +13,7 @@ import { RegistrationStatusSnackbar } from "@/components/auth/RegistrationStatus
 import { ContextualInfoPanel } from "@/components/ContextualInfoPanel";
 import { RemoveBusinessModal } from "@/components/dashboard/RemoveBusinessModal";
 import { IntercomScript } from "@/components/IntercomScript";
+import { DefaultSeo } from "@/components/Seo";
 import { AuthContext, initialState } from "@/contexts/authContext";
 import { ContextualInfoContext } from "@/contexts/contextualInfoContext";
 import { IntercomContext } from "@/contexts/intercomContext";
@@ -38,7 +39,6 @@ import type { AppProps } from "next/app";
 import { useRouter } from "next/compat/router";
 import Head from "next/head";
 import Script from "next/script";
-import { DefaultSeo } from "next-seo";
 import { type ReactElement, useEffect, useReducer, useState } from "react";
 import { type Cache, SWRConfig } from "swr";
 import "../styles/main.scss";

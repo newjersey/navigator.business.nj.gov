@@ -1,4 +1,3 @@
-import { NextSeo } from "next-seo";
 import { type ReactElement, useContext } from "react";
 import { Content } from "@/components/Content";
 import { SingleColumnContainer } from "@/components/njwds/SingleColumnContainer";
@@ -6,6 +5,7 @@ import { Heading } from "@/components/njwds-extended/Heading";
 import { PrimaryButton } from "@/components/njwds-extended/PrimaryButton";
 import { UnStyledButton } from "@/components/njwds-extended/UnStyledButton";
 import { PageSkeleton } from "@/components/njwds-layout/PageSkeleton";
+import { PageSeo } from "@/components/Seo";
 import { AuthContext } from "@/contexts/authContext";
 import { IsAuthenticated } from "@/lib/auth/AuthContext";
 import { configureAmplify, triggerSignOut } from "@/lib/auth/sessionHelper";
@@ -35,7 +35,7 @@ const LoginSupportPage = (): ReactElement => {
 
   return (
     <>
-      <NextSeo
+      <PageSeo
         title={loginSupport.pageTitle}
         description="Step-by-step guide to help you log in to Business.NJ.gov using your myNewJersey account."
         noindex={true}

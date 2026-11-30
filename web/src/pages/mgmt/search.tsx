@@ -89,12 +89,12 @@ import type {
 } from "@businessnjgovnavigator/shared/types";
 import { TextField } from "@mui/material";
 import type { GetStaticPropsResult } from "next";
-import { NextSeo } from "next-seo";
 import { type ChangeEvent, type KeyboardEvent, type ReactElement, useState } from "react";
 import { MgmtAuth } from "@/components/auth/MgmtAuth";
 import { SingleColumnContainer } from "@/components/njwds/SingleColumnContainer";
 import { Alert } from "@/components/njwds-extended/Alert";
 import { PageSkeleton } from "@/components/njwds-layout/PageSkeleton";
+import { PageSeo } from "@/components/Seo";
 import { MatchCollection } from "@/components/search/MatchCollection";
 import { useConfig } from "@/lib/data-hooks/useConfig";
 import { getNextSeoTitle } from "@/lib/domain-logic/getNextSeoTitle";
@@ -506,7 +506,7 @@ const SearchContentPage = (props: Props): ReactElement => {
 
   return (
     <PageSkeleton>
-      <NextSeo title={getNextSeoTitle("Search")} noindex={true} />
+      <PageSeo title={getNextSeoTitle("Search")} noindex={true} />
       <main>
         <SingleColumnContainer>
           <div className="margin-y-3">

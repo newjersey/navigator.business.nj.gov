@@ -26,7 +26,6 @@ import {
 import deepEqual from "fast-deep-equal/es6/react";
 import type { GetStaticPropsResult } from "next";
 import { useRouter } from "next/compat/router";
-import { NextSeo } from "next-seo";
 import {
   type ReactElement,
   type ReactNode,
@@ -85,6 +84,7 @@ import { ProfileTabHeader } from "@/components/profile/ProfileTabHeader";
 import { ProfileTabNav } from "@/components/profile/ProfileTabNav";
 import { ProfileTabPanel } from "@/components/profile/ProfileTabPanel";
 import { displayAltHomeBasedBusinessDescription } from "@/components/profile/profileDisplayLogicHelpers";
+import { PageSeo } from "@/components/Seo";
 import { TaxDisclaimer } from "@/components/TaxDisclaimer";
 import { UserDataErrorAlert } from "@/components/UserDataErrorAlert";
 import { AddressContext } from "@/contexts/addressContext";
@@ -1132,7 +1132,7 @@ const ProfilePage = (props: Props): ReactElement => {
               setAddressData,
             }}
           >
-            <NextSeo title={getNextSeoTitle(config.pagesMetadata.profileTitle)} />
+            <PageSeo title={getNextSeoTitle(config.pagesMetadata.profileTitle)} />
             <PageSkeleton showNavBar showSidebar hideMiniRoadmap>
               <main id="main" data-testid={"main"}>
                 <div className="padding-top-0 padding-x-2 desktop:padding-top-3 desktop:padding-x-0">
