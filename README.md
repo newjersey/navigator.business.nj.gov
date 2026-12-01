@@ -142,6 +142,8 @@ Before you can run locally, you will need to:
      ```
   - _Note: The application does not need a venv. This step is only required to
     run Python helper scripts._
+  - After `.python-version` changes, run `uv sync` to recreate an existing
+    virtual environment with the pinned Python version.
   - To **update uv** itself: `uv self update`
   - To **upgrade all locked dependencies** to their latest compatible versions:
     `uv lock --upgrade`
