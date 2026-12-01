@@ -61,6 +61,14 @@
   "rebaseWhen": "behind-base-branch",
 
   "packageRules": [
+    // Python compatibility is a support policy; .python-version selects the
+    // development interpreter independently.
+    {
+      "matchManagers": ["pep621"],
+      "matchDepTypes": ["requires-python"],
+      "enabled": false
+    },
+
     // Major GitHub Actions bumps are breaking-ish: label + require manual merge.
     {
       "matchManagers": ["github-actions"],
