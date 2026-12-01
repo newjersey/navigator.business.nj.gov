@@ -211,6 +211,15 @@ export class IamStack extends Stack {
       sid: "InvokeMessagingServiceLambda",
     });
 
+    const employerRatesInvokePolicy = new iam.PolicyStatement({
+      effect: iam.Effect.ALLOW,
+      actions: ["lambda:InvokeFunction"],
+      resources: [
+        `arn:aws:lambda:${this.region}:*:function:${this.serviceName}-${props.stage}-employerRates`,
+      ],
+      sid: "InvokeEmployerRatesLambda",
+    });
+
     const secretsManagerPolicy = new iam.PolicyStatement({
       effect: iam.Effect.ALLOW,
       sid: "SecretsManagerGetSecretValue",
@@ -311,6 +320,7 @@ export class IamStack extends Stack {
       s3ReadPolicy,
       kmsEncryptPolicy,
       messagingServiceInvokePolicy,
+      employerRatesInvokePolicy,
       sendEmailPolicy,
     ];
 
