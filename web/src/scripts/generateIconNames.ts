@@ -1,5 +1,5 @@
 // Regenerates src/components/njwds/iconNames.ts from the installed @newjersey/njwds sprite.
-// Run after upgrading @newjersey/njwds; iconNames.test.ts fails until you do.
+// Run after upgrading @newjersey/njwds; njwdsIconSprite.test.ts fails until you do.
 import fs from "node:fs";
 import {
   ICON_NAMES_MODULE_PATH,
