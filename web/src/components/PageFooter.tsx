@@ -15,7 +15,7 @@ export const PageFooter = (): ReactElement => {
           isLargeScreen ? "flex flex-align-center fjb" : ""
         } margin-x-auto padding-y-4 grid-container-widescreen desktop:padding-x-7`}
       >
-        <section aria-label="New Jersey Office of Innovation information and services">
+        <section aria-label="New Jersey Innovation Authority information and services">
           <ul
             className={`${
               isLargeScreen ? "flex" : "flex flex-column flex-align-center"
@@ -59,13 +59,13 @@ export const PageFooter = (): ReactElement => {
                   className="text-white"
                   target="_blank"
                   rel="noreferrer noopener"
-                  aria-label={Config.footer.madeWithLoveByTheOfficeOfInnovationAriaLabel}
+                  aria-label={Config.footer.madeWithLoveByTheNJInnovationAuthorityAriaLabel}
                 >
                   {Config.footer.madeWithText}
                   &nbsp;
                   <Icon className="text-accent-hot" iconName="favorite" />
                   &nbsp;
-                  {Config.footer.byTheOfficeOfInnovationText}
+                  {Config.footer.byTheNJInnovationAuthorityText}
                 </a>
               </div>
             </li>

@@ -1,3 +1,20 @@
+# [2026.29.0](https://github.com/newjersey/navigator.business.nj.gov/compare/v2026.28.3...v2026.29.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* [AB#18085](https://dev.azure.com/NJInnovation/BizX/_workitems/edit/18085) render Icon sprite reference as a React element ([7c98447](https://github.com/newjersey/navigator.business.nj.gov/commit/7c98447af14d97dd5a17cad98c4d4a235c7356a7))
+* [AB#18088](https://dev.azure.com/NJInnovation/BizX/_workitems/edit/18088) home redirect to learn pages instead of dashboard ([6a39ae6](https://github.com/newjersey/navigator.business.nj.gov/commit/6a39ae66d43bc3cfa43290b5cb980402fc63cb7c))
+* align Docker's pnpm version with the one specified in package.json ([95e8a91](https://github.com/newjersey/navigator.business.nj.gov/commit/95e8a917a4d1e35a28af2ca7d2a6035f4bcd893b))
+* **deps:** update dependency next to v16.4.6 ([d3a209a](https://github.com/newjersey/navigator.business.nj.gov/commit/d3a209ad04d04936391d3c687c3f1527810cd93a))
+* **deps:** update dependency next to v16.4.6 ([d2d1fd4](https://github.com/newjersey/navigator.business.nj.gov/commit/d2d1fd4d7b3db60d36884e3cb6f464b15819a99e))
+* **deps:** update jest ([4712566](https://github.com/newjersey/navigator.business.nj.gov/commit/47125665dbe036f2e8c9ae6ac5beec66c3884a2a))
+
+
+### Features
+
+* replayable cryptographically secure randomization for tests ([55e8330](https://github.com/newjersey/navigator.business.nj.gov/commit/55e8330c0d2985b672b069ebe7b69263e2dda3a2))
+
 ## [2026.28.3](https://github.com/newjersey/navigator.business.nj.gov/compare/v2026.28.2...v2026.28.3) (2026-11-20)
 
 
