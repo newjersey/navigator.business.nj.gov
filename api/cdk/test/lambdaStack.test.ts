@@ -50,7 +50,7 @@ describe("LambdaStack", () => {
     expect(() => {
       template.hasResourceProperties("AWS::Lambda::Function", {
         FunctionName: Match.stringLikeRegexp("businessnjgov-api-v2-local-express"),
-        Runtime: "nodejs22.x",
+        Runtime: "nodejs26.x",
         Environment: {
           Variables: Match.objectLike({
             ADMIN_PASSWORD: Match.anyValue(),
@@ -68,7 +68,7 @@ describe("LambdaStack", () => {
     expect(() => {
       template.hasResourceProperties("AWS::Lambda::Function", {
         FunctionName: Match.stringLikeRegexp("businessnjgov-api-v2-local-migrateUsersVersion"),
-        Runtime: "nodejs22.x",
+        Runtime: "nodejs26.x",
         Timeout: 240,
         Environment: {
           Variables: Match.objectLike({
@@ -87,7 +87,7 @@ describe("LambdaStack", () => {
     expect(() => {
       template.hasResourceProperties("AWS::Lambda::Function", {
         FunctionName: Match.stringLikeRegexp("businessnjgov-api-v2-local-updateExternalStatus"),
-        Runtime: "nodejs22.x",
+        Runtime: "nodejs26.x",
         Environment: {
           Variables: Match.objectLike({
             USERS_TABLE: "users-table-local",
@@ -102,7 +102,7 @@ describe("LambdaStack", () => {
     expect(() => {
       template.hasResourceProperties("AWS::Lambda::Function", {
         FunctionName: Match.stringLikeRegexp("businessnjgov-api-v2-local-healthCheck"),
-        Runtime: "nodejs22.x",
+        Runtime: "nodejs26.x",
         Environment: {
           Variables: Match.objectLike({
             STAGE: "local",
@@ -119,7 +119,7 @@ describe("LambdaStack", () => {
         FunctionName: Match.stringLikeRegexp(
           "businessnjgov-api-v2-local-updateKillSwitchParameter",
         ),
-        Runtime: "nodejs22.x",
+        Runtime: "nodejs26.x",
         Environment: {
           Variables: Match.objectLike({
             STAGE: "local",

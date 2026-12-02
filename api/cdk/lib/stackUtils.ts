@@ -61,7 +61,7 @@ export function createLambda(stack: Stack, props: LambdaFunctionProps): NodejsFu
 
   return new NodejsFunction(stack, props.id, {
     functionName: props.functionName,
-    runtime: props.runtime ?? Runtime.NODEJS_22_X,
+    runtime: props.runtime ?? Runtime.NODEJS_26_X,
     depsLockFilePath: path.join(__dirname, "../../../pnpm-lock.yaml"),
     entry: props.entry,
     handler: props.handler,
