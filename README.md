@@ -50,7 +50,7 @@ extension.
 
 ### Software requirements
 
-- [Node.js 24 "Krypton" LTS](https://nodejs.org/en/download/) (We recommend
+- [Node.js 26 "Lithium" LTS](https://nodejs.org/en/download/) (We recommend
   using [nvm](https://github.com/nvm-sh/nvm#readme) for managing Node.js
   versions.)
 - [Docker CLI](https://www.docker.com/) — required for running containers

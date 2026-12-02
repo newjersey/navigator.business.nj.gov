@@ -1,4 +1,4 @@
-FROM cimg/node:24.22.2-browsers
+FROM cimg/node:26.14.0-browsers
 
 USER root
 

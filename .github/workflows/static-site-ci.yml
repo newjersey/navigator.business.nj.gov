@@ -8,6 +8,7 @@ on:
       - "package.json"
       - "pnpm-workspace.yaml"
       - "pnpm-lock.yaml"
+      - ".nvmrc"
       - ".github/workflows/static-site-ci.yml"
   push:
     branches:
@@ -18,6 +19,7 @@ on:
       - "package.json"
       - "pnpm-workspace.yaml"
       - "pnpm-lock.yaml"
+      - ".nvmrc"
       - ".github/workflows/static-site-ci.yml"
   workflow_dispatch:
 
