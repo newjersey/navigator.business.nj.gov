@@ -277,7 +277,7 @@ describe("ApiStack", () => {
     });
     template.hasResourceProperties("AWS::Lambda::Function", {
       FunctionName: `${API_SERVICE_NAME}-dev-apiGatewayLoadBalancerProxy`,
-      Runtime: "nodejs22.x",
+      Runtime: "nodejs26.x",
       Environment: {
         Variables: Match.objectLike({
           API_GATEWAY_PROXY_BASE_URL: Match.anyValue(),

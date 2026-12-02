@@ -429,7 +429,7 @@ export class ApiStack extends Stack {
       functionName: `${API_SERVICE_NAME}-${stage}-apiGatewayLoadBalancerProxy`,
       entry: path.join(__dirname, "../../src/functions/apiGatewayLoadBalancerProxy/app.ts"),
       handler: "handler",
-      runtime: Runtime.NODEJS_22_X,
+      runtime: Runtime.NODEJS_26_X,
       timeout: Duration.seconds(API_LOAD_BALANCER_PROXY_TIMEOUT_SECONDS),
       environment: {
         API_GATEWAY_PROXY_BASE_URL: this.restApi.url,
