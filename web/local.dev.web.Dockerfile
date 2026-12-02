@@ -1,4 +1,4 @@
-FROM node:22-bullseye AS base
+FROM node:26-bookworm AS base
 
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME/bin:$PATH"
