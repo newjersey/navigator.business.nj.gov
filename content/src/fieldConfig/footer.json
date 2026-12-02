@@ -2,7 +2,7 @@
   "footer": {
     "creditLinkText": "Open Source",
     "facebookLink": "https://www.facebook.com/BusinessNJgov",
-    "madeWithLoveByTheOfficeOfInnovationAriaLabel": "Made with love by the Office of Innovation",
+    "madeWithLoveByTheNJInnovationAuthorityAriaLabel": "Made with love by the New Jersey Innovation Authority",
     "creditText": " Powered by ",
     "madeWithText": "Made with",
     "linkOne": "https://business.nj.gov/privacy-policy",
@@ -13,6 +13,6 @@
     "linkOneText": "Terms & Privacy Policy",
     "gitHubLink": "https://github.com/newjersey",
     "linkTwoText": "Sign Up For Our Newsletter",
-    "byTheOfficeOfInnovationText": "by the Office of Innovation"
+    "byTheNJInnovationAuthorityText": "by the New Jersey Innovation Authority"
   }
 }

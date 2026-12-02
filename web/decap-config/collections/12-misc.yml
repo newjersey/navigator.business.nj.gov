@@ -616,13 +616,13 @@ collections:
               - { label: Link Two, name: linkTwo, widget: string }
               - { label: Made With Text, name: madeWithText, widget: string }
               - {
-                  label: By The Office of Innovation Text,
-                  name: byTheOfficeOfInnovationText,
+                  label: By The New Jersey Innovation Authority Text,
+                  name: byTheNJInnovationAuthorityText,
                   widget: string,
                 }
               - {
-                  label: Made With Love By The Office of Innovation Aria Label,
-                  name: madeWithLoveByTheOfficeOfInnovationAriaLabel,
+                  label: Made With Love By The New Jersey Innovation Authority Aria Label,
+                  name: madeWithLoveByTheNJInnovationAuthorityAriaLabel,
                   widget: string,
                 }
               - { label: Office Link, name: officeLink, widget: string }

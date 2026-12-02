@@ -32,7 +32,7 @@ main-text-3: |-
   We've rebuilt this site more than once. An early version ran on Drupal. We no longer maintain it, but it's still available in the [business-website repository](https://github.com/newjersey/business-website). The next version ran on Webflow. Its content became the content on this site today. This site no longer depends on either one. All current code and content live in the [navigator.business.nj.gov repository](https://github.com/newjersey/navigator.business.nj.gov).
 heading-4: Contact Us
 main-text-4: |-
-  We want to hear from you. Email the New Jersey Office of Innovation team at [team@innovation.nj.gov](mailto:team@innovation.nj.gov).
+  We want to hear from you. Email the New Jersey Innovation Authority team at [team@innovation.nj.gov](mailto:team@innovation.nj.gov).
 
   Do you have a bug report, reuse question, or new idea? Open an issue in [our GitHub repository](https://github.com/newjersey/navigator.business.nj.gov/issues).
 
