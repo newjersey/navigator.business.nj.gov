@@ -7,6 +7,7 @@ import { CertificationsAndFundingNonEssentialQuestions } from "@/components/data
 import { IndustryBasedNonEssentialQuestionsSection } from "@/components/data-fields/non-essential-questions/IndustryBasedNonEssentialQuestionsSection";
 import { LocationBasedNonEssentialQuestions } from "@/components/data-fields/non-essential-questions/LocationBasedNonEssentialQuestions";
 import { Icon } from "@/components/njwds/Icon";
+import type { IconName } from "@/components/njwds/iconNames";
 import { Heading } from "@/components/njwds-extended/Heading";
 import { ProfileErrorAlert } from "@/components/profile/ProfileErrorAlert";
 import { ProfileField } from "@/components/profile/ProfileField";
@@ -24,7 +25,7 @@ interface Props {
 }
 
 interface AccordionHeaderProps {
-  icon: string;
+  icon: IconName;
   headerText: string;
   description: string;
   hideExpandIcon?: boolean;

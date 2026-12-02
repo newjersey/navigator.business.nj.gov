@@ -9,6 +9,7 @@ import { Box } from "@mui/material";
 import type { ReactElement } from "react";
 import { HorizontalLine } from "@/components/HorizontalLine";
 import { Icon } from "@/components/njwds/Icon";
+import type { IconName } from "@/components/njwds/iconNames";
 import { UnStyledButton } from "@/components/njwds-extended/UnStyledButton";
 import { UserDataErrorAlert } from "@/components/UserDataErrorAlert";
 import { useConfig } from "@/lib/data-hooks/useConfig";
@@ -24,7 +25,7 @@ interface Props {
 type CardDisplayDetails = {
   headerColor: string;
   bodyColor: string;
-  icon: string;
+  icon: IconName | undefined;
   iconTextColor: string;
 };
 
@@ -55,7 +56,7 @@ export const ElevatorRegistrationStatusSummary = (props: Props): ReactElement =>
         return {
           headerColor: "bg-info-dark",
           bodyColor: "bg-info-extra-light",
-          icon: "",
+          icon: undefined,
           iconTextColor: "",
         };
     }
@@ -99,7 +100,9 @@ export const ElevatorRegistrationStatusSummary = (props: Props): ReactElement =>
         default:
           return (
             <>
-              <Icon className={`inline-icon ${details.iconTextColor}`} iconName={details.icon} />
+              {details.icon && (
+                <Icon className={`inline-icon ${details.iconTextColor}`} iconName={details.icon} />
+              )}
             </>
           );
       }

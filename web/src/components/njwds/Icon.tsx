@@ -1,7 +1,8 @@
 import type { ReactElement } from "react";
+import type { IconName } from "@/components/njwds/iconNames";
 
 interface Props {
-  iconName: string;
+  iconName: IconName;
   className?: string;
   label?: string;
   "data-testid"?: string;
