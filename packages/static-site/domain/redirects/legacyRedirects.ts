@@ -187,6 +187,10 @@ const ONE_OFF_RULES: readonly InternalRule[] = [
     source: "/pages/transferring-or-exiting-your-business",
     destination: "/pages/closing-your-business",
   },
+  {
+    source: "/license-and-copyright-notice",
+    destination: "/our-software-and-reuse",
+  },
   // The reuse page is a standalone route, not a /pages/[slug] page, but the slug
   // still resolves under that route (dynamicParams), so send it to the canonical URL.
   {
