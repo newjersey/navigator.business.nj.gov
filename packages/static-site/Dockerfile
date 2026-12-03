@@ -1,4 +1,4 @@
-FROM node:24-alpine AS base
+FROM node:26-alpine AS base
 
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME/bin:$PATH"
@@ -50,7 +50,7 @@ ENV NEXT_PUBLIC_HOUSING_DEVELOPER_RESOURCES_ENABLED=$NEXT_PUBLIC_HOUSING_DEVELOP
 ENV NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL
 RUN pnpm --dir packages/static-site run build
 
-FROM node:24-alpine AS runner
+FROM node:26-alpine AS runner
 WORKDIR /app
 
 LABEL org.opencontainers.image.title="Business.NJ.gov static site"
