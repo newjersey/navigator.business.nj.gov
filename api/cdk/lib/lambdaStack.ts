@@ -128,6 +128,15 @@ export class LambdaStack extends Stack {
     const dolEmployerRatesSecretId = process.env.DOL_EMPLOYER_RATES_SECRET_ID || "";
     const isDolEmployerRatesEnabled = dolEmployerRatesSecretId !== "";
     const employerRatesFunctionName = `${this.serviceName}-${props.stage}-employerRates`;
+
+    // Setting the secret deploys the Lambda; express only switches to it once
+    // USE_DCA_LICENSE_STATUS_LAMBDA is "true", so the DB login can be proven by invoking the Lambda
+    // directly while users stay on Boomi.
+    const dcaLicenseStatusSecretId = process.env.DCA_LICENSE_STATUS_SECRET_ID || "";
+    const isDcaLicenseStatusLambdaDeployed = dcaLicenseStatusSecretId !== "";
+    const isDcaLicenseStatusLambdaUsed =
+      isDcaLicenseStatusLambdaDeployed && process.env.USE_DCA_LICENSE_STATUS_LAMBDA === "true";
+    const dcaLicenseStatusFunctionName = `${this.serviceName}-${props.stage}-dcaLicenseStatus`;
     const xrayRegistrationStatusBaseUrl = process.env.XRAY_REGISTRATION_STATUS_BASE_URL || "";
     const businessNameBaseUrl = process.env.BUSINESS_NAME_BASE_URL || "";
     const useWireMockForFormationAndBusinessSearch =
@@ -242,6 +251,9 @@ export class LambdaStack extends Stack {
         LICENSE_STATUS_BASE_URL: licenseStatusBaseUrl,
         DOL_EMPLOYER_RATES_FUNCTION_NAME: isDolEmployerRatesEnabled
           ? employerRatesFunctionName
+          : "",
+        DCA_LICENSE_STATUS_FUNCTION_NAME: isDcaLicenseStatusLambdaUsed
+          ? dcaLicenseStatusFunctionName
           : "",
         XRAY_REGISTRATION_STATUS_BASE_URL: xrayRegistrationStatusBaseUrl,
         USE_WIREMOCK_FOR_FORMATION_AND_BUSINESS_SEARCH: useWireMockForFormationAndBusinessSearch,
@@ -459,28 +471,12 @@ export class LambdaStack extends Stack {
     });
     props.messagesBucket.grantWrite(this.lambdas.messagingService);
 
-    if (isDolEmployerRatesEnabled) {
-      const oracleClientLayerPath = path.join(__dirname, "../assets/oracle-client-layer");
-      const oracleClientLayer = new LayerVersion(
-        this,
-        `${this.serviceName}-${props.stage}-oracleClientLayer`,
-        {
-          code: Code.fromAsset(oracleClientLayerPath, {
-            bundling: {
-              image: DockerImage.fromBuild(oracleClientLayerPath, { platform: "linux/amd64" }),
-              platform: "linux/amd64",
-              // Zipped in the container with -y so the libclntsh.so symlink is kept; CDK would
-              // otherwise follow it and ship a second 80 MB copy of the library.
-              command: ["bash", "-c", "cd /opt/layer && zip -qry /asset-output/layer.zip ."],
-              outputType: BundlingOutput.ARCHIVED,
-            },
-          }),
-          compatibleRuntimes: [Runtime.NODEJS_22_X],
-          compatibleArchitectures: [Architecture.X86_64],
-          description: "Oracle Instant Client 19 and node-oracledb for the employerRates Lambda",
-        },
-      );
+    const oracleClientLayer =
+      isDolEmployerRatesEnabled || isDcaLicenseStatusLambdaDeployed
+        ? createOracleClientLayer(this, `${this.serviceName}-${props.stage}-oracleClientLayer`)
+        : undefined;
 
+    if (isDolEmployerRatesEnabled && oracleClientLayer) {
       this.lambdas.employerRates = createLambda(this, {
         role: props.lambdaRole,
         id: employerRatesFunctionName,
@@ -502,6 +498,28 @@ export class LambdaStack extends Stack {
       });
     }
 
+    if (isDcaLicenseStatusLambdaDeployed && oracleClientLayer) {
+      this.lambdas.dcaLicenseStatus = createLambda(this, {
+        role: props.lambdaRole,
+        id: dcaLicenseStatusFunctionName,
+        stage: props.stage,
+        functionName: dcaLicenseStatusFunctionName,
+        entry: path.join(__dirname, "../../src/functions/dcaLicenseStatus/app.ts"),
+        handler: "handler",
+        runtime: Runtime.NODEJS_22_X,
+        timeout: Duration.seconds(15),
+        memorySize: 256,
+        layers: [oracleClientLayer],
+        bundling: {
+          externalModules: ["oracledb"],
+        },
+        ...vpcProps,
+        environment: {
+          DCA_LICENSE_STATUS_SECRET_ID: dcaLicenseStatusSecretId,
+        },
+      });
+    }
+
     props.migrationLambdaTopic.addSubscription(
       new subs.LambdaSubscription(this.lambdas.updateKillSwitchParameter),
     );
@@ -519,4 +537,23 @@ export class LambdaStack extends Stack {
       exportLambdaArn(this, this.lambdas.githubOauth2, "GithubOauth2", props.stage);
     }
   }
+}
+
+function createOracleClientLayer(stack: Stack, id: string): LayerVersion {
+  const oracleClientLayerPath = path.join(__dirname, "../assets/oracle-client-layer");
+  return new LayerVersion(stack, id, {
+    code: Code.fromAsset(oracleClientLayerPath, {
+      bundling: {
+        image: DockerImage.fromBuild(oracleClientLayerPath, { platform: "linux/amd64" }),
+        platform: "linux/amd64",
+        // Zipped in the container with -y so the libclntsh.so symlink is kept; CDK would
+        // otherwise follow it and ship a second 80 MB copy of the library.
+        command: ["bash", "-c", "cd /opt/layer && zip -qry /asset-output/layer.zip ."],
+        outputType: BundlingOutput.ARCHIVED,
+      },
+    }),
+    compatibleRuntimes: [Runtime.NODEJS_22_X],
+    compatibleArchitectures: [Architecture.X86_64],
+    description: "Oracle Instant Client 19 and node-oracledb for Lambdas that query Oracle",
+  });
 }

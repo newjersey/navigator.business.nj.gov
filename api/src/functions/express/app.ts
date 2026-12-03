@@ -26,6 +26,7 @@ import { AWSCryptoFactory } from "@client/AwsCryptoFactory";
 import { AwsMessagingServiceClient } from "@client/AwsMessagingServiceClient";
 import { CigaretteLicenseEmailClient } from "@client/CigaretteLicenseEmailClient";
 import { CrtkEmailClient } from "@client/CrtkEmailClient";
+import { DcaLicenseStatusClient } from "@client/DcaLicenseStatusClient";
 import { DolEmployerRatesClient } from "@client/DolEmployerRatesClient";
 import { CrtkLookupClient } from "@client/dep/crtk/CrtkLookupClient";
 import { CrtkSearchClient } from "@client/dep/crtk/CrtkSearchClient";
@@ -118,10 +119,14 @@ const XRAY_REGISTRATION_STATUS_BASE_URL =
 
 const LICENSE_STATUS_BASE_URL =
   process.env.LICENSE_STATUS_BASE_URL || `http://${IS_DOCKER ? "wiremock" : "localhost"}:9000`;
-const webServiceLicenseStatusClient = WebserviceLicenseStatusClient(
-  LICENSE_STATUS_BASE_URL,
-  logger,
-);
+const DCA_LICENSE_STATUS_FUNCTION_NAME = process.env.DCA_LICENSE_STATUS_FUNCTION_NAME || "";
+const webServiceLicenseStatusClient = DCA_LICENSE_STATUS_FUNCTION_NAME
+  ? DcaLicenseStatusClient({
+      logWriter: logger,
+      lambdaClient: new LambdaClient({}),
+      functionName: DCA_LICENSE_STATUS_FUNCTION_NAME,
+    })
+  : WebserviceLicenseStatusClient(LICENSE_STATUS_BASE_URL, logger);
 const webServiceLicenseStatusHealthCheckClient = webServiceLicenseStatusClient.health;
 const webserviceLicenseStatusProcessorClient = WebserviceLicenseStatusProcessorClient(
   webServiceLicenseStatusClient,

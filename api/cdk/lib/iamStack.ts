@@ -220,6 +220,15 @@ export class IamStack extends Stack {
       sid: "InvokeEmployerRatesLambda",
     });
 
+    const dcaLicenseStatusInvokePolicy = new iam.PolicyStatement({
+      effect: iam.Effect.ALLOW,
+      actions: ["lambda:InvokeFunction"],
+      resources: [
+        `arn:aws:lambda:${this.region}:*:function:${this.serviceName}-${props.stage}-dcaLicenseStatus`,
+      ],
+      sid: "InvokeDcaLicenseStatusLambda",
+    });
+
     const secretsManagerPolicy = new iam.PolicyStatement({
       effect: iam.Effect.ALLOW,
       sid: "SecretsManagerGetSecretValue",
@@ -321,6 +330,7 @@ export class IamStack extends Stack {
       kmsEncryptPolicy,
       messagingServiceInvokePolicy,
       employerRatesInvokePolicy,
+      dcaLicenseStatusInvokePolicy,
       sendEmailPolicy,
     ];
 
