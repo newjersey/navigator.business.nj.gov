@@ -13,7 +13,7 @@ import { ROUTES } from "@/lib/domain-logic/routes";
 import analytics from "@/lib/utils/analytics";
 import { useMountEffectWhenDefined } from "@/lib/utils/helpers";
 
-export const NeedsAccountModal = (): ReactElement => {
+export const NeedsAccountModal = (): ReactElement | null => {
   const { business } = useUserData();
   const router = useRouter();
   const { isAuthenticated, showNeedsAccountModal, setShowNeedsAccountModal } =
@@ -28,7 +28,7 @@ export const NeedsAccountModal = (): ReactElement => {
   }, isAuthenticated);
 
   if (isAuthenticated === IsAuthenticated.TRUE) {
-    return <></>;
+    return null;
   }
 
   const linkToAccountSetup = (): void => {
@@ -42,52 +42,50 @@ export const NeedsAccountModal = (): ReactElement => {
   };
 
   return (
-    <>
-      <ModalZeroButton
-        isOpen={showNeedsAccountModal}
-        close={(): void => {
-          analytics.event.guest_modal.click.close_NeedsAccountModal();
-          setShowNeedsAccountModal(false);
-        }}
-        title={Config.selfRegistration.needsAccountModalTitle}
-      >
-        <div data-testid="self-reg-modal">
-          <Content>{Config.selfRegistration.needsAccountModalBody}</Content>
-          <div className="margin-top-3">
-            <PrimaryButton isColor="primary" isFullWidthOnDesktop onClick={linkToAccountSetup}>
-              {Config.selfRegistration.needsAccountModalButtonText}
-            </PrimaryButton>
-            <SecondaryButton
-              isColor="primary"
-              className={"margin-top-05"}
-              isFullWidthOnDesktop
-              onClick={() => {
-                analytics.event.guest_modal.click.continue_exploring();
-                setShowNeedsAccountModal(false);
-              }}
-            >
-              {Config.selfRegistration.continueExploringButtonText}
-            </SecondaryButton>
-          </div>
-
-          <hr className="margin-y-3 margin-x-neg-4" />
-
-          <div className="flex flex-column flex-align-center">
-            <Content
-              onClick={(): void => {
-                analytics.event.guest_modal.click.go_to_myNJ_login();
-                if (loginPageEnabled) {
-                  router?.push(ROUTES.login);
-                } else {
-                  triggerSignIn();
-                }
-              }}
-            >
-              {Config.selfRegistration.needsAccountModalSubText}
-            </Content>
-          </div>
+    <ModalZeroButton
+      isOpen={showNeedsAccountModal}
+      close={(): void => {
+        analytics.event.guest_modal.click.close_NeedsAccountModal();
+        setShowNeedsAccountModal(false);
+      }}
+      title={Config.selfRegistration.needsAccountModalTitle}
+    >
+      <div data-testid="self-reg-modal">
+        <Content>{Config.selfRegistration.needsAccountModalBody}</Content>
+        <div className="margin-top-3">
+          <PrimaryButton isColor="primary" isFullWidthOnDesktop onClick={linkToAccountSetup}>
+            {Config.selfRegistration.needsAccountModalButtonText}
+          </PrimaryButton>
+          <SecondaryButton
+            isColor="primary"
+            className={"margin-top-05"}
+            isFullWidthOnDesktop
+            onClick={() => {
+              analytics.event.guest_modal.click.continue_exploring();
+              setShowNeedsAccountModal(false);
+            }}
+          >
+            {Config.selfRegistration.continueExploringButtonText}
+          </SecondaryButton>
         </div>
-      </ModalZeroButton>
-    </>
+
+        <hr className="margin-y-3 margin-x-neg-4" />
+
+        <div className="flex flex-column flex-align-center">
+          <Content
+            onClick={(): void => {
+              analytics.event.guest_modal.click.go_to_myNJ_login();
+              if (loginPageEnabled) {
+                router?.push(ROUTES.login);
+              } else {
+                triggerSignIn();
+              }
+            }}
+          >
+            {Config.selfRegistration.needsAccountModalSubText}
+          </Content>
+        </div>
+      </div>
+    </ModalZeroButton>
   );
 };

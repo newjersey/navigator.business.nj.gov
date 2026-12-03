@@ -245,202 +245,199 @@ export const AddressModal = <T extends FormationMember | FormationIncorporator>(
       primaryButtonOnClick={onSubmit}
       secondaryButtonText={Config.formation.general.backButtonText}
     >
-      <>
-        <div className="padding-bottom-1 padding-top-05">
-          <LargeCallout calloutType="informational">
-            <Content>{Config.formation.fields.signers.keepInMindCallout}</Content>
-          </LargeCallout>
-        </div>
-        <div data-testid={`${props.fieldName}-address-modal`}>
-          <WithErrorBar
-            hasError={!!addressErrorMap.addressName.invalid}
-            type="ALWAYS"
-            className="margin-bottom-2"
-          >
-            <strong>
-              <ModifiedContent>{Config.formation.addressModal.name.label}</ModifiedContent>
-            </strong>
-            <GenericTextField
-              inputWidth="full"
-              value={addressData.name}
-              handleChange={(value: string): void => {
-                setAddressData((prevAddressData) => {
-                  return { ...prevAddressData, name: value };
-                });
-              }}
-              error={addressErrorMap.addressName.invalid}
-              onValidation={onValidation}
-              validationText={addressErrorMap.addressName.label}
-              fieldName="addressName"
-              required
-              autoComplete="name"
+      <div className="padding-bottom-1 padding-top-05">
+        <LargeCallout calloutType="informational">
+          <Content>{Config.formation.fields.signers.keepInMindCallout}</Content>
+        </LargeCallout>
+      </div>
+      <div data-testid={`${props.fieldName}-address-modal`}>
+        <WithErrorBar
+          hasError={!!addressErrorMap.addressName.invalid}
+          type="ALWAYS"
+          className="margin-bottom-2"
+        >
+          <strong>
+            <ModifiedContent>{Config.formation.addressModal.name.label}</ModifiedContent>
+          </strong>
+          <GenericTextField
+            inputWidth="full"
+            value={addressData.name}
+            handleChange={(value: string): void => {
+              setAddressData((prevAddressData) => {
+                return { ...prevAddressData, name: value };
+              });
+            }}
+            error={addressErrorMap.addressName.invalid}
+            onValidation={onValidation}
+            validationText={addressErrorMap.addressName.label}
+            fieldName="addressName"
+            required
+            autoComplete="name"
+          />
+        </WithErrorBar>
+        {props.defaultAddress ? (
+          <FormGroup className="margin-y-2">
+            <FormControlLabel
+              data-testid={"address-modal-checkbox"}
+              label={props.displayContent.defaultCheckbox ?? "Use Default Address"}
+              control={
+                <Checkbox
+                  checked={useDefaultAddress}
+                  onChange={(event): void => checkBoxCheck(event.target.checked)}
+                />
+              }
             />
-          </WithErrorBar>
-          {props.defaultAddress ? (
-            <FormGroup className="margin-y-2">
-              <FormControlLabel
-                data-testid={"address-modal-checkbox"}
-                label={props.displayContent.defaultCheckbox ?? "Use Default Address"}
-                control={
-                  <Checkbox
-                    checked={useDefaultAddress}
-                    onChange={(event): void => checkBoxCheck(event.target.checked)}
-                  />
-                }
-              />
-            </FormGroup>
-          ) : (
-            <div className={"padding-top-2"} />
-          )}
-          <WithErrorBar
-            hasError={!!addressErrorMap.addressLine1.invalid}
-            type="ALWAYS"
-            className="margin-bottom-2"
-          >
-            <strong>
-              <ModifiedContent>{Config.formation.addressModal.addressLine1.label}</ModifiedContent>
-            </strong>
-            <GenericTextField
-              inputWidth="full"
-              fieldName="addressLine1"
-              value={addressData.addressLine1}
-              handleChange={(value: string): void => {
-                setAddressData((prevAddressData) => {
-                  return { ...prevAddressData, addressLine1: value };
-                });
-              }}
-              error={addressErrorMap.addressLine1.invalid}
-              onValidation={onValidation}
-              autoComplete="address-line1"
-              validationText={addressErrorMap.addressLine1.label}
-              disabled={shouldBeDisabled("addressLine1")}
-              required
-            />
-          </WithErrorBar>
-          <WithErrorBar
-            hasError={!!addressErrorMap.addressLine2.invalid}
-            type="ALWAYS"
-            className="margin-bottom-2"
-          >
-            <strong>
-              <ModifiedContent>{Config.formation.addressModal.addressLine2.label}</ModifiedContent>
-            </strong>
-            <span className="margin-left-1">{Config.formation.general.optionalLabel}</span>
-            <GenericTextField
-              inputWidth="full"
-              fieldName="addressLine2"
-              value={addressData.addressLine2}
-              error={addressErrorMap.addressLine2.invalid}
-              validationText={addressErrorMap.addressLine2.label}
-              onValidation={onValidation}
-              disabled={useDefaultAddress}
-              autoComplete="address-line2"
-              handleChange={(value: string): void => {
-                setAddressData((prevAddressData) => {
-                  return { ...prevAddressData, addressLine2: value };
-                });
-              }}
-            />
-          </WithErrorBar>
-          <WithErrorBar
-            hasError={
-              !!addressErrorMap.addressCity.invalid ||
-              !!addressErrorMap.addressState.invalid ||
-              !!addressErrorMap.addressZipCode.invalid
-            }
-            type="DESKTOP-ONLY"
-          >
-            <div className="grid-row grid-gap-1">
-              <div className="grid-col-12 tablet:grid-col-6">
-                <WithErrorBar hasError={!!addressErrorMap.addressCity.invalid} type="MOBILE-ONLY">
-                  <strong>
-                    <ModifiedContent>
-                      {Config.formation.addressModal.addressCity.label}
-                    </ModifiedContent>
-                  </strong>
-                  <GenericTextField
-                    inputWidth="full"
-                    fieldName="addressCity"
-                    autoComplete="address-level2"
-                    value={addressData.addressCity}
-                    disabled={shouldBeDisabled("addressCity")}
-                    required
-                    handleChange={(value: string): void => {
-                      setAddressData((prevAddressData) => {
-                        return { ...prevAddressData, addressCity: value };
-                      });
-                    }}
-                    error={addressErrorMap.addressCity.invalid}
-                    onValidation={onValidation}
-                    validationText={addressErrorMap.addressCity.label}
-                  />
-                </WithErrorBar>
-              </div>
-              <div className="grid-col-12 tablet:grid-col-6 margin-top-2 tablet:margin-top-0">
-                <WithErrorBar
-                  hasError={
-                    !!addressErrorMap.addressState.invalid ||
-                    !!addressErrorMap.addressZipCode.invalid
-                  }
-                  type="MOBILE-ONLY"
-                >
-                  <div className="grid-row grid-gap-1">
-                    <div className="grid-col-5">
-                      <strong>
-                        <ModifiedContent>
-                          {Config.formation.addressModal.addressState.label}
-                        </ModifiedContent>
-                      </strong>
-                      <StateDropdown
-                        fieldName="addressState"
-                        value={addressData.addressState?.name ?? ""}
-                        validationText={addressErrorMap.addressState.label}
-                        onSelect={(value: StateObject | undefined): void => {
-                          setAddressData((prevAddressData) => {
-                            return { ...prevAddressData, addressState: value };
-                          });
-                        }}
-                        error={addressErrorMap.addressState.invalid}
-                        autoComplete
-                        disabled={shouldBeDisabled("addressState")}
-                        onValidation={onValidation}
-                        required
-                        excludeTerritories={isStarting}
-                      />
-                    </div>
-                    <div className="grid-col-7">
-                      <strong>
-                        <ModifiedContent>
-                          {Config.formation.addressModal.addressZipCode.label}
-                        </ModifiedContent>
-                      </strong>
-                      <GenericTextField
-                        inputWidth="full"
-                        numericProps={{
-                          maxLength: 5,
-                        }}
-                        disabled={shouldBeDisabled("addressZipCode")}
-                        fieldName={"addressZipCode"}
-                        autoComplete="postal-code"
-                        error={addressErrorMap.addressZipCode.invalid}
-                        handleChange={(value: string): void => {
-                          setAddressData((prevAddressData) => {
-                            return { ...prevAddressData, addressZipCode: value };
-                          });
-                        }}
-                        value={addressData.addressZipCode}
-                        validationText={addressErrorMap.addressZipCode.label}
-                        onValidation={onValidation}
-                        required
-                      />
-                    </div>
-                  </div>
-                </WithErrorBar>
-              </div>
+          </FormGroup>
+        ) : (
+          <div className={"padding-top-2"} />
+        )}
+        <WithErrorBar
+          hasError={!!addressErrorMap.addressLine1.invalid}
+          type="ALWAYS"
+          className="margin-bottom-2"
+        >
+          <strong>
+            <ModifiedContent>{Config.formation.addressModal.addressLine1.label}</ModifiedContent>
+          </strong>
+          <GenericTextField
+            inputWidth="full"
+            fieldName="addressLine1"
+            value={addressData.addressLine1}
+            handleChange={(value: string): void => {
+              setAddressData((prevAddressData) => {
+                return { ...prevAddressData, addressLine1: value };
+              });
+            }}
+            error={addressErrorMap.addressLine1.invalid}
+            onValidation={onValidation}
+            autoComplete="address-line1"
+            validationText={addressErrorMap.addressLine1.label}
+            disabled={shouldBeDisabled("addressLine1")}
+            required
+          />
+        </WithErrorBar>
+        <WithErrorBar
+          hasError={!!addressErrorMap.addressLine2.invalid}
+          type="ALWAYS"
+          className="margin-bottom-2"
+        >
+          <strong>
+            <ModifiedContent>{Config.formation.addressModal.addressLine2.label}</ModifiedContent>
+          </strong>
+          <span className="margin-left-1">{Config.formation.general.optionalLabel}</span>
+          <GenericTextField
+            inputWidth="full"
+            fieldName="addressLine2"
+            value={addressData.addressLine2}
+            error={addressErrorMap.addressLine2.invalid}
+            validationText={addressErrorMap.addressLine2.label}
+            onValidation={onValidation}
+            disabled={useDefaultAddress}
+            autoComplete="address-line2"
+            handleChange={(value: string): void => {
+              setAddressData((prevAddressData) => {
+                return { ...prevAddressData, addressLine2: value };
+              });
+            }}
+          />
+        </WithErrorBar>
+        <WithErrorBar
+          hasError={
+            !!addressErrorMap.addressCity.invalid ||
+            !!addressErrorMap.addressState.invalid ||
+            !!addressErrorMap.addressZipCode.invalid
+          }
+          type="DESKTOP-ONLY"
+        >
+          <div className="grid-row grid-gap-1">
+            <div className="grid-col-12 tablet:grid-col-6">
+              <WithErrorBar hasError={!!addressErrorMap.addressCity.invalid} type="MOBILE-ONLY">
+                <strong>
+                  <ModifiedContent>
+                    {Config.formation.addressModal.addressCity.label}
+                  </ModifiedContent>
+                </strong>
+                <GenericTextField
+                  inputWidth="full"
+                  fieldName="addressCity"
+                  autoComplete="address-level2"
+                  value={addressData.addressCity}
+                  disabled={shouldBeDisabled("addressCity")}
+                  required
+                  handleChange={(value: string): void => {
+                    setAddressData((prevAddressData) => {
+                      return { ...prevAddressData, addressCity: value };
+                    });
+                  }}
+                  error={addressErrorMap.addressCity.invalid}
+                  onValidation={onValidation}
+                  validationText={addressErrorMap.addressCity.label}
+                />
+              </WithErrorBar>
             </div>
-          </WithErrorBar>
-        </div>
-      </>
+            <div className="grid-col-12 tablet:grid-col-6 margin-top-2 tablet:margin-top-0">
+              <WithErrorBar
+                hasError={
+                  !!addressErrorMap.addressState.invalid || !!addressErrorMap.addressZipCode.invalid
+                }
+                type="MOBILE-ONLY"
+              >
+                <div className="grid-row grid-gap-1">
+                  <div className="grid-col-5">
+                    <strong>
+                      <ModifiedContent>
+                        {Config.formation.addressModal.addressState.label}
+                      </ModifiedContent>
+                    </strong>
+                    <StateDropdown
+                      fieldName="addressState"
+                      value={addressData.addressState?.name ?? ""}
+                      validationText={addressErrorMap.addressState.label}
+                      onSelect={(value: StateObject | undefined): void => {
+                        setAddressData((prevAddressData) => {
+                          return { ...prevAddressData, addressState: value };
+                        });
+                      }}
+                      error={addressErrorMap.addressState.invalid}
+                      autoComplete
+                      disabled={shouldBeDisabled("addressState")}
+                      onValidation={onValidation}
+                      required
+                      excludeTerritories={isStarting}
+                    />
+                  </div>
+                  <div className="grid-col-7">
+                    <strong>
+                      <ModifiedContent>
+                        {Config.formation.addressModal.addressZipCode.label}
+                      </ModifiedContent>
+                    </strong>
+                    <GenericTextField
+                      inputWidth="full"
+                      numericProps={{
+                        maxLength: 5,
+                      }}
+                      disabled={shouldBeDisabled("addressZipCode")}
+                      fieldName={"addressZipCode"}
+                      autoComplete="postal-code"
+                      error={addressErrorMap.addressZipCode.invalid}
+                      handleChange={(value: string): void => {
+                        setAddressData((prevAddressData) => {
+                          return { ...prevAddressData, addressZipCode: value };
+                        });
+                      }}
+                      value={addressData.addressZipCode}
+                      validationText={addressErrorMap.addressZipCode.label}
+                      onValidation={onValidation}
+                      required
+                    />
+                  </div>
+                </div>
+              </WithErrorBar>
+            </div>
+          </div>
+        </WithErrorBar>
+      </div>
     </ModalTwoButton>
   );
 };

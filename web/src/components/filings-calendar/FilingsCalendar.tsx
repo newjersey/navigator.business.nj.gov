@@ -59,7 +59,7 @@ export const FilingsCalendar = (props: Props): ReactElement => {
     );
   };
 
-  const renderCalendar = (): ReactElement => {
+  const renderCalendar = (): ReactElement | null => {
     const type = LookupOperatingPhaseById(business?.profileData.operatingPhase).displayCalendarType;
     if (type === "LIST")
       return (
@@ -92,10 +92,10 @@ export const FilingsCalendar = (props: Props): ReactElement => {
         />
       );
     }
-    return <></>;
+    return null;
   };
 
-  const renderToggleButton = (): ReactElement => {
+  const renderToggleButton = (): ReactElement | null => {
     const displayToggleButton =
       business?.taxFilingData?.filings &&
       business?.taxFilingData?.filings.length > 0 &&
@@ -135,83 +135,79 @@ export const FilingsCalendar = (props: Props): ReactElement => {
       );
     }
 
-    return <></>;
+    return null;
   };
 
   return (
-    <>
-      <div className="calendar-container" data-testid="filings-calendar">
-        <div className="flex mobile-lg:flex-align-end flex-justify flex-column mobile-lg:flex-row">
-          <div className="flex flex-align-end">
-            <Heading level={2} className="margin-bottom-0">
-              {Config.dashboardDefaults.calendarHeader}
-            </Heading>
-            <div
-              className={`margin-top-05 margin-left-1 margin-bottom-05 ${
-                isLargeScreen ? "padding-bottom-2" : "padding-bottom-1"
-              }`}
-            >
-              <ArrowTooltip title={Config.dashboardDefaults.calendarTooltip}>
-                <div className="fdr fac font-body-lg text-green" data-testid="calendar-tooltip">
-                  <Icon iconName="help_outline" />
-                </div>
-              </ArrowTooltip>
-            </div>
-          </div>
-          <div className="flex flex-row flex-align-end flex-justify-center mobile-lg:flex-justify">
-            {business?.taxFilingData?.filings && business?.taxFilingData.filings.length > 0 ? (
-              <ThreeYearSelector
-                className="tablet:margin-right-2"
-                activeYear={activeYear}
-                years={[
-                  currentYear,
-                  currentDate.add(1, "year").year().toString(),
-                  currentDate.add(2, "year").year().toString(),
-                ]}
-                onChange={(year): void => setActiveYear(year)}
-              />
-            ) : (
-              <></>
-            )}
-            {renderToggleButton()}
+    <div className="calendar-container" data-testid="filings-calendar">
+      <div className="flex mobile-lg:flex-align-end flex-justify flex-column mobile-lg:flex-row">
+        <div className="flex flex-align-end">
+          <Heading level={2} className="margin-bottom-0">
+            {Config.dashboardDefaults.calendarHeader}
+          </Heading>
+          <div
+            className={`margin-top-05 margin-left-1 margin-bottom-05 ${
+              isLargeScreen ? "padding-bottom-2" : "padding-bottom-1"
+            }`}
+          >
+            <ArrowTooltip title={Config.dashboardDefaults.calendarTooltip}>
+              <div className="fdr fac font-body-lg text-green" data-testid="calendar-tooltip">
+                <Icon iconName="help_outline" />
+              </div>
+            </ArrowTooltip>
           </div>
         </div>
-        <hr className="bg-base-lighter margin-top-2 margin-bottom-4" role="presentation" />
-        {shouldRenderFilingsCalendarTaxAccess(business) && <FilingsCalendarTaxAccess />}
-        {business?.taxFilingData?.filings && business?.taxFilingData.filings.length > 0 ? (
-          <>
-            {renderCalendar()}
-            {showFormationDatePrompt() && (
-              <div data-testid="formation-date-prompt" className="margin-top-2">
-                <Content>{Config.dashboardDefaults.calendarAddDateMd}</Content>
-              </div>
-            )}
-            <div className="margin-top-2">
-              <div className="h6-styling">
-                <span className="text-base-dark">{Config.dashboardDefaults.calendarLegalText}</span>{" "}
-                <UnStyledButton
-                  isUnderline
-                  isIntercomEnabled
-                  onClick={(): void => {
-                    analytics.event.share_calendar_feedback.click.open_live_chat();
-                  }}
-                >
-                  <span>{Config.dashboardDefaults.calendarFeedbackButtonText}</span>
-                </UnStyledButton>
-              </div>
-            </div>
-          </>
-        ) : (
-          <>
-            <EmptyCalendar />
-            {showFormationDatePrompt() && (
-              <div data-testid="formation-date-prompt" className="margin-top-2">
-                <Content>{Config.dashboardDefaults.calendarAddDateMd}</Content>
-              </div>
-            )}
-          </>
-        )}
+        <div className="flex flex-row flex-align-end flex-justify-center mobile-lg:flex-justify">
+          {business?.taxFilingData?.filings && business?.taxFilingData.filings.length > 0 ? (
+            <ThreeYearSelector
+              className="tablet:margin-right-2"
+              activeYear={activeYear}
+              years={[
+                currentYear,
+                currentDate.add(1, "year").year().toString(),
+                currentDate.add(2, "year").year().toString(),
+              ]}
+              onChange={(year): void => setActiveYear(year)}
+            />
+          ) : null}
+          {renderToggleButton()}
+        </div>
       </div>
-    </>
+      <hr className="bg-base-lighter margin-top-2 margin-bottom-4" role="presentation" />
+      {shouldRenderFilingsCalendarTaxAccess(business) && <FilingsCalendarTaxAccess />}
+      {business?.taxFilingData?.filings && business?.taxFilingData.filings.length > 0 ? (
+        <>
+          {renderCalendar()}
+          {showFormationDatePrompt() && (
+            <div data-testid="formation-date-prompt" className="margin-top-2">
+              <Content>{Config.dashboardDefaults.calendarAddDateMd}</Content>
+            </div>
+          )}
+          <div className="margin-top-2">
+            <div className="h6-styling">
+              <span className="text-base-dark">{Config.dashboardDefaults.calendarLegalText}</span>{" "}
+              <UnStyledButton
+                isUnderline
+                isIntercomEnabled
+                onClick={(): void => {
+                  analytics.event.share_calendar_feedback.click.open_live_chat();
+                }}
+              >
+                <span>{Config.dashboardDefaults.calendarFeedbackButtonText}</span>
+              </UnStyledButton>
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
+          <EmptyCalendar />
+          {showFormationDatePrompt() && (
+            <div data-testid="formation-date-prompt" className="margin-top-2">
+              <Content>{Config.dashboardDefaults.calendarAddDateMd}</Content>
+            </div>
+          )}
+        </>
+      )}
+    </div>
   );
 };

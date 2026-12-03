@@ -15,7 +15,7 @@ interface Props {
   groupedConfigMatches: GroupedConfigMatch[];
 }
 
-export const MatchCollection = (props: Props): ReactElement => {
+export const MatchCollection = (props: Props): ReactElement | null => {
   const [isOpen, setIsOpen] = useState<boolean>(true);
 
   useEffect(() => {
@@ -44,7 +44,7 @@ export const MatchCollection = (props: Props): ReactElement => {
   const hasNoMatches = totalMatches === 0;
 
   if (hasNoMatches) {
-    return <></>;
+    return null;
   }
 
   return (

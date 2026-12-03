@@ -91,6 +91,7 @@ export const SuffixDropdown = (): ReactElement => {
           inputProps={{ "data-testid": "business-suffix" }}
           renderValue={(selected): ReactNode => {
             if (selected.length === 0) {
+              // biome-ignore lint/complexity/noUselessFragments: MUI Select renders a zero-width space when renderValue returns null
               return <></>;
             }
 

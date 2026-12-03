@@ -43,9 +43,7 @@ export const ProfileDocuments = (props: Props): ReactElement => {
               </a>{" "}
               (PDF)
             </li>
-          ) : (
-            <></>
-          )}
+          ) : null}
           {business?.profileData.documents.certifiedDoc ? (
             <li>
               <a href={documents?.certifiedDoc ?? "#"} target="_blank" rel="noreferrer noopener">
@@ -54,9 +52,7 @@ export const ProfileDocuments = (props: Props): ReactElement => {
               </a>{" "}
               (PDF)
             </li>
-          ) : (
-            <></>
-          )}
+          ) : null}
           {business?.profileData.documents.standingDoc ? (
             <li>
               <a href={documents?.standingDoc ?? "#"} target="_blank" rel="noreferrer noopener">
@@ -65,9 +61,7 @@ export const ProfileDocuments = (props: Props): ReactElement => {
               </a>{" "}
               (PDF)
             </li>
-          ) : (
-            <></>
-          )}
+          ) : null}
         </ol>
       ) : (
         <Content>{contentFromConfig.placeholder}</Content>

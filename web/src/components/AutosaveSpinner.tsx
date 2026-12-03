@@ -12,7 +12,7 @@ interface Props {
   saveDataFunction: () => void;
 }
 
-export const AutosaveSpinner = (props: Props): ReactElement => {
+export const AutosaveSpinner = (props: Props): ReactElement | null => {
   const [savingSpinnerClock, setSavingSpinnerClock] = useState<"HIDDEN" | "SAVING" | "SAVED">(
     "HIDDEN",
   );
@@ -92,6 +92,6 @@ export const AutosaveSpinner = (props: Props): ReactElement => {
         </>
       );
     case "HIDDEN":
-      return <></>;
+      return null;
   }
 };

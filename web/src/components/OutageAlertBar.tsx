@@ -5,7 +5,7 @@ import { AuthContext } from "@/contexts/authContext";
 import { IsAuthenticated } from "@/lib/auth/AuthContext";
 import { useMountEffect } from "@/lib/utils/helpers";
 
-export const OutageAlertBar = (): ReactElement => {
+export const OutageAlertBar = (): ReactElement | null => {
   const { state } = useContext(AuthContext);
 
   const [outageConfig, setOutageConfig] = useState<OutageConfig>({
@@ -29,12 +29,12 @@ export const OutageAlertBar = (): ReactElement => {
       .catch(() => {});
   });
 
-  if (!isEnabled || !alertType || !message) return <></>;
+  if (!isEnabled || !alertType || !message) return null;
   if (alertType === "LOGGED_IN_ONLY" && state.isAuthenticated !== IsAuthenticated.TRUE) {
-    return <></>;
+    return null;
   }
   if (alertType === "UNREGISTERED_ONLY" && state.isAuthenticated !== IsAuthenticated.FALSE) {
-    return <></>;
+    return null;
   }
 
   return (

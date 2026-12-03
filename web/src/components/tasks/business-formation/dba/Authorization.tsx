@@ -35,24 +35,22 @@ export const Authorization = (): ReactElement => {
       className="flex flex-column space-between min-height-38rem"
     >
       <div>
-        <>
-          {getFormattedBody()}
-          {(state.dbaContent.Authorize.agencyId || state.dbaContent.Authorize.formName) && (
-            <HorizontalLine />
-          )}
-          {state.dbaContent.Authorize.agencyId && (
-            <div>
-              <span className="h5-styling">{`${Config.taskDefaults.issuingAgencyText}: `}</span>
-              <span className="h6-styling">{state.dbaContent.Authorize.agencyId}</span>
-            </div>
-          )}
-          {state.dbaContent.Authorize.formName && (
-            <div>
-              <span className="h5-styling">{`${Config.taskDefaults.formNameText}: `}</span>
-              <span className="h6-styling">{state.dbaContent.Authorize.formName}</span>
-            </div>
-          )}
-        </>
+        {getFormattedBody()}
+        {(state.dbaContent.Authorize.agencyId || state.dbaContent.Authorize.formName) && (
+          <HorizontalLine />
+        )}
+        {state.dbaContent.Authorize.agencyId && (
+          <div>
+            <span className="h5-styling">{`${Config.taskDefaults.issuingAgencyText}: `}</span>
+            <span className="h6-styling">{state.dbaContent.Authorize.agencyId}</span>
+          </div>
+        )}
+        {state.dbaContent.Authorize.formName && (
+          <div>
+            <span className="h5-styling">{`${Config.taskDefaults.formNameText}: `}</span>
+            <span className="h6-styling">{state.dbaContent.Authorize.formName}</span>
+          </div>
+        )}
       </div>
     </div>
   );

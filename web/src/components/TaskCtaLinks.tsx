@@ -11,7 +11,7 @@ interface Props {
   onboardingKey?: keyof ProfileData | undefined;
 }
 
-export const TaskCtaLinks = (props: Props): ReactElement => {
+export const TaskCtaLinks = (props: Props): ReactElement | null => {
   const ctaButtons: CallToActionHyperlink[] = [];
   const { Config } = useConfig();
 
@@ -43,5 +43,5 @@ export const TaskCtaLinks = (props: Props): ReactElement => {
     return <SingleCtaLink link={ctaHyperlink.destination} text={ctaHyperlink.text} />;
   }
 
-  return <></>;
+  return null;
 };

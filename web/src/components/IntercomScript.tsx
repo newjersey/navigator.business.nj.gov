@@ -17,7 +17,7 @@ export const IntercomScript = ({
   legalStructureId?: string;
   industryId?: string;
   businessPersona?: BusinessPersona;
-}): ReactElement => {
+}): ReactElement | null => {
   useEffect(() => {
     if (!operatingPhaseId) return;
     const item = document.querySelector("#intercom-identity");
@@ -49,5 +49,5 @@ export const IntercomScript = ({
       />
     );
   }
-  return <></>;
+  return null;
 };

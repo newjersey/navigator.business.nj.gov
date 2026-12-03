@@ -25,9 +25,7 @@ const UnsupportedPage = (): ReactElement => {
             previousBusinessId: router.query[QUERIES.previousBusinessId] as string,
           })}
         />
-      ) : (
-        <></>
-      )}
+      ) : null}
       <main className="usa-section padding-top-0 desktop:padding-top-8" id="main">
         <SingleColumnContainer>
           <div className="padding-top-5 desktop:padding-top-0">

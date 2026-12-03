@@ -55,43 +55,39 @@ export const RadioQuestion = <T extends ProfileDataTypes>(props: Props<T>): Reac
   };
 
   return (
-    <>
-      <FormControl variant="outlined" fullWidth>
-        <RadioGroup
-          aria-label={props.ariaLabel ?? camelCaseToSentence(props.fieldName)}
-          name={camelCaseToKebabCase(props.fieldName)}
-          value={state.profileData[props.fieldName]?.toString() ?? ""}
-          onChange={handleChange}
-          data-testid={`${props.fieldName}-radio-group`}
-          row
-        >
-          <>
-            {props.choices.map((val) => {
-              return (
-                <FormControlLabel
-                  key={val.toString()}
-                  style={{ alignItems: "center" }}
-                  labelPlacement="end"
-                  data-testid={`${camelCaseToKebabCase(props.fieldName)}-radio-${val
-                    .toString()
-                    .toLowerCase()}`}
-                  value={val.toString()}
-                  control={<Radio color="primary" />}
-                  label={
-                    props.labels
-                      ? props.labels[val.toString()]
-                      : contentFromConfig[
-                          `radioButton${capitalizeFirstLetter(
-                            kebabSnakeSentenceToCamelCase(val.toString()),
-                          )}Text`
-                        ]
-                  }
-                />
-              );
-            })}
-          </>
-        </RadioGroup>
-      </FormControl>
-    </>
+    <FormControl variant="outlined" fullWidth>
+      <RadioGroup
+        aria-label={props.ariaLabel ?? camelCaseToSentence(props.fieldName)}
+        name={camelCaseToKebabCase(props.fieldName)}
+        value={state.profileData[props.fieldName]?.toString() ?? ""}
+        onChange={handleChange}
+        data-testid={`${props.fieldName}-radio-group`}
+        row
+      >
+        {props.choices.map((val) => {
+          return (
+            <FormControlLabel
+              key={val.toString()}
+              style={{ alignItems: "center" }}
+              labelPlacement="end"
+              data-testid={`${camelCaseToKebabCase(props.fieldName)}-radio-${val
+                .toString()
+                .toLowerCase()}`}
+              value={val.toString()}
+              control={<Radio color="primary" />}
+              label={
+                props.labels
+                  ? props.labels[val.toString()]
+                  : contentFromConfig[
+                      `radioButton${capitalizeFirstLetter(
+                        kebabSnakeSentenceToCamelCase(val.toString()),
+                      )}Text`
+                    ]
+              }
+            />
+          );
+        })}
+      </RadioGroup>
+    </FormControl>
   );
 };

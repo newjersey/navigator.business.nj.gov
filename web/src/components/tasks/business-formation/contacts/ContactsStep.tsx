@@ -39,70 +39,68 @@ export const ContactsStep = (): ReactElement => {
   };
 
   return (
-    <>
-      <div data-testid="contacts-step">
-        <RegisteredAgent />
-        {shouldShowMembers() && (
-          <>
-            <hr className="margin-y-3" />
-            <ScrollableFormFieldWrapper fieldName="members">
-              <Members hasError={doesFieldHaveError("members")} />
-            </ScrollableFormFieldWrapper>
-          </>
-        )}
-        <hr className="margin-y-3" />
-        {incorporationLegalStructures.includes(state.formationFormData.legalType) ? (
-          <ScrollableFormFieldWrapper fieldName="incorporators">
-            <Addresses<FormationIncorporator>
-              createEmptyAddress={(): FormationIncorporator => {
-                return createSignedEmptyFormationObject(
-                  state.formationFormData.legalType,
-                  createEmptyFormationIncorporator,
-                );
-              }}
-              fieldName="incorporators"
-              addressData={state.formationFormData.incorporators ?? []}
-              setData={(incorporators): void => {
-                setFormationFormData((previousFormationData) => {
-                  return {
-                    ...previousFormationData,
-                    incorporators: incorporators,
-                  };
-                });
-              }}
-              defaultAddress={
-                "limited-partnership" === state.formationFormData.legalType
-                  ? {
-                      addressCity:
-                        state.formationFormData.addressMunicipality?.name ??
-                        state.formationFormData.addressCity,
-                      addressLine1: state.formationFormData.addressLine1,
-                      addressLine2: state.formationFormData.addressLine2,
-                      addressState: state.formationFormData.addressState,
-                      addressZipCode: state.formationFormData.addressZipCode,
-                    }
-                  : undefined
-              }
-              needSignature={true}
-              displayContent={{
-                description: getDescription("incorporators"),
-                header: Config.formation.fields.incorporators.label,
-                placeholder: Config.formation.fields.incorporators.placeholder ?? "",
-                newButtonText: Config.formation.fields.incorporators.addButtonText,
-                snackbarHeader: Config.formation.fields.incorporators.successSnackbarHeader,
-                snackbarBody: Config.formation.fields.incorporators.successSnackbarBody,
-                modalTitle: Config.formation.fields.incorporators.modalTitle,
-                modalSaveButton: Config.formation.fields.incorporators.addButtonText,
-                error: Config.formation.fields.incorporators.error,
-              }}
-              legalType={state.formationFormData.legalType}
-              hasError={doesFieldHaveError("signers") || doesFieldHaveError("incorporators")}
-            />
+    <div data-testid="contacts-step">
+      <RegisteredAgent />
+      {shouldShowMembers() && (
+        <>
+          <hr className="margin-y-3" />
+          <ScrollableFormFieldWrapper fieldName="members">
+            <Members hasError={doesFieldHaveError("members")} />
           </ScrollableFormFieldWrapper>
-        ) : (
-          <Signatures />
-        )}
-      </div>
-    </>
+        </>
+      )}
+      <hr className="margin-y-3" />
+      {incorporationLegalStructures.includes(state.formationFormData.legalType) ? (
+        <ScrollableFormFieldWrapper fieldName="incorporators">
+          <Addresses<FormationIncorporator>
+            createEmptyAddress={(): FormationIncorporator => {
+              return createSignedEmptyFormationObject(
+                state.formationFormData.legalType,
+                createEmptyFormationIncorporator,
+              );
+            }}
+            fieldName="incorporators"
+            addressData={state.formationFormData.incorporators ?? []}
+            setData={(incorporators): void => {
+              setFormationFormData((previousFormationData) => {
+                return {
+                  ...previousFormationData,
+                  incorporators: incorporators,
+                };
+              });
+            }}
+            defaultAddress={
+              "limited-partnership" === state.formationFormData.legalType
+                ? {
+                    addressCity:
+                      state.formationFormData.addressMunicipality?.name ??
+                      state.formationFormData.addressCity,
+                    addressLine1: state.formationFormData.addressLine1,
+                    addressLine2: state.formationFormData.addressLine2,
+                    addressState: state.formationFormData.addressState,
+                    addressZipCode: state.formationFormData.addressZipCode,
+                  }
+                : undefined
+            }
+            needSignature={true}
+            displayContent={{
+              description: getDescription("incorporators"),
+              header: Config.formation.fields.incorporators.label,
+              placeholder: Config.formation.fields.incorporators.placeholder ?? "",
+              newButtonText: Config.formation.fields.incorporators.addButtonText,
+              snackbarHeader: Config.formation.fields.incorporators.successSnackbarHeader,
+              snackbarBody: Config.formation.fields.incorporators.successSnackbarBody,
+              modalTitle: Config.formation.fields.incorporators.modalTitle,
+              modalSaveButton: Config.formation.fields.incorporators.addButtonText,
+              error: Config.formation.fields.incorporators.error,
+            }}
+            legalType={state.formationFormData.legalType}
+            hasError={doesFieldHaveError("signers") || doesFieldHaveError("incorporators")}
+          />
+        </ScrollableFormFieldWrapper>
+      ) : (
+        <Signatures />
+      )}
+    </div>
   );
 };
