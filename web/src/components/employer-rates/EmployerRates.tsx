@@ -22,7 +22,7 @@ interface Props {
   handleChangeOverride?: (() => void) | undefined;
 }
 
-export const EmployerRates = (props: Props): ReactElement => {
+export const EmployerRates = (props: Props): ReactElement | null => {
   const { state } = useContext(ProfileDataContext);
   const { Config } = useConfig();
   const operatingPhase = LookupOperatingPhaseById(state.profileData.operatingPhase);
@@ -36,42 +36,40 @@ export const EmployerRates = (props: Props): ReactElement => {
     !props.CMS_ONLY_enable_preview &&
     !FEATURE_EMPLOYER_RATES_ENABLED
   ) {
-    return <></>;
+    return null;
   }
 
   if (
     state.profileData.businessPersona === "FOREIGN" &&
     intersection(state.profileData.foreignBusinessTypeIds, RemoteWorkerBusinessTypeIds).length === 0
   ) {
-    return <></>;
+    return null;
   }
 
   return (
-    <>
-      <div className="margin-top-5 margin-bottom-10" data-testid={"employerAccess"}>
-        <Heading level={3}>{Config.employerRates.sectionHeaderText}</Heading>
-        <Content>{Config.employerRates.belowSectionHeaderText}</Content>
+    <div className="margin-top-5 margin-bottom-10" data-testid={"employerAccess"}>
+      <Heading level={3}>{Config.employerRates.sectionHeaderText}</Heading>
+      <Content>{Config.employerRates.belowSectionHeaderText}</Content>
 
-        {!response && (
-          <EmployerRatesQuestions
-            quarter={quarter}
-            setQuarter={setQuarter}
-            setResponse={setResponse}
-            CMS_ONLY_enable_preview={props.CMS_ONLY_enable_preview}
-            handleChangeOverride={props.handleChangeOverride}
-          />
-        )}
+      {!response && (
+        <EmployerRatesQuestions
+          quarter={quarter}
+          setQuarter={setQuarter}
+          setResponse={setResponse}
+          CMS_ONLY_enable_preview={props.CMS_ONLY_enable_preview}
+          handleChangeOverride={props.handleChangeOverride}
+        />
+      )}
 
-        {response && (
-          <EmployerRatesSuccessResponse
-            response={response}
-            quarter={quarter}
-            resetQuarter={() => {
-              setResponse(false);
-            }}
-          />
-        )}
-      </div>
-    </>
+      {response && (
+        <EmployerRatesSuccessResponse
+          response={response}
+          quarter={quarter}
+          resetQuarter={() => {
+            setResponse(false);
+          }}
+        />
+      )}
+    </div>
   );
 };

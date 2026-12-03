@@ -101,16 +101,16 @@ export const DashboardAlerts = (): ReactElement => {
 
   return (
     <div data-testid="dashboard-alerts">
-      <>{ProfileUpdatedAlert}</>
-      <>{DeadlinesAndOpportunitiesAlert}</>
-      <>{CalendarAlert}</>
-      <>{CheckboxStatusUpdated}</>
-      <>{CertificationsAlert}</>
-      <>{FundingAlert}</>
-      <>{DeferredQuestionAnsweredAlert}</>
-      <>{AdditionalBusinessAlert}</>
-      <>{NeedsAccountAlert}</>
-      <>{DeleteBusinessAlert}</>
+      {ProfileUpdatedAlert}
+      {DeadlinesAndOpportunitiesAlert}
+      {CalendarAlert}
+      {CheckboxStatusUpdated}
+      {CertificationsAlert}
+      {FundingAlert}
+      {DeferredQuestionAnsweredAlert}
+      {AdditionalBusinessAlert}
+      {NeedsAccountAlert}
+      {DeleteBusinessAlert}
     </div>
   );
 };

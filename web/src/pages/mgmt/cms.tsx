@@ -321,11 +321,7 @@ const Admin = (): ReactElement => {
     }
   };
 
-  return (
-    <>
-      <CMS />
-    </>
-  );
+  return <CMS />;
 };
 
 export function getStaticProps(): GetStaticPropsResult<{ noAuth: boolean }> {

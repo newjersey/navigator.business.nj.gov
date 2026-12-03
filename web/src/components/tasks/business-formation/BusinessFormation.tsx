@@ -46,7 +46,7 @@ interface Props {
   displayContent: FormationDbaDisplayContent;
 }
 
-export const BusinessFormation = (props: Props): ReactElement => {
+export const BusinessFormation = (props: Props): ReactElement | null => {
   const { roadmap } = useRoadmap();
   const { updateQueue, business, userData } = useUserData();
   const router = useRouter();
@@ -197,7 +197,7 @@ export const BusinessFormation = (props: Props): ReactElement => {
     })();
   }, [updateQueue, router, props.task?.urlSlug, business]);
 
-  if (!props.task) return <></>;
+  if (!props.task) return null;
 
   const setFieldsInteracted = (
     fields: FieldsForErrorHandling[],

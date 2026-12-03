@@ -10,7 +10,7 @@ interface Props {
   routeToPage: (page: number) => Promise<boolean>;
 }
 
-export const DevOnlySkipOnboardingButton = (props: Props): ReactElement => {
+export const DevOnlySkipOnboardingButton = (props: Props): ReactElement | null => {
   const { state, setProfileData } = useContext(ProfileDataContext);
   const { updateQueue } = useUserData();
 
@@ -38,6 +38,6 @@ export const DevOnlySkipOnboardingButton = (props: Props): ReactElement => {
       </div>
     );
   } else {
-    return <></>;
+    return null;
   }
 };

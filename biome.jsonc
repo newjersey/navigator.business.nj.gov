@@ -25,6 +25,11 @@
   // HTML formatting is opt-in in Biome 2.6; it covers the email and PowerAutomate templates.
   // Keep the slash on void elements (<meta />) as the templates had it, in case a consumer parses them as XHTML.
   "html": { "formatter": { "enabled": true, "selfCloseVoidElements": "always" } },
+  "linter": {
+    "rules": {
+      "complexity": { "noUselessFragments": "error" }
+    }
+  },
   "overrides": [
     {
       "includes": ["shared/**"],

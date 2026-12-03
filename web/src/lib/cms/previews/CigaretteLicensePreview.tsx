@@ -21,25 +21,15 @@ const CigaretteLicensePreview = (props: PreviewProps): ReactElement => {
   return (
     <ConfigContext.Provider value={{ config, setOverrides: setConfig }}>
       <div className="cms" ref={ref} style={{ margin: 40, pointerEvents: "none" }}>
-        {tab === "step1" && (
-          <>
-            <CigaretteLicense CMS_ONLY_stepIndex={0} task={task} />
-          </>
-        )}
+        {tab === "step1" && <CigaretteLicense CMS_ONLY_stepIndex={0} task={task} />}
         {tab === "step2" && (
-          <>
-            <CigaretteLicense CMS_ONLY_stepIndex={1} task={task} CMS_ONLY_show_error />
-          </>
+          <CigaretteLicense CMS_ONLY_stepIndex={1} task={task} CMS_ONLY_show_error />
         )}
         {tab === "step3" && (
-          <>
-            <CigaretteLicense CMS_ONLY_stepIndex={2} task={task} CMS_ONLY_show_error />
-          </>
+          <CigaretteLicense CMS_ONLY_stepIndex={2} task={task} CMS_ONLY_show_error />
         )}
         {tab === "step4" && (
-          <>
-            <CigaretteLicense CMS_ONLY_stepIndex={3} task={task} CMS_ONLY_show_error />
-          </>
+          <CigaretteLicense CMS_ONLY_stepIndex={3} task={task} CMS_ONLY_show_error />
         )}
         {tab === "shared" && (
           <>

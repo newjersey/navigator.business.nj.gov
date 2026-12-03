@@ -230,7 +230,7 @@ export const TaskProgressCheckbox = (props: Props): ReactElement => {
             </div>
           </ArrowTooltip>
         ) : (
-          <>{Checkbox()}</>
+          Checkbox()
         )}
       </div>
 

@@ -29,35 +29,33 @@ export const ProfileTabPanel = (props: ProfileTabPanelProps): ReactElement => {
   );
 
   return (
-    <>
-      <div className={`usa-section padding-top-0 desktop:padding-top-6`}>
-        <div className="grid-container-widescreen desktop:padding-x-7">
-          {isLargeScreen && (
-            <>
-              <BackButtonForLayout backButtonText={Config.taskDefaults.backToRoadmapText} />
-              {titleOverColumns}
-            </>
-          )}
+    <div className={`usa-section padding-top-0 desktop:padding-top-6`}>
+      <div className="grid-container-widescreen desktop:padding-x-7">
+        {isLargeScreen && (
+          <>
+            <BackButtonForLayout backButtonText={Config.taskDefaults.backToRoadmapText} />
+            {titleOverColumns}
+          </>
+        )}
 
-          <div className="grid-row grid-gap flex-no-wrap">
-            {isLargeScreen && (
-              <nav aria-label="Secondary" className="order-first">
+        <div className="grid-row grid-gap flex-no-wrap">
+          {isLargeScreen && (
+            <nav aria-label="Secondary" className="order-first">
+              {props.navChildren}
+            </nav>
+          )}
+          <div className="fg1">
+            {!isLargeScreen && (
+              <div>
+                <BackButtonForLayout backButtonText={Config.taskDefaults.backToRoadmapText} />
+                {titleOverColumns}
                 {props.navChildren}
-              </nav>
+              </div>
             )}
-            <div className="fg1">
-              {!isLargeScreen && (
-                <div>
-                  <BackButtonForLayout backButtonText={Config.taskDefaults.backToRoadmapText} />
-                  {titleOverColumns}
-                  {props.navChildren}
-                </div>
-              )}
-              <div className="min-height-40rem">{props.children}</div>
-            </div>
+            <div className="min-height-40rem">{props.children}</div>
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 };

@@ -135,7 +135,5 @@ export const AnytimeActionTaxClearanceCertificateAlert = (props: Props): ReactEl
         <DevOnlyUnlinkTaxIdButton setResponseErrorType={props.setResponseErrorType} />
       )}
     </Alert>
-  ) : (
-    <></>
-  );
+  ) : null;
 };

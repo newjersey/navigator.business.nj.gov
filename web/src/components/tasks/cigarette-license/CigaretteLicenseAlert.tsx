@@ -85,9 +85,7 @@ export const CigaretteLicenseAlert = forwardRef<HTMLDivElement, Props>(
           </div>
         )}
       </Alert>
-    ) : (
-      <></>
-    );
+    ) : null;
   },
 );
 

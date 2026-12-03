@@ -15,7 +15,7 @@ export const TaskSidebarPageLayout = ({ children, task, ...props }: Props): Reac
   return (
     <main id="main">
       <SidebarPageLayout
-        navChildren={props.hideMiniRoadmap ? <></> : <MiniRoadmap activeTaskId={task?.id} />}
+        navChildren={props.hideMiniRoadmap ? null : <MiniRoadmap activeTaskId={task?.id} />}
         {...props}
       >
         {children}

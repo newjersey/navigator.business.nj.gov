@@ -55,50 +55,48 @@ export const StateAgencyDropdown = (props: Props): ReactElement => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <>
-      <WithErrorBar hasError={isFormFieldInvalid} type="ALWAYS">
-        <label htmlFor="tax-clearance-certificate-agency-dropdown">
-          <Content className={"text-bold margin-bottom-05"}>
-            {Config.taxClearanceCertificateStep2.requestingAgencyLabel}
-          </Content>
-        </label>
-        <FormControl variant="outlined" fullWidth error={isFormFieldInvalid}>
-          <Select
-            open={isOpen}
-            onOpen={() => setIsOpen(true)}
-            onClose={() => setIsOpen(false)}
-            onClick={() => setIsOpen(!isOpen)}
-            fullWidth
-            displayEmpty
-            value={state.requestingAgencyId || ""}
-            onChange={handleChange}
-            name="tax-clearance-certificate-agency-dropdown"
-            renderValue={renderValue}
-            inputProps={{
-              "aria-label": "Tax clearance certificate requesting agency",
-              id: "tax-clearance-certificate-agency-dropdown",
-            }}
-            onBlur={performValidation}
-          >
-            {getTaxClearanceCertificateAgencies().map((agency) => {
-              return (
-                <MenuItem key={agency.id} value={agency.id} data-testid={agency.id}>
-                  <div className="padding-top-1 padding-bottom-1">
-                    {state.requestingAgencyId === agency.id ? (
-                      <MenuOptionSelected>{agency.name}</MenuOptionSelected>
-                    ) : (
-                      <MenuOptionUnselected>{agency.name}</MenuOptionUnselected>
-                    )}
-                  </div>
-                </MenuItem>
-              );
-            })}
-          </Select>
-        </FormControl>
-        <FormHelperText className={"text-error-dark"}>
-          {isFormFieldInvalid && Config.taxClearanceCertificateShared.requestingAgencyErrorText}
-        </FormHelperText>
-      </WithErrorBar>
-    </>
+    <WithErrorBar hasError={isFormFieldInvalid} type="ALWAYS">
+      <label htmlFor="tax-clearance-certificate-agency-dropdown">
+        <Content className={"text-bold margin-bottom-05"}>
+          {Config.taxClearanceCertificateStep2.requestingAgencyLabel}
+        </Content>
+      </label>
+      <FormControl variant="outlined" fullWidth error={isFormFieldInvalid}>
+        <Select
+          open={isOpen}
+          onOpen={() => setIsOpen(true)}
+          onClose={() => setIsOpen(false)}
+          onClick={() => setIsOpen(!isOpen)}
+          fullWidth
+          displayEmpty
+          value={state.requestingAgencyId || ""}
+          onChange={handleChange}
+          name="tax-clearance-certificate-agency-dropdown"
+          renderValue={renderValue}
+          inputProps={{
+            "aria-label": "Tax clearance certificate requesting agency",
+            id: "tax-clearance-certificate-agency-dropdown",
+          }}
+          onBlur={performValidation}
+        >
+          {getTaxClearanceCertificateAgencies().map((agency) => {
+            return (
+              <MenuItem key={agency.id} value={agency.id} data-testid={agency.id}>
+                <div className="padding-top-1 padding-bottom-1">
+                  {state.requestingAgencyId === agency.id ? (
+                    <MenuOptionSelected>{agency.name}</MenuOptionSelected>
+                  ) : (
+                    <MenuOptionUnselected>{agency.name}</MenuOptionUnselected>
+                  )}
+                </div>
+              </MenuItem>
+            );
+          })}
+        </Select>
+      </FormControl>
+      <FormHelperText className={"text-error-dark"}>
+        {isFormFieldInvalid && Config.taxClearanceCertificateShared.requestingAgencyErrorText}
+      </FormHelperText>
+    </WithErrorBar>
   );
 };

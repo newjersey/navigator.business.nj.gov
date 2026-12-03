@@ -28,20 +28,16 @@ const AnytimeActionTaxClearancePreview = (props: PreviewProps): ReactElement => 
           tasks admin collection
         </div>
         {tab === "step1" && (
-          <>
-            <AnytimeActionTaxClearanceCertificate
-              anytimeAction={taxClearanceAnytimeAction}
-              CMS_ONLY_stepIndex={0}
-            />
-          </>
+          <AnytimeActionTaxClearanceCertificate
+            anytimeAction={taxClearanceAnytimeAction}
+            CMS_ONLY_stepIndex={0}
+          />
         )}
         {tab === "step2" && (
-          <>
-            <AnytimeActionTaxClearanceCertificate
-              anytimeAction={taxClearanceAnytimeAction}
-              CMS_ONLY_stepIndex={1}
-            />
-          </>
+          <AnytimeActionTaxClearanceCertificate
+            anytimeAction={taxClearanceAnytimeAction}
+            CMS_ONLY_stepIndex={1}
+          />
         )}
         {tab === "step3" && (
           <>
@@ -78,12 +74,10 @@ const AnytimeActionTaxClearancePreview = (props: PreviewProps): ReactElement => 
           </>
         )}
         {tab === "download" && (
-          <>
-            <AnytimeActionTaxClearanceCertificate
-              anytimeAction={taxClearanceAnytimeAction}
-              CMS_ONLY_certificatePdfBlob={new Blob()}
-            />
-          </>
+          <AnytimeActionTaxClearanceCertificate
+            anytimeAction={taxClearanceAnytimeAction}
+            CMS_ONLY_certificatePdfBlob={new Blob()}
+          />
         )}
       </div>
     </ConfigContext.Provider>

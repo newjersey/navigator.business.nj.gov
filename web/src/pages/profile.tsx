@@ -1170,46 +1170,44 @@ const ProfilePage = (props: Props): ReactElement => {
                           />
                         }
                       >
-                        <>
-                          <form
-                            onSubmit={onSubmit}
-                            className={`usa-prose onboarding-form margin-top-2`}
-                          >
-                            {getElements()}
-                            <div className="margin-top-2">
-                              <ActionBarLayout>
-                                <div className="margin-top-2 mobile-lg:margin-top-0">
-                                  <SecondaryButton
+                        <form
+                          onSubmit={onSubmit}
+                          className={`usa-prose onboarding-form margin-top-2`}
+                        >
+                          {getElements()}
+                          <div className="margin-top-2">
+                            <ActionBarLayout>
+                              <div className="margin-top-2 mobile-lg:margin-top-0">
+                                <SecondaryButton
+                                  isColor="primary"
+                                  onClick={(): Promise<void> => onBack()}
+                                  dataTestId="back"
+                                >
+                                  {Config.profileDefaults.default.backButtonText}
+                                </SecondaryButton>
+                              </div>
+                              <div>
+                                <div className="mobile-lg:display-inline">
+                                  <PrimaryButton
                                     isColor="primary"
-                                    onClick={(): Promise<void> => onBack()}
-                                    dataTestId="back"
+                                    isSubmitButton
+                                    onClick={(): void => {
+                                      if (hasErrors && profileAlertRef.current) {
+                                        profileAlertRef.current.focus();
+                                      }
+                                    }}
+                                    isRightMarginRemoved
+                                    dataTestId="save"
+                                    isLoading={isLoading}
                                   >
-                                    {Config.profileDefaults.default.backButtonText}
-                                  </SecondaryButton>
+                                    {Config.profileDefaults.default.saveButtonText}
+                                  </PrimaryButton>
                                 </div>
-                                <div>
-                                  <div className="mobile-lg:display-inline">
-                                    <PrimaryButton
-                                      isColor="primary"
-                                      isSubmitButton
-                                      onClick={(): void => {
-                                        if (hasErrors && profileAlertRef.current) {
-                                          profileAlertRef.current.focus();
-                                        }
-                                      }}
-                                      isRightMarginRemoved
-                                      dataTestId="save"
-                                      isLoading={isLoading}
-                                    >
-                                      {Config.profileDefaults.default.saveButtonText}
-                                    </PrimaryButton>
-                                  </div>
-                                </div>
-                              </ActionBarLayout>
-                            </div>
-                            <DevOnlyResetUserDataButton />
-                          </form>
-                        </>
+                              </div>
+                            </ActionBarLayout>
+                          </div>
+                          <DevOnlyResetUserDataButton />
+                        </form>
                       </ProfileTabPanel>
                     )}
                   </div>

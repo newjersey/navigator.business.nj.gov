@@ -49,7 +49,7 @@ export const DeferredLocationQuestion = (props: Props): ReactElement => {
 
   const successBanner = (): ReactNode => {
     if (!business?.profileData.municipality) {
-      return <></>;
+      return null;
     }
     return (
       <Alert variant="success" dataTestid="city-success-banner">

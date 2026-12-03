@@ -122,7 +122,7 @@ export const CannabisPriorityRequirements = (props: Props): ReactElement => {
         </PrimaryButtonDropdown>
       );
     } else {
-      return <></>;
+      return null;
     }
   };
 

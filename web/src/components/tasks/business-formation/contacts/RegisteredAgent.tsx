@@ -381,11 +381,9 @@ export const RegisteredAgent = (): ReactElement => {
                 label={Config.formation.registeredAgent.manualEntryCheckboxLabel}
               />
               {state.formationFormData.showManualEntry && (
-                <>
-                  <div className="margin-top-3">
-                    <RegisteredAgentManualEntryFields />
-                  </div>
-                </>
+                <div className="margin-top-3">
+                  <RegisteredAgentManualEntryFields />
+                </div>
               )}
             </div>
           )}

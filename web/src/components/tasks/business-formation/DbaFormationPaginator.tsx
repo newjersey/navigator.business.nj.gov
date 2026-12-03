@@ -215,9 +215,7 @@ export const DbaFormationPaginator = (): ReactElement => {
   return (
     <>
       <div ref={stepperRef}>
-        {DbaFormationStepsConfiguration[state.stepIndex].disableStepper ? (
-          <></>
-        ) : (
+        {DbaFormationStepsConfiguration[state.stepIndex].disableStepper ? null : (
           <div className="margin-top-3">
             <HorizontalStepper
               steps={stepperState}

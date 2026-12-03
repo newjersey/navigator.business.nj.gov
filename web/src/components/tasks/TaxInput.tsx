@@ -116,7 +116,7 @@ export const TaxInput = (props: Props): ReactElement => {
           </div>
         </ArrowTooltip>
       </div>
-      {isTabletAndUp ? <div className="margin-x-2">|</div> : <></>}
+      {isTabletAndUp ? <div className="margin-x-2">|</div> : null}
     </div>
   );
 

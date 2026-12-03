@@ -50,7 +50,7 @@ const defaultColorScheme: Record<StatusType, StatusColorScheme> = {
   },
 };
 
-export const StatusResultHeader = (props: Props): ReactElement => {
+export const StatusResultHeader = (props: Props): ReactElement | null => {
   const { status, headerLabel, statusContent } = props;
 
   const colorScheme = {
@@ -63,7 +63,7 @@ export const StatusResultHeader = (props: Props): ReactElement => {
 
   if (!currentContent) {
     console.error(`No content provided for status: ${status}`);
-    return <></>;
+    return null;
   }
 
   return (
@@ -86,18 +86,16 @@ export const StatusResultHeader = (props: Props): ReactElement => {
         <div className={`tablet:padding-x-105 ${currentScheme.textAndIconColor}`}>
           {currentContent.description}
           {currentContent.callToAction && (
-            <>
-              <UnStyledButton
-                isBgTransparent
-                isUnderline
-                isButtonALink
-                isTextBold={false}
-                className={`${currentScheme.textAndIconColor} text-normal padding-0 margin-left-05`}
-                onClick={currentContent.callToAction.onClick}
-              >
-                <span className="text-underline">{currentContent.callToAction.text}</span>
-              </UnStyledButton>
-            </>
+            <UnStyledButton
+              isBgTransparent
+              isUnderline
+              isButtonALink
+              isTextBold={false}
+              className={`${currentScheme.textAndIconColor} text-normal padding-0 margin-left-05`}
+              onClick={currentContent.callToAction.onClick}
+            >
+              <span className="text-underline">{currentContent.callToAction.text}</span>
+            </UnStyledButton>
           )}
         </div>
       </div>

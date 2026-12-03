@@ -23,7 +23,7 @@ export const LargeList: Story = {
     children: (
       <>
         <Icon className="usa-icon--size-3 margin-right-05" iconName="list" />
-        <>List View</>
+        List View
       </>
     ),
   },
@@ -36,7 +36,7 @@ export const LargeGrid: Story = {
     children: (
       <>
         <Icon className="usa-icon--size-3 margin-right-05" iconName="grid_view" />
-        <>Grid View</>
+        Grid View
       </>
     ),
   },

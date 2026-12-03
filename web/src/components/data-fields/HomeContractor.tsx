@@ -16,9 +16,5 @@ export const HomeContractor = (): ReactElement => {
       fieldName: "homeContractor",
     });
 
-  return (
-    <>
-      <Content>{contentFromConfig.description}</Content>
-    </>
-  );
+  return <Content>{contentFromConfig.description}</Content>;
 };

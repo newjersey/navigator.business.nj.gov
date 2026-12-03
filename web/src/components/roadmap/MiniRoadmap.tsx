@@ -21,32 +21,30 @@ export const MiniRoadmap = (props: Props): ReactElement => {
   const dropdownIconClasses = "usa-icon--size-5 text-base-light";
 
   return (
-    <>
-      <Accordion defaultExpanded>
-        <AccordionSummary
-          expandIcon={<Icon className={dropdownIconClasses} iconName="expand_more" />}
-        >
-          <Heading level={3} className="flex flex-align-center margin-0-override">
-            {Config.dashboardRoadmapHeaderDefaults.roadmapTasksHeaderAbbreviatedText}
-          </Heading>
-        </AccordionSummary>
-        <AccordionDetails>
-          {roadmap?.tasks
-            .filter((task) => task.required)
-            .map((task) => {
-              return (
-                <div key={task.id} className="margin-y-1">
-                  <MiniRoadmapTask
-                    task={task}
-                    active={task.id === props.activeTaskId}
-                    onTaskClick={props.onTaskClick}
-                  />
-                </div>
-              );
-            })}
-          {isAuthenticated === "FALSE" && <LockedTasksPrompt isCTAButtonHidden />}
-        </AccordionDetails>
-      </Accordion>
-    </>
+    <Accordion defaultExpanded>
+      <AccordionSummary
+        expandIcon={<Icon className={dropdownIconClasses} iconName="expand_more" />}
+      >
+        <Heading level={3} className="flex flex-align-center margin-0-override">
+          {Config.dashboardRoadmapHeaderDefaults.roadmapTasksHeaderAbbreviatedText}
+        </Heading>
+      </AccordionSummary>
+      <AccordionDetails>
+        {roadmap?.tasks
+          .filter((task) => task.required)
+          .map((task) => {
+            return (
+              <div key={task.id} className="margin-y-1">
+                <MiniRoadmapTask
+                  task={task}
+                  active={task.id === props.activeTaskId}
+                  onTaskClick={props.onTaskClick}
+                />
+              </div>
+            );
+          })}
+        {isAuthenticated === "FALSE" && <LockedTasksPrompt isCTAButtonHidden />}
+      </AccordionDetails>
+    </Accordion>
   );
 };

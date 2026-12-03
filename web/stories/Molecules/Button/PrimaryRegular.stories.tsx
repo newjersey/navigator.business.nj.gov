@@ -35,7 +35,7 @@ export const IconRight: Story = {
     isColor: "primary",
     children: (
       <>
-        <>Button</>
+        Button
         <Icon className="usa-icon--size-3 margin-left-05" iconName="arrow_drop_down" />
       </>
     ),

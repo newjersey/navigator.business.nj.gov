@@ -13,18 +13,16 @@ export const EmployerId = (props: Props): ReactElement => {
   const fieldName = "employerId";
 
   return (
-    <>
-      <NumericField
-        inputWidth="default"
-        fieldName={fieldName}
-        validationText={templateEval(Config.onboardingDefaults.errorTextMinimumNumericField, {
-          length: "9",
-        })}
-        visualFilter={displayAsEin}
-        maxLength={9}
-        minLength={9}
-        handleChange={props.handleChangeOverride}
-      />
-    </>
+    <NumericField
+      inputWidth="default"
+      fieldName={fieldName}
+      validationText={templateEval(Config.onboardingDefaults.errorTextMinimumNumericField, {
+        length: "9",
+      })}
+      visualFilter={displayAsEin}
+      maxLength={9}
+      minLength={9}
+      handleChange={props.handleChangeOverride}
+    />
   );
 };

@@ -24,14 +24,14 @@ interface Props {
   ignoreContextualInfo?: boolean;
 }
 
-export const ProfileField = (props: Props): ReactElement => {
+export const ProfileField = (props: Props): ReactElement | null => {
   const { isFormFieldInvalid } = useFormContextFieldHelpers(
     props.fieldName,
     DataFormErrorMapContext,
   );
 
   if (props.isVisible === false) {
-    return <></>;
+    return null;
   }
 
   const classes: string = [
