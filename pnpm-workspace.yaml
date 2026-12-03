@@ -43,7 +43,7 @@ cargo:
 overrides:
   body-parser: 2.4.0
   "trim@0.0.1": 1.0.1
-  postcss: 8.5.23
+  postcss: 8.5.34
   glob-parent: 6.0.2
   ansi-regex: 5.0.1
   trim-newlines: 5.0.0
