@@ -10,7 +10,7 @@ import { IsAuthenticated } from "@/lib/auth/AuthContext";
 import { useConfig } from "@/lib/data-hooks/useConfig";
 import analytics from "@/lib/utils/analytics";
 
-export const RegistrationStatusSnackbar = (): ReactElement => {
+export const RegistrationStatusSnackbar = (): ReactElement | null => {
   const { isAuthenticated, registrationStatus, setRegistrationStatus } =
     useContext(NeedsAccountContext);
   const { state } = useContext(AuthContext);
@@ -43,7 +43,7 @@ export const RegistrationStatusSnackbar = (): ReactElement => {
   };
 
   if (!registrationStatus || registrationStatus === "IN_PROGRESS") {
-    return <></>;
+    return null;
   }
 
   if (alertMap[registrationStatus] === "success") {

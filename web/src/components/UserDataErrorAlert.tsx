@@ -4,7 +4,7 @@ import { Alert } from "@/components/njwds-extended/Alert";
 import { useConfig } from "@/lib/data-hooks/useConfig";
 import { useUserData } from "@/lib/data-hooks/useUserData";
 
-export const UserDataErrorAlert = (): ReactElement => {
+export const UserDataErrorAlert = (): ReactElement | null => {
   const { error } = useUserData();
   const { Config } = useConfig();
   const userDataErrorLookup: Record<UserDataError, string> = {
@@ -17,7 +17,5 @@ export const UserDataErrorAlert = (): ReactElement => {
     <Alert dataTestid={`error-alert-${error}`} variant="error">
       {userDataErrorLookup[error]}
     </Alert>
-  ) : (
-    <></>
-  );
+  ) : null;
 };

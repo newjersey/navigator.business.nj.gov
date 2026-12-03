@@ -20,10 +20,10 @@ interface Props {
   licenseName: LicenseName;
 }
 
-export const LicenseCurrentStatusComponent = (props: Props): ReactElement => {
+export const LicenseCurrentStatusComponent = (props: Props): ReactElement | null => {
   const { Config } = useConfig();
 
-  if (!props.licenseData) return <></>;
+  if (!props.licenseData) return null;
   const licenseDetails = props.licenseData?.licenses?.[props.licenseName];
 
   const getOneLineAddress = (): string => {

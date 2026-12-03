@@ -9,7 +9,7 @@ interface Props {
   fileName: string;
 }
 
-export const ConfigMatchList = (props: Props): ReactElement => {
+export const ConfigMatchList = (props: Props): ReactElement | null => {
   const COLLAPSED_LEN = 5;
   const collectionInfo = getCollectionInfo();
   const [expanded, setExpanded] = useState<boolean>(false);
@@ -20,7 +20,7 @@ export const ConfigMatchList = (props: Props): ReactElement => {
   }, [props.matches]);
 
   if (props.matches.length === 0) {
-    return <></>;
+    return null;
   }
 
   const toggleExpanded = (): void => {

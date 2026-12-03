@@ -6,12 +6,10 @@ type Props = {
   industryId?: string;
 };
 
-export const CannabisLocationAlert = (props: Props): ReactElement => {
+export const CannabisLocationAlert = (props: Props): ReactElement | null => {
   const { Config } = useConfig();
 
   return props.industryId === "cannabis" ? (
     <Alert variant="warning">{Config.profileDefaults.default.cannabisLocationAlert}</Alert>
-  ) : (
-    <></>
-  );
+  ) : null;
 };

@@ -13,7 +13,7 @@ interface Props {
   }[];
 }
 
-export const FieldEntryAlert = (props: Props): ReactElement => {
+export const FieldEntryAlert = (props: Props): ReactElement | null => {
   const router = useRouter();
 
   const onAnchorClick = (): void => {
@@ -22,7 +22,7 @@ export const FieldEntryAlert = (props: Props): ReactElement => {
     });
   };
 
-  if (props.fields.length === 0) return <></>;
+  if (props.fields.length === 0) return null;
 
   return (
     <Alert {...props.alertProps}>

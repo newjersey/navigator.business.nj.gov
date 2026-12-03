@@ -63,13 +63,11 @@ export const PrimaryButtonDropdown = (props: Props): ReactElement => {
         onClick={handleToggle}
         isRightMarginRemoved={props.isRightMarginRemoved}
       >
-        <>
-          {props.children}
-          <Icon
-            className="usa-icon--size-3 margin-left-05 margin-right-neg-1"
-            iconName="arrow_drop_down"
-          />
-        </>
+        {props.children}
+        <Icon
+          className="usa-icon--size-3 margin-left-05 margin-right-neg-1"
+          iconName="arrow_drop_down"
+        />
       </GenericButton>
       {/* biome-ignore lint/a11y/useValidAriaRole: undefined removes MUI Popper's default role="tooltip" from this menu */}
       <Popper

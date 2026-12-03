@@ -75,9 +75,7 @@ export const FilingElement = (props: {
                       </div>
                     </ArrowTooltip>
                   </div>
-                ) : (
-                  <></>
-                )}
+                ) : null}
                 {props.filing.extension && (
                   <div className="margin-left-4">
                     <Tag
@@ -110,15 +108,13 @@ export const FilingElement = (props: {
           <LargeCallout calloutType="conditional" showHeader={false}>
             <div className="flex flex-column">
               {props.filing.taxRates && (
-                <>
-                  <span className="flex margin-1" data-testid="tax-rates">
-                    <Icon
-                      className="usa-icon--size-3 minw-3 text-green margin-right-2"
-                      iconName="attach_money"
-                    />
-                    <Content>{`**${Config.filingDefaults.taxRateTitle}** &nbsp;&nbsp;${props.filing.taxRates}`}</Content>
-                  </span>
-                </>
+                <span className="flex margin-1" data-testid="tax-rates">
+                  <Icon
+                    className="usa-icon--size-3 minw-3 text-green margin-right-2"
+                    iconName="attach_money"
+                  />
+                  <Content>{`**${Config.filingDefaults.taxRateTitle}** &nbsp;&nbsp;${props.filing.taxRates}`}</Content>
+                </span>
               )}
               {props.filing.filingMethod && (
                 <span className="flex flex-row margin-1 " data-testid="filing-method">
@@ -142,15 +138,13 @@ export const FilingElement = (props: {
                 </span>
               )}
               {props.filing.frequency && (
-                <>
-                  <span className="flex margin-1">
-                    <Icon
-                      className="usa-icon--size-3 minw-3 text-green margin-right-2"
-                      iconName="event"
-                    />
-                    <Content>{`**${Config.filingDefaults.filingFrequency}** &nbsp;&nbsp;${props.filing.frequency}`}</Content>
-                  </span>
-                </>
+                <span className="flex margin-1">
+                  <Icon
+                    className="usa-icon--size-3 minw-3 text-green margin-right-2"
+                    iconName="event"
+                  />
+                  <Content>{`**${Config.filingDefaults.filingFrequency}** &nbsp;&nbsp;${props.filing.frequency}`}</Content>
+                </span>
               )}
               {props.filing.agency === "New Jersey Division of Taxation" && (
                 <span className="flex margin-1" data-testid="late-filing">
@@ -195,23 +189,19 @@ export const FilingElement = (props: {
         )}
 
         {props.filing.agency && (
-          <>
-            <div>
-              <span className="h5-styling" data-testid="agency-header">
-                {Config.filingDefaults.issuingAgencyText} &nbsp;
-              </span>
-              <span className="h6-styling">{props.filing.agency.toString()}</span>
-            </div>
-          </>
-        )}
-        <>
           <div>
-            <span className="h5-styling" data-testid="form-id-header">
-              {Config.filingDefaults.formText} &nbsp;
+            <span className="h5-styling" data-testid="agency-header">
+              {Config.filingDefaults.issuingAgencyText} &nbsp;
             </span>
-            <span className="h6-styling">{props.filing.id}</span>
+            <span className="h6-styling">{props.filing.agency.toString()}</span>
           </div>
-        </>
+        )}
+        <div>
+          <span className="h5-styling" data-testid="form-id-header">
+            {Config.filingDefaults.formText} &nbsp;
+          </span>
+          <span className="h6-styling">{props.filing.id}</span>
+        </div>
       </div>
       {props.filing.callToActionLink && props.filing.callToActionText && (
         <SingleCtaLink link={props.filing.callToActionLink} text={props.filing.callToActionText} />

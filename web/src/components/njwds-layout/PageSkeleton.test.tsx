@@ -11,7 +11,7 @@ describe("<PageSkeleton />", () => {
   it("does not render the beta bar, legal message, and skip main content when landingPage prop is true", () => {
     render(
       <PageSkeleton landingPage={true}>
-        <></>
+        <div />
       </PageSkeleton>,
     );
 
@@ -23,7 +23,7 @@ describe("<PageSkeleton />", () => {
   it("renders the beta bar, legal message, and skip main content when landingPage prop is false", () => {
     render(
       <PageSkeleton landingPage={false}>
-        <></>
+        <div />
       </PageSkeleton>,
     );
 

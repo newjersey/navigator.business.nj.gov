@@ -10,7 +10,7 @@ interface Props {
   collectionLabel: string;
 }
 
-export const MatchList = (props: Props): ReactElement => {
+export const MatchList = (props: Props): ReactElement | null => {
   const COLLAPSED_LEN = 5;
 
   const [expandedMatches, setExpandedMatches] = useState<boolean>(false);
@@ -21,7 +21,7 @@ export const MatchList = (props: Props): ReactElement => {
   }, [props.matches]);
 
   if (props.matches.length === 0) {
-    return <></>;
+    return null;
   }
 
   const toggleExpanded = (): void => {

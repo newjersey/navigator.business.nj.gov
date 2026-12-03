@@ -43,7 +43,7 @@ export const LearnTaskSidebarPageLayout = ({ children, taskId, ...props }: Props
         </details>
       )}
       <SidebarPageLayout
-        navChildren={props.hideMiniRoadmap ? <></> : <LearnMiniRoadmap activeTaskId={taskId} />}
+        navChildren={props.hideMiniRoadmap ? null : <LearnMiniRoadmap activeTaskId={taskId} />}
         belowBoxComponent={props.belowBoxComponent}
         outlineBox={false}
         showBackButton={false}

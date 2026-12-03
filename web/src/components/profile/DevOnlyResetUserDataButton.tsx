@@ -7,7 +7,7 @@ import { AuthContext } from "@/contexts/authContext";
 import { useUserData } from "@/lib/data-hooks/useUserData";
 import { ROUTES } from "@/lib/domain-logic/routes";
 
-export const DevOnlyResetUserDataButton = (): ReactElement => {
+export const DevOnlyResetUserDataButton = (): ReactElement | null => {
   const { state } = useContext(AuthContext);
   const { updateQueue } = useUserData();
   const router = useRouter();
@@ -33,6 +33,6 @@ export const DevOnlyResetUserDataButton = (): ReactElement => {
       </div>
     );
   } else {
-    return <></>;
+    return null;
   }
 };

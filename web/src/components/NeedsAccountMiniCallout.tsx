@@ -5,7 +5,7 @@ import { NeedsAccountContext } from "@/contexts/needsAccountContext";
 import { IsAuthenticated } from "@/lib/auth/AuthContext";
 import { useConfig } from "@/lib/data-hooks/useConfig";
 
-export const NeedsAccountMiniCallout = (): ReactElement => {
+export const NeedsAccountMiniCallout = (): ReactElement | null => {
   const { isAuthenticated } = useContext(NeedsAccountContext);
   const { Config } = useConfig();
 
@@ -13,7 +13,5 @@ export const NeedsAccountMiniCallout = (): ReactElement => {
     <MiniCallout calloutType="warning">
       <Content>{Config.taskDefaults.needsAccountCallout}</Content>
     </MiniCallout>
-  ) : (
-    <></>
-  );
+  ) : null;
 };

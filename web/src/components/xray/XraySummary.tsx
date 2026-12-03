@@ -57,10 +57,10 @@ const getFormattedExpirationDate = (Config: ConfigType, expirationDate: string):
   }
 };
 
-export const XraySummary = (props: Props): ReactElement => {
+export const XraySummary = (props: Props): ReactElement | null => {
   const { Config } = useConfig();
   const xrayData = props.xrayRegistrationData;
-  if (!xrayData.facilityDetails || !xrayData.status || !xrayData.machines) return <></>;
+  if (!xrayData.facilityDetails || !xrayData.status || !xrayData.machines) return null;
   return (
     <div
       data-testid={"xray-registration-summary"}

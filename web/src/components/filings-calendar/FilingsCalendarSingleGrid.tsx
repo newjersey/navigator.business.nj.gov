@@ -135,9 +135,7 @@ export const FilingsCalendarSingleGrid = (props: Props): ReactElement => {
         <span className="text-bold">{date.format("MMM")}</span> <span>{date.format("YYYY")}</span>
       </div>
 
-      {isCalendarMonthLessThanCurrentMonth(props.num) && isOnCurrentYear ? (
-        <></>
-      ) : (
+      {isCalendarMonthLessThanCurrentMonth(props.num) && isOnCurrentYear ? null : (
         <>
           {renderCalendarEventItems(visibleEvents)}
           {remainingEvents.length > 0 && showExpandFilingsButton && (

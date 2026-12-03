@@ -52,11 +52,9 @@ export const FieldLabelModal = (props: Props): ReactElement => {
       )}
 
       {postDescription && (
-        <>
-          <div data-testid="postDescription" className="margin-top-05">
-            <Content>{postDescription}</Content>
-          </div>
-        </>
+        <div data-testid="postDescription" className="margin-top-05">
+          <Content>{postDescription}</Content>
+        </div>
       )}
     </>
   );

@@ -23,7 +23,9 @@ interface Props {
   isReviewStep?: boolean;
 }
 
-export const BusinessNameAndLegalStructure = ({ isReviewStep = false }: Props): ReactElement => {
+export const BusinessNameAndLegalStructure = ({
+  isReviewStep = false,
+}: Props): ReactElement | null => {
   const { Config } = useConfig();
   const [legalStructureWarningIsOpen, setLegalStructureWarningIsOpen] = useState<boolean>(false);
   const { state, setStepIndex } = useContext(BusinessFormationContext);
@@ -62,7 +64,7 @@ export const BusinessNameAndLegalStructure = ({ isReviewStep = false }: Props): 
   };
 
   if (!business) {
-    return <></>;
+    return null;
   }
 
   const legalStructureContextualInfo = (): ReactElement => {

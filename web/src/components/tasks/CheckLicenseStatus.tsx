@@ -94,9 +94,9 @@ export const CheckLicenseStatus = (props: Props): ReactElement => {
     };
   };
 
-  const getErrorAlert = (): ReactElement => {
+  const getErrorAlert = (): ReactElement | null => {
     if (!props.error) {
-      return <></>;
+      return null;
     } else if (props.error === "NOT_FOUND") {
       return (
         <Alert dataTestid={`error-alert-${props.error}`} variant="warning">

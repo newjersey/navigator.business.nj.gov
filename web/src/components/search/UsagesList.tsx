@@ -35,7 +35,7 @@ interface UsageListElementProps {
   usageArray: LinkWithDescription[] | undefined;
 }
 
-const UsageListElement = (props: UsageListElementProps): ReactElement => {
+const UsageListElement = (props: UsageListElementProps): ReactElement | null => {
   const COLLAPSED_LEN = 4;
 
   const [expandedMatches, setExpandedMatches] = useState<boolean>(false);
@@ -68,5 +68,5 @@ const UsageListElement = (props: UsageListElementProps): ReactElement => {
       </li>
     );
   }
-  return <></>;
+  return null;
 };

@@ -123,63 +123,59 @@ export const Addresses = <T extends FormationMember | FormationIncorporator>(
         </tr>
       </thead>
       <tbody>
-        {props.addressData.length > 0 ? (
-          props.addressData.map((it, index) => {
-            return (
-              // biome-ignore lint/suspicious/noArrayIndexKey: address rows have no id; rows are stateless and re-render from addressData
-              <Fragment key={index}>
-                <tr
-                  className={`${zebraOnOdd(index)} ${rowStylesForNumberColumns}`}
-                  data-testid={`${props.fieldName}-${index}`}
-                >
-                  <td className="break-word name">{it.name}</td>
-                  <td className="break-word address">{formatAddress(it)}</td>
-                  {"signature" in it ? (
-                    <td className="padding-y-0 display-inline-flex sign">
-                      {renderSignatureColumn({
-                        onChange: (event) => {
-                          return handleSignerCheckbox(event, index);
-                        },
-                        checked: it.signature,
-                        fieldName: props.fieldName,
-                        index,
-                      })}
-                    </td>
-                  ) : (
-                    <></>
-                  )}
-                  <td className="display-inline-flex action">
-                    <div>
-                      <UnStyledButton
-                        onClick={(): void => {
-                          setEditIndex(index);
-                          setModalOpen(true);
-                        }}
-                      >
-                        {Config.formation.fields.signers.editLabel}
-                      </UnStyledButton>
-                    </div>
-                    <div className="margin-x-1 border-1px border-base-light" />
-                    <div>
-                      <UnStyledButton onClick={(): void => deleteAddress(index)}>
-                        {Config.formation.fields.signers.deleteLabel}
-                      </UnStyledButton>
-                    </div>
-                  </td>
-                </tr>
-                {doesFieldHaveError(props.fieldName) && "signature" in it && !it.signature && (
-                  <tr className={zebraOnOdd(index)}>
-                    <td colSpan={4} className="text-error-dark text-bold">
-                      {Config.formation.fields.signers.errorBannerCheckbox}
+        {props.addressData.length > 0
+          ? props.addressData.map((it, index) => {
+              return (
+                // biome-ignore lint/suspicious/noArrayIndexKey: address rows have no id; rows are stateless and re-render from addressData
+                <Fragment key={index}>
+                  <tr
+                    className={`${zebraOnOdd(index)} ${rowStylesForNumberColumns}`}
+                    data-testid={`${props.fieldName}-${index}`}
+                  >
+                    <td className="break-word name">{it.name}</td>
+                    <td className="break-word address">{formatAddress(it)}</td>
+                    {"signature" in it ? (
+                      <td className="padding-y-0 display-inline-flex sign">
+                        {renderSignatureColumn({
+                          onChange: (event) => {
+                            return handleSignerCheckbox(event, index);
+                          },
+                          checked: it.signature,
+                          fieldName: props.fieldName,
+                          index,
+                        })}
+                      </td>
+                    ) : null}
+                    <td className="display-inline-flex action">
+                      <div>
+                        <UnStyledButton
+                          onClick={(): void => {
+                            setEditIndex(index);
+                            setModalOpen(true);
+                          }}
+                        >
+                          {Config.formation.fields.signers.editLabel}
+                        </UnStyledButton>
+                      </div>
+                      <div className="margin-x-1 border-1px border-base-light" />
+                      <div>
+                        <UnStyledButton onClick={(): void => deleteAddress(index)}>
+                          {Config.formation.fields.signers.deleteLabel}
+                        </UnStyledButton>
+                      </div>
                     </td>
                   </tr>
-                )}
-              </Fragment>
-            );
-          })
-        ) : (
-          <></>
-        )}
+                  {doesFieldHaveError(props.fieldName) && "signature" in it && !it.signature && (
+                    <tr className={zebraOnOdd(index)}>
+                      <td colSpan={4} className="text-error-dark text-bold">
+                        {Config.formation.fields.signers.errorBannerCheckbox}
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>
+              );
+            })
+          : null}
       </tbody>
       <tfoot>
         {props.hasError ? (
@@ -192,9 +188,7 @@ export const Addresses = <T extends FormationMember | FormationIncorporator>(
           <tr>
             <td colSpan={4}>{props.displayContent.placeholder}</td>
           </tr>
-        ) : (
-          <></>
-        )}
+        ) : null}
       </tfoot>
     </table>
   );
@@ -249,9 +243,7 @@ export const Addresses = <T extends FormationMember | FormationIncorporator>(
         <p className="margin-bottom-2">
           <em>* {Config.formation.fields.signers.aidText}</em>
         </p>
-      ) : (
-        <></>
-      )}
+      ) : null}
       <AddressModal<T>
         open={modalOpen}
         key={`${editIndex}-${props.fieldName}`}

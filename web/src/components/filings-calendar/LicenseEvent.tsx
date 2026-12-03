@@ -25,13 +25,11 @@ export const LicenseEvent = (props: Props): ReactElement | null => {
       : licenseEvent.expirationEventDisplayName;
 
   return (
-    <>
-      <CalendarEventItem
-        title={displayTitle}
-        dueDate={props.LicenseCalendarEvent.dueDate}
-        urlSlug={urlSlug}
-        index={props.index}
-      />
-    </>
+    <CalendarEventItem
+      title={displayTitle}
+      dueDate={props.LicenseCalendarEvent.dueDate}
+      urlSlug={urlSlug}
+      index={props.index}
+    />
   );
 };

@@ -49,9 +49,7 @@ export const BusinessFormationTextBox = (props: Props): ReactElement => {
       <div className="flex flex-column mobile-lg:flex-row mobile-lg:flex-align-center margin-bottom-2">
         <Heading level={2} className="margin-0-override">
           {props.title}{" "}
-          {props.required ? (
-            <></>
-          ) : (
+          {props.required ? null : (
             <span className="text-normal font-body-lg">
               {props.optionalLabel ?? Config.formation.general.optionalLabel}
             </span>
@@ -97,9 +95,7 @@ export const BusinessFormationTextBox = (props: Props): ReactElement => {
                 }}
               />
             </div>
-            {props.required ? (
-              <></>
-            ) : (
+            {props.required ? null : (
               <div className="grid-col-auto margin-x-2 margin-top-3 display-flex flex-column flex-justify-center">
                 <UnStyledButton
                   onClick={(): void => removeEntry()}

@@ -78,11 +78,7 @@ export const TaskElement = (props: Props): ReactElement => {
           </>
         )}
 
-        {!hasDeferredLocationQuestion && (
-          <>
-            <Content>{props.task.contentMd}</Content>
-          </>
-        )}
+        {!hasDeferredLocationQuestion && <Content>{props.task.contentMd}</Content>}
 
         {(props.task.agencyId || props.task.formName || props.task.agencyAdditionalContext) && (
           <HorizontalLine />

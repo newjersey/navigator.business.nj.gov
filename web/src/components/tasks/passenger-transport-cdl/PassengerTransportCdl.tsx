@@ -53,56 +53,54 @@ export const PassengerTransportCdl = (props: Props): ReactElement => {
   };
 
   return (
-    <>
-      <DataFormErrorMapContext.Provider value={formContextState}>
-        <div className="flex1 flex-column1 space-between1 min-height-38rem">
-          <TaskHeader
-            task={props.task}
-            tooltipText={Config.passengerTransportCdlTabOne.disabledTooltipText}
+    <DataFormErrorMapContext.Provider value={formContextState}>
+      <div className="flex1 flex-column1 space-between1 min-height-38rem">
+        <TaskHeader
+          task={props.task}
+          tooltipText={Config.passengerTransportCdlTabOne.disabledTooltipText}
+        />
+        {showAlert && (
+          <Alert variant="error">
+            <Content>{Config.passengerTransportCdlTabOne.pageLevelAlertText}</Content>
+            {props.CMS_ONLY_show_error &&
+              ["passengerTransportSchoolBus", "passengerTransportSixteenOrMorePassengers"].map(
+                (id) => (
+                  <li key={`${id}`} id={`label-${id}`}>
+                    <a href={`#question-${id}`}>
+                      {fieldnameToConfig[id as keyof typeof fieldnameToConfig]}
+                    </a>
+                  </li>
+                ),
+              )}
+            {getInvalidFieldIds().map((id) => (
+              <li key={`${id}`} id={`label-${id}`}>
+                <a href={`#question-${id}`}>
+                  {fieldnameToConfig[id as keyof typeof fieldnameToConfig]}
+                </a>
+              </li>
+            ))}
+          </Alert>
+        )}
+        {showResults ? (
+          <PassengerTransportCdlResult
+            setSchoolBusRadioValue={setSchoolBusRadioValue}
+            setPassengersRadioValue={setPassengersRadioValue}
+            CMS_ONLY_passengers_radio_value={props.CMS_ONLY_passengers_radio_value}
+            CMS_ONLY_school_bus_radio_value={props.CMS_ONLY_school_bus_radio_value}
           />
-          {showAlert && (
-            <Alert variant="error">
-              <Content>{Config.passengerTransportCdlTabOne.pageLevelAlertText}</Content>
-              {props.CMS_ONLY_show_error &&
-                ["passengerTransportSchoolBus", "passengerTransportSixteenOrMorePassengers"].map(
-                  (id) => (
-                    <li key={`${id}`} id={`label-${id}`}>
-                      <a href={`#question-${id}`}>
-                        {fieldnameToConfig[id as keyof typeof fieldnameToConfig]}
-                      </a>
-                    </li>
-                  ),
-                )}
-              {getInvalidFieldIds().map((id) => (
-                <li key={`${id}`} id={`label-${id}`}>
-                  <a href={`#question-${id}`}>
-                    {fieldnameToConfig[id as keyof typeof fieldnameToConfig]}
-                  </a>
-                </li>
-              ))}
-            </Alert>
-          )}
-          {showResults ? (
-            <PassengerTransportCdlResult
-              setSchoolBusRadioValue={setSchoolBusRadioValue}
-              setPassengersRadioValue={setPassengersRadioValue}
-              CMS_ONLY_passengers_radio_value={props.CMS_ONLY_passengers_radio_value}
-              CMS_ONLY_school_bus_radio_value={props.CMS_ONLY_school_bus_radio_value}
-            />
-          ) : (
-            <PassengerTransportCdlQuestion
-              taskId={props.task.id}
-              onSubmit={onSubmit}
-              formFuncWrapper={FormFuncWrapper}
-              CMS_ONLY_show_error={props.CMS_ONLY_show_error}
-              schoolBusRadioValue={schoolBusRadioValue}
-              setSchoolBusRadioValue={setSchoolBusRadioValue}
-              passengersRadioValue={passengersRadioValue}
-              setPassengersRadioValue={setPassengersRadioValue}
-            />
-          )}
-        </div>
-      </DataFormErrorMapContext.Provider>
-    </>
+        ) : (
+          <PassengerTransportCdlQuestion
+            taskId={props.task.id}
+            onSubmit={onSubmit}
+            formFuncWrapper={FormFuncWrapper}
+            CMS_ONLY_show_error={props.CMS_ONLY_show_error}
+            schoolBusRadioValue={schoolBusRadioValue}
+            setSchoolBusRadioValue={setSchoolBusRadioValue}
+            passengersRadioValue={passengersRadioValue}
+            setPassengersRadioValue={setPassengersRadioValue}
+          />
+        )}
+      </div>
+    </DataFormErrorMapContext.Provider>
   );
 };

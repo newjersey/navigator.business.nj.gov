@@ -73,6 +73,7 @@ export const LegalStructureDropDown = <T,>(props: Props<T>): ReactElement => {
 
   const renderValue = (value: unknown): ReactNode => {
     if (value === "") {
+      // biome-ignore lint/complexity/noUselessFragments: an empty fragment keeps the empty Select display truly empty; null makes MUI insert a zero-width-space placeholder span
       return <></>;
     }
 
@@ -82,41 +83,39 @@ export const LegalStructureDropDown = <T,>(props: Props<T>): ReactElement => {
   };
 
   return (
-    <>
-      <div className={`${props.fullWidth ? "" : "text-field-width-default"}`}>
-        <FormControl variant="outlined" fullWidth error={isFormFieldInvalid}>
-          <Select
-            fullWidth
-            displayEmpty
-            value={state.profileData.legalStructureId || ""}
-            onChange={handleLegalStructure}
-            onBlur={performValidation}
-            name="legal-structure"
-            inputProps={{
-              "aria-label": "Business structure",
-              "data-testid": "legal-structure",
-            }}
-            renderValue={renderValue}
-            disabled={props.disabled}
-          >
-            {LegalStructuresOrdered.map((legalStructure) => {
-              return (
-                <MenuItem
-                  key={legalStructure.id}
-                  value={legalStructure.id}
-                  data-testid={legalStructure.id}
-                >
-                  {renderOption(legalStructure.id)}
-                </MenuItem>
-              );
-            })}
-          </Select>
-        </FormControl>
-        <FormHelperText className={"text-error-dark"}>
-          {isFormFieldInvalid &&
-            Config.profileDefaults.fields.legalStructureId.default.errorTextRequired}
-        </FormHelperText>
-      </div>
-    </>
+    <div className={`${props.fullWidth ? "" : "text-field-width-default"}`}>
+      <FormControl variant="outlined" fullWidth error={isFormFieldInvalid}>
+        <Select
+          fullWidth
+          displayEmpty
+          value={state.profileData.legalStructureId || ""}
+          onChange={handleLegalStructure}
+          onBlur={performValidation}
+          name="legal-structure"
+          inputProps={{
+            "aria-label": "Business structure",
+            "data-testid": "legal-structure",
+          }}
+          renderValue={renderValue}
+          disabled={props.disabled}
+        >
+          {LegalStructuresOrdered.map((legalStructure) => {
+            return (
+              <MenuItem
+                key={legalStructure.id}
+                value={legalStructure.id}
+                data-testid={legalStructure.id}
+              >
+                {renderOption(legalStructure.id)}
+              </MenuItem>
+            );
+          })}
+        </Select>
+      </FormControl>
+      <FormHelperText className={"text-error-dark"}>
+        {isFormFieldInvalid &&
+          Config.profileDefaults.fields.legalStructureId.default.errorTextRequired}
+      </FormHelperText>
+    </div>
   );
 };

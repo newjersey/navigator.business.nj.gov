@@ -29,12 +29,10 @@ export const DashboardHeader = (): ReactElement => {
       : Config.dashboardHeaderDefaults.noUserNameHeaderText;
   };
   return (
-    <>
-      <div className="margin-bottom-4" data-testid="dashboard-header">
-        <Heading level={1} className={`margin-top-0 break-word`}>
-          {getHeader()}
-        </Heading>
-      </div>
-    </>
+    <div className="margin-bottom-4" data-testid="dashboard-header">
+      <Heading level={1} className={`margin-top-0 break-word`}>
+        {getHeader()}
+      </Heading>
+    </div>
   );
 };
