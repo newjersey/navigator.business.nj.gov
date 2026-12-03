@@ -112,7 +112,7 @@ export function resolveNodeVersion(nodeArg: string | undefined, releases: NodeRe
   const majorVersionMatch = nodeArg.match(/^(\d+)(?:\.x)?$/);
 
   if (majorVersionMatch) {
-    const major = parseInt(majorVersionMatch[1]);
+    const major = parseInt(majorVersionMatch[1], 10);
     const latest = findLatestInMajorVersion(releases, major);
     return latest.version.replace(/^v/, "");
   }

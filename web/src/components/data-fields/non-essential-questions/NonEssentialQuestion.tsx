@@ -52,46 +52,44 @@ export const NonEssentialQuestion = (props: Props): ReactElement => {
   return (
     <>
       {nonEssentialQuestionText && (
-        <>
-          <section ref={nonEssentialQuestion} className="margin-top-3">
-            <Content>
-              {`${convertTextToMarkdownBold(nonEssentialQuestionText)} ${
-                Config.profileDefaults.fields.nonEssentialQuestions.default.optionalText
-              }`}
-            </Content>
-            <FormControl fullWidth>
-              <RadioGroup
-                aria-label={nonEssentialQuestionText}
-                name={props.essentialQuestionId}
-                value={state.profileData.nonEssentialRadioAnswers?.[props.essentialQuestionId]}
-                onChange={handleChange}
-                row
-                data-testid={`${props.essentialQuestionId}-essential-question`}
-              >
-                <FormControlLabel
-                  style={{ alignItems: "center" }}
-                  labelPlacement="end"
-                  data-testid={`${props.essentialQuestionId}-radio-yes`}
-                  value={true}
-                  control={<Radio color="primary" />}
-                  label={
-                    Config.profileDefaults.fields.nonEssentialQuestions.default.radioButtonTrueText
-                  }
-                />
-                <FormControlLabel
-                  style={{ alignItems: "center" }}
-                  labelPlacement="end"
-                  data-testid={`${props.essentialQuestionId}-radio-no`}
-                  value={false}
-                  control={<Radio color="primary" />}
-                  label={
-                    Config.profileDefaults.fields.nonEssentialQuestions.default.radioButtonFalseText
-                  }
-                />
-              </RadioGroup>
-            </FormControl>
-          </section>
-        </>
+        <section ref={nonEssentialQuestion} className="margin-top-3">
+          <Content>
+            {`${convertTextToMarkdownBold(nonEssentialQuestionText)} ${
+              Config.profileDefaults.fields.nonEssentialQuestions.default.optionalText
+            }`}
+          </Content>
+          <FormControl fullWidth>
+            <RadioGroup
+              aria-label={nonEssentialQuestionText}
+              name={props.essentialQuestionId}
+              value={state.profileData.nonEssentialRadioAnswers?.[props.essentialQuestionId]}
+              onChange={handleChange}
+              row
+              data-testid={`${props.essentialQuestionId}-essential-question`}
+            >
+              <FormControlLabel
+                style={{ alignItems: "center" }}
+                labelPlacement="end"
+                data-testid={`${props.essentialQuestionId}-radio-yes`}
+                value={true}
+                control={<Radio color="primary" />}
+                label={
+                  Config.profileDefaults.fields.nonEssentialQuestions.default.radioButtonTrueText
+                }
+              />
+              <FormControlLabel
+                style={{ alignItems: "center" }}
+                labelPlacement="end"
+                data-testid={`${props.essentialQuestionId}-radio-no`}
+                value={false}
+                control={<Radio color="primary" />}
+                label={
+                  Config.profileDefaults.fields.nonEssentialQuestions.default.radioButtonFalseText
+                }
+              />
+            </RadioGroup>
+          </FormControl>
+        </section>
       )}
     </>
   );

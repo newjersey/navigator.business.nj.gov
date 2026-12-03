@@ -199,145 +199,143 @@ export const AnytimeActionSearch = (props: Props): ReactElement => {
   };
 
   return (
-    <>
-      <span className={isDesktopAndUp ? "flex" : "flex-column"}>
-        <Autocomplete
-          open={open}
-          onOpen={() => setOpen(true)}
-          onClose={() => setOpen(false)}
-          renderInput={(params): ReactElement => {
-            return (
-              <TextField
-                {...params}
-                placeholder={
-                  isFocused ? "" : Config.dashboardAnytimeActionDefaults.searchFieldHintText
-                }
-                onFocus={() => {
-                  setIsFocused(true);
-                  setOpen(true);
-                }}
-                onBlur={() => setIsFocused(false)}
-                variant="outlined"
-                slotProps={{
-                  ...params.slotProps,
+    <span className={isDesktopAndUp ? "flex" : "flex-column"}>
+      <Autocomplete
+        open={open}
+        onOpen={() => setOpen(true)}
+        onClose={() => setOpen(false)}
+        renderInput={(params): ReactElement => {
+          return (
+            <TextField
+              {...params}
+              placeholder={
+                isFocused ? "" : Config.dashboardAnytimeActionDefaults.searchFieldHintText
+              }
+              onFocus={() => {
+                setIsFocused(true);
+                setOpen(true);
+              }}
+              onBlur={() => setIsFocused(false)}
+              variant="outlined"
+              slotProps={{
+                ...params.slotProps,
 
-                  input: {
-                    ...params.slotProps.input,
-                    startAdornment: <img className="" src="/img/search.svg" alt="" />,
-                  },
+                input: {
+                  ...params.slotProps.input,
+                  startAdornment: <img className="" src="/img/search.svg" alt="" />,
+                },
 
-                  htmlInput: {
-                    "aria-label": "anytimeActionSearch",
-                    "data-testid": "anytimeActionSearch",
-                    ...params.slotProps.htmlInput,
-                    className: `disable-focus-outline ${params.slotProps.htmlInput.className}`,
-                  },
-                }}
-              />
-            );
-          }}
-          onInputChange={(_event, newInputValue) => {
-            setInputValue(newInputValue);
-          }}
-          inputValue={inputValue}
-          getOptionLabel={(option: AnytimeActionWithTypeAndCategory | string) => {
-            if (typeof option === "string") {
-              return option;
-            }
-            return option.name;
-          }}
-          isOptionEqualToValue={(option, value) => {
-            return option.name === value.name && option.filename === value.filename;
-          }}
-          // Currently just showing the first category
-          groupBy={(option) => option.category[0].categoryName}
-          renderGroup={(params) => {
-            return (
-              <li key={params.key} className="anytime-action-header-group">
-                <div className="padding-left-2 font-body-2xs text-base">{params.group}</div>
-                <ul className="anytime-action-dropdown-ul-list-container">{params.children}</ul>
-              </li>
-            );
-          }}
-          options={getApplicableAnytimeActions()}
-          filterOptions={(options, state) => {
-            const searchValue = state.inputValue.toLowerCase();
-            if (searchValue === "") {
-              return options;
-            }
-            return options.filter((option) => {
-              if (option.synonyms) {
-                for (const synonym of option.synonyms) {
-                  if (synonym.toLowerCase().includes(searchValue)) {
-                    return true;
-                  }
+                htmlInput: {
+                  "aria-label": "anytimeActionSearch",
+                  "data-testid": "anytimeActionSearch",
+                  ...params.slotProps.htmlInput,
+                  className: `disable-focus-outline ${params.slotProps.htmlInput.className}`,
+                },
+              }}
+            />
+          );
+        }}
+        onInputChange={(_event, newInputValue) => {
+          setInputValue(newInputValue);
+        }}
+        inputValue={inputValue}
+        getOptionLabel={(option: AnytimeActionWithTypeAndCategory | string) => {
+          if (typeof option === "string") {
+            return option;
+          }
+          return option.name;
+        }}
+        isOptionEqualToValue={(option, value) => {
+          return option.name === value.name && option.filename === value.filename;
+        }}
+        // Currently just showing the first category
+        groupBy={(option) => option.category[0].categoryName}
+        renderGroup={(params) => {
+          return (
+            <li key={params.key} className="anytime-action-header-group">
+              <div className="padding-left-2 font-body-2xs text-base">{params.group}</div>
+              <ul className="anytime-action-dropdown-ul-list-container">{params.children}</ul>
+            </li>
+          );
+        }}
+        options={getApplicableAnytimeActions()}
+        filterOptions={(options, state) => {
+          const searchValue = state.inputValue.toLowerCase();
+          if (searchValue === "") {
+            return options;
+          }
+          return options.filter((option) => {
+            if (option.synonyms) {
+              for (const synonym of option.synonyms) {
+                if (synonym.toLowerCase().includes(searchValue)) {
+                  return true;
                 }
               }
-              return (
-                option.name.toLowerCase().includes(searchValue) ||
-                option.description?.toLowerCase().includes(searchValue)
-              );
-            });
-          }}
-          onChange={(_event, value) => {
-            if (value !== null) {
-              handleAnytimeActionClick(value);
             }
-          }}
-          noOptionsText={
-            <Content>
-              {templateEval(Config.dashboardAnytimeActionDefaults.searchHasNoOptionsText, {
-                inputValue: inputValue,
-              })}
-            </Content>
-          }
-          renderOption={(
-            _props,
-            option: AnytimeActionWithTypeAndCategory,
-            { inputValue },
-          ): ReactElement => {
-            const titleText = getBoldedTextComponent(inputValue, option.name);
-            const descriptionText = getBoldedTextComponent(inputValue, option.description ?? "");
-
             return (
-              // must fix for keyboard
-              // biome-ignore lint/a11y/noNoninteractiveElementInteractions: the spread MUI option props give this <li> role="option"
-              <li
-                data-testid={`${option.filename}-option`}
-                {..._props}
-                className={`${_props.className} anytime-action-dropdown-option fdr`}
-                key={option.filename}
-                onClick={() => {
-                  handleAnytimeActionClick(option);
-                }}
-                onKeyDown={(event: React.KeyboardEvent) => {
-                  if (event.key === "Enter") {
-                    handleAnytimeActionClick(option);
-                  }
-                }}
-              >
-                <img src="/img/subdirectory_arrow_right.svg" alt="" key={"subdirectory_arrow"} />
-                <div className="fdc" key={option.filename}>
-                  <AnytimeActionSearchElement secondaryText={descriptionText}>
-                    {titleText}
-                  </AnytimeActionSearchElement>
-                </div>
-              </li>
+              option.name.toLowerCase().includes(searchValue) ||
+              option.description?.toLowerCase().includes(searchValue)
             );
-          }}
-          className={" anytime-action-dropdown width-100 "}
-          slotProps={{
-            popper: {
-              modifiers: [
-                {
-                  name: "flip",
-                  enabled: false,
-                },
-              ],
-            },
-          }}
-        />
-      </span>
-    </>
+          });
+        }}
+        onChange={(_event, value) => {
+          if (value !== null) {
+            handleAnytimeActionClick(value);
+          }
+        }}
+        noOptionsText={
+          <Content>
+            {templateEval(Config.dashboardAnytimeActionDefaults.searchHasNoOptionsText, {
+              inputValue: inputValue,
+            })}
+          </Content>
+        }
+        renderOption={(
+          _props,
+          option: AnytimeActionWithTypeAndCategory,
+          { inputValue },
+        ): ReactElement => {
+          const titleText = getBoldedTextComponent(inputValue, option.name);
+          const descriptionText = getBoldedTextComponent(inputValue, option.description ?? "");
+
+          return (
+            // must fix for keyboard
+            // biome-ignore lint/a11y/noNoninteractiveElementInteractions: the spread MUI option props give this <li> role="option"
+            <li
+              data-testid={`${option.filename}-option`}
+              {..._props}
+              className={`${_props.className} anytime-action-dropdown-option fdr`}
+              key={option.filename}
+              onClick={() => {
+                handleAnytimeActionClick(option);
+              }}
+              onKeyDown={(event: React.KeyboardEvent) => {
+                if (event.key === "Enter") {
+                  handleAnytimeActionClick(option);
+                }
+              }}
+            >
+              <img src="/img/subdirectory_arrow_right.svg" alt="" key={"subdirectory_arrow"} />
+              <div className="fdc" key={option.filename}>
+                <AnytimeActionSearchElement secondaryText={descriptionText}>
+                  {titleText}
+                </AnytimeActionSearchElement>
+              </div>
+            </li>
+          );
+        }}
+        className={" anytime-action-dropdown width-100 "}
+        slotProps={{
+          popper: {
+            modifiers: [
+              {
+                name: "flip",
+                enabled: false,
+              },
+            ],
+          },
+        }}
+      />
+    </span>
   );
 };

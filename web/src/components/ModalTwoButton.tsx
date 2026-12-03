@@ -29,26 +29,24 @@ export const ModalTwoButton = (props: Props): ReactElement => {
       data-testid="modal-content"
     >
       <ReverseOrderInMobile>
-        <>
-          <SecondaryButton
+        <SecondaryButton
+          isColor="primary"
+          dataTestId="modal-button-secondary"
+          onClick={props.secondaryButtonOnClick ?? props.close}
+        >
+          {props.secondaryButtonText}
+        </SecondaryButton>
+        <div className="margin-bottom-2 mobile-lg:margin-bottom-0">
+          <PrimaryButton
             isColor="primary"
-            dataTestId="modal-button-secondary"
-            onClick={props.secondaryButtonOnClick ?? props.close}
+            isRightMarginRemoved={true}
+            isLoading={props.isLoading}
+            onClick={props.primaryButtonOnClick}
+            dataTestId="modal-button-primary"
           >
-            {props.secondaryButtonText}
-          </SecondaryButton>
-          <div className="margin-bottom-2 mobile-lg:margin-bottom-0">
-            <PrimaryButton
-              isColor="primary"
-              isRightMarginRemoved={true}
-              isLoading={props.isLoading}
-              onClick={props.primaryButtonOnClick}
-              dataTestId="modal-button-primary"
-            >
-              {props.primaryButtonText}
-            </PrimaryButton>
-          </div>
-        </>
+            {props.primaryButtonText}
+          </PrimaryButton>
+        </div>
       </ReverseOrderInMobile>
     </div>
   );

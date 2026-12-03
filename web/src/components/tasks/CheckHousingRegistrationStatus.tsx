@@ -109,9 +109,9 @@ export const CheckHousingRegistrationStatus = (props: Props): ReactElement => {
     };
   };
 
-  const getErrorAlert = (): ReactElement => {
+  const getErrorAlert = (): ReactElement | null => {
     if (!props.error) {
-      return <></>;
+      return null;
     }
 
     return (

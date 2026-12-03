@@ -121,28 +121,26 @@ export const RemoveBusinessModal = (props: Props): ReactElement => {
       data-testid="modal-content"
     >
       <ReverseOrderInMobile>
-        <>
-          <LiveChatHelpButton
-            analyticsEvent={analytics.event.remove_business_modal_help_button.click.open_live_chat}
-          />
-          <SecondaryButton
-            isColor="border-dark-red"
-            dataTestId="modal-button-secondary"
-            onClick={close}
+        <LiveChatHelpButton
+          analyticsEvent={analytics.event.remove_business_modal_help_button.click.open_live_chat}
+        />
+        <SecondaryButton
+          isColor="border-dark-red"
+          dataTestId="modal-button-secondary"
+          onClick={close}
+        >
+          {Config.removeBusinessModal.cancelButtonText}
+        </SecondaryButton>
+        <div className="margin-bottom-2 mobile-lg:margin-bottom-0">
+          <PrimaryButton
+            isColor="error"
+            isRightMarginRemoved={true}
+            onClick={removeBusiness}
+            dataTestId="modal-button-primary"
           >
-            {Config.removeBusinessModal.cancelButtonText}
-          </SecondaryButton>
-          <div className="margin-bottom-2 mobile-lg:margin-bottom-0">
-            <PrimaryButton
-              isColor="error"
-              isRightMarginRemoved={true}
-              onClick={removeBusiness}
-              dataTestId="modal-button-primary"
-            >
-              {Config.removeBusinessModal.removeBusinessButtonText}
-            </PrimaryButton>
-          </div>
-        </>
+            {Config.removeBusinessModal.removeBusinessButtonText}
+          </PrimaryButton>
+        </div>
       </ReverseOrderInMobile>
     </div>
   );

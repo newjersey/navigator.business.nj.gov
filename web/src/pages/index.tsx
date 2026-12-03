@@ -98,17 +98,15 @@ const Home = (): ReactElement => {
             }`}
           >
             {isDesktopAndUp ? (
-              <>
-                <div className="landing-feature-text">
-                  <Heading
-                    level={2}
-                    className="text-base-darkest margin-bottom-4 desktop:margin-bottom-3"
-                  >
-                    {headingText}
-                  </Heading>
-                  <div className="text-base-dark">{supportingText}</div>
-                </div>
-              </>
+              <div className="landing-feature-text">
+                <Heading
+                  level={2}
+                  className="text-base-darkest margin-bottom-4 desktop:margin-bottom-3"
+                >
+                  {headingText}
+                </Heading>
+                <div className="text-base-dark">{supportingText}</div>
+              </div>
             ) : (
               <>
                 <Heading

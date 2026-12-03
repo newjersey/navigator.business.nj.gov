@@ -16,9 +16,5 @@ export const EmploymentAgency = (): ReactElement => {
       fieldName: "employmentAgency",
     });
 
-  return (
-    <>
-      <Content>{contentFromConfig.description}</Content>
-    </>
-  );
+  return <Content>{contentFromConfig.description}</Content>;
 };

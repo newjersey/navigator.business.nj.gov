@@ -17,7 +17,7 @@ export const FocusTrappedSidebar = ({
   isOpen,
   delayTime = 300,
   CMS_ONLY_disable_focus_trap,
-}: Props): ReactElement => {
+}: Props): ReactElement | null => {
   const [showDiv, setShowDiv] = useState(false);
 
   useEffect(() => {
@@ -53,7 +53,5 @@ export const FocusTrappedSidebar = ({
     >
       {children}
     </FocusTrap>
-  ) : (
-    <></>
-  );
+  ) : null;
 };

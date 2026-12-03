@@ -98,37 +98,33 @@ export const XrayStatusHeader = (props: Props): ReactElement => {
         >
           {getTextByStatus[props.xrayRegistrationStatus].description}
           {props.xrayRegistrationStatus === "EXPIRED" && (
-            <>
-              <UnStyledButton
-                isBgTransparent
-                isUnderline
-                isButtonALink
-                isTextBold={false}
-                className={`text-error-darker text-normal padding-0 margin-left-05`}
-                onClick={() => {
-                  analytics.event.xray_registration_expired_status_card.click.xray_renewal_started_expired_card();
-                  router?.push(Config.xrayRegistrationTask.renewRegistrationLink);
-                }}
-              >
-                <span className="hover:text-error-dark text-underline">
-                  {Config.xrayRegistrationTask.expiredDescriptionCallToAction}
-                </span>
-              </UnStyledButton>
-            </>
+            <UnStyledButton
+              isBgTransparent
+              isUnderline
+              isButtonALink
+              isTextBold={false}
+              className={`text-error-darker text-normal padding-0 margin-left-05`}
+              onClick={() => {
+                analytics.event.xray_registration_expired_status_card.click.xray_renewal_started_expired_card();
+                router?.push(Config.xrayRegistrationTask.renewRegistrationLink);
+              }}
+            >
+              <span className="hover:text-error-dark text-underline">
+                {Config.xrayRegistrationTask.expiredDescriptionCallToAction}
+              </span>
+            </UnStyledButton>
           )}
           {props.xrayRegistrationStatus === "INACTIVE" && (
-            <>
-              <UnStyledButton
-                isBgTransparent
-                isUnderline
-                isButtonALink
-                isTextBold={false}
-                className={`text-secondary-darker hover:text-secondary-dark text-normal text-align-left padding-0 margin-left-05`}
-                onClick={props.goToRegistrationTab}
-              >
-                {Config.xrayRegistrationTask.inactiveDescriptionCallToAction}
-              </UnStyledButton>
-            </>
+            <UnStyledButton
+              isBgTransparent
+              isUnderline
+              isButtonALink
+              isTextBold={false}
+              className={`text-secondary-darker hover:text-secondary-dark text-normal text-align-left padding-0 margin-left-05`}
+              onClick={props.goToRegistrationTab}
+            >
+              {Config.xrayRegistrationTask.inactiveDescriptionCallToAction}
+            </UnStyledButton>
           )}
         </div>
       </div>

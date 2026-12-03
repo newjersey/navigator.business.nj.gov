@@ -69,7 +69,7 @@ export default function TwoTabDashboardLayout(props: Props): ReactElement {
 
   const getIndicator = (): ReactNode => {
     if (!business?.preferences.phaseNewlyChanged) {
-      return <></>;
+      return null;
     }
     return (
       <span className="margin-left-1 font-body-xl text-error" data-testid="for-you-indicator">

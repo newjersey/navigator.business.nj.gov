@@ -41,7 +41,7 @@ interface Props {
   hadLegalStructureOnMount?: boolean;
 }
 
-export const TaxAccessStepTwo = (props: Props): ReactElement => {
+export const TaxAccessStepTwo = (props: Props): ReactElement | null => {
   const { Config } = useConfig();
   const { updateQueue } = useUserData();
   const { queueUpdateTaskProgress } = useUpdateTaskProgress();
@@ -211,7 +211,7 @@ export const TaxAccessStepTwo = (props: Props): ReactElement => {
     () => analytics.event.tax_calendar.submit.tax_calendar_validation_error(),
   );
 
-  if (profileData.legalStructureId === undefined) return <></>;
+  if (profileData.legalStructureId === undefined) return null;
 
   return (
     <DataFormErrorMapContext.Provider value={formContextState}>

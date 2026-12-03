@@ -235,14 +235,14 @@ const ListOrCheckbox = (props: MarkdownElementProps): ReactElement => {
 };
 
 const InlineIcon = (props: MarkdownIconProps): ReactElement => {
-  const getIconByType = (): ReactElement => {
+  const getIconByType = (): ReactElement | null => {
     switch (props.type as InlineIconType) {
       case "green checkmark":
         return <Icon className="inline-icon text-green" iconName="check_circle" />;
       case "red x mark":
         return <Icon className="inline-icon text-red" iconName="cancel" />;
       default:
-        return <></>;
+        return null;
     }
   };
 

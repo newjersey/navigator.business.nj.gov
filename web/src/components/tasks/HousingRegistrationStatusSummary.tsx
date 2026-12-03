@@ -109,9 +109,7 @@ export const HousingRegistrationStatusSummary = (props: Props): ReactElement => 
           );
         default:
           return (
-            <>
-              <Icon className={`inline-icon ${details.iconTextColor}`} iconName={details.icon} />
-            </>
+            <Icon className={`inline-icon ${details.iconTextColor}`} iconName={details.icon} />
           );
       }
     };
