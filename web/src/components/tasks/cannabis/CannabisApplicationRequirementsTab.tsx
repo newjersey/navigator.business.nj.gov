@@ -40,42 +40,38 @@ export const CannabisApplicationRequirementsTab = (props: Props): ReactElement =
         <Content>{Config.cannabisApplyForLicense.applicationPageHelperText}</Content>
         <hr />
         {(props.CMS_ONLY_isAnnual || props.task.id === "annual-license-cannabis") && (
-          <>
-            <Accordion defaultExpanded={true} className="margin-top-2">
-              <AccordionSummary
-                aria-controls={`${Config.cannabisApplyForLicense.generalApplicationNeeds}-content`}
-                expandIcon={expandIcon()}
-              >
-                <Heading level={2} className="margin-0-override">
-                  {Config.cannabisApplyForLicense.generalApplicationNeeds}
-                </Heading>
-              </AccordionSummary>
-              <AccordionDetails>
-                <div data-testid="annualGeneralRequirements">
-                  <Content>{Config.cannabisApplyForLicense.annualGeneralRequirements}</Content>
-                </div>
-              </AccordionDetails>
-            </Accordion>
-          </>
+          <Accordion defaultExpanded={true} className="margin-top-2">
+            <AccordionSummary
+              aria-controls={`${Config.cannabisApplyForLicense.generalApplicationNeeds}-content`}
+              expandIcon={expandIcon()}
+            >
+              <Heading level={2} className="margin-0-override">
+                {Config.cannabisApplyForLicense.generalApplicationNeeds}
+              </Heading>
+            </AccordionSummary>
+            <AccordionDetails>
+              <div data-testid="annualGeneralRequirements">
+                <Content>{Config.cannabisApplyForLicense.annualGeneralRequirements}</Content>
+              </div>
+            </AccordionDetails>
+          </Accordion>
         )}
         {(props.CMS_ONLY_isConditional || props.task.id === "conditional-permit-cannabis") && (
-          <>
-            <Accordion defaultExpanded={true} className="margin-top-2">
-              <AccordionSummary
-                aria-controls={`${Config.cannabisApplyForLicense.generalApplicationNeeds}-content`}
-                expandIcon={expandIcon()}
-              >
-                <Heading level={2} className="margin-0-override">
-                  {Config.cannabisApplyForLicense.generalApplicationNeeds}
-                </Heading>
-              </AccordionSummary>
-              <AccordionDetails>
-                <div data-testid="conditionalGeneralRequirements">
-                  <Content>{Config.cannabisApplyForLicense.conditionalGeneralRequirements}</Content>
-                </div>
-              </AccordionDetails>
-            </Accordion>
-          </>
+          <Accordion defaultExpanded={true} className="margin-top-2">
+            <AccordionSummary
+              aria-controls={`${Config.cannabisApplyForLicense.generalApplicationNeeds}-content`}
+              expandIcon={expandIcon()}
+            >
+              <Heading level={2} className="margin-0-override">
+                {Config.cannabisApplyForLicense.generalApplicationNeeds}
+              </Heading>
+            </AccordionSummary>
+            <AccordionDetails>
+              <div data-testid="conditionalGeneralRequirements">
+                <Content>{Config.cannabisApplyForLicense.conditionalGeneralRequirements}</Content>
+              </div>
+            </AccordionDetails>
+          </Accordion>
         )}
         {(props.CMS_ONLY_isAnnual || business?.profileData.cannabisMicrobusiness) && (
           <>

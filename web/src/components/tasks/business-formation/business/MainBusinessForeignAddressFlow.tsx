@@ -68,24 +68,22 @@ export const MainBusinessForeignAddressFlow = (): ReactElement => {
           onChange={(event): void => onChange(event.target.value as FlowBusinessLocationType)}
           row
         >
-          <>
-            <FormControlLabel
-              style={{ alignItems: "center" }}
-              labelPlacement="end"
-              data-testid={"address-radio-us"}
-              value={"US"}
-              control={<Radio color="primary" />}
-              label={"US address"}
-            />
-            <FormControlLabel
-              style={{ alignItems: "center" }}
-              labelPlacement="end"
-              data-testid={"address-radio-intl"}
-              value={"INTL"}
-              control={<Radio color="primary" />}
-              label={"International address"}
-            />
-          </>
+          <FormControlLabel
+            style={{ alignItems: "center" }}
+            labelPlacement="end"
+            data-testid={"address-radio-us"}
+            value={"US"}
+            control={<Radio color="primary" />}
+            label={"US address"}
+          />
+          <FormControlLabel
+            style={{ alignItems: "center" }}
+            labelPlacement="end"
+            data-testid={"address-radio-intl"}
+            value={"INTL"}
+            control={<Radio color="primary" />}
+            label={"International address"}
+          />
         </RadioGroup>
       </FormControl>
       {state.formationFormData.businessLocationType === "US" ? (

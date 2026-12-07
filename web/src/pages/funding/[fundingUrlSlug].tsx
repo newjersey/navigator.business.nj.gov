@@ -47,15 +47,13 @@ export const FundingElement = (props: { funding: Funding }): ReactElement => {
                 DUE: {props.funding.dueDate}{" "}
               </span>
             )}
-            {!props.funding.dueDate && props.funding.status && (
-              <>
-                {isLargeScreen ? (
-                  <span className="text-base">{props.funding.status.toUpperCase()}</span>
-                ) : (
-                  <div className="text-base margin-top-1">{props.funding.status.toUpperCase()}</div>
-                )}
-              </>
-            )}
+            {!props.funding.dueDate &&
+              props.funding.status &&
+              (isLargeScreen ? (
+                <span className="text-base">{props.funding.status.toUpperCase()}</span>
+              ) : (
+                <div className="text-base margin-top-1">{props.funding.status.toUpperCase()}</div>
+              ))}
           </div>
         </div>
         <Content>{props.funding.summaryDescriptionMd}</Content>

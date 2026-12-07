@@ -42,55 +42,53 @@ export const SidebarCardGeneric = (props: Props): ReactElement => {
   );
 
   return (
-    <>
+    <div
+      className={`padding-3 radius-md margin-bottom-3 ${
+        sideBarCardGradientBackground[props.card.id]
+      }`}
+      {...{ "data-testid": props.card.id }}
+    >
+      {props.card.header && (
+        <div className="radius-top-md">
+          <div className="flex flex-justify">
+            <Heading level={3} className="margin-0-override text-white">
+              <span>
+                <ModifiedContent>{props.card.header}</ModifiedContent>
+              </span>
+            </Heading>
+            {props.card.hasCloseButton && (
+              <UnStyledButton onClick={closeSelf} ariaLabel="Close">
+                <Icon className="font-sans-xl text-white" iconName="close" />
+              </UnStyledButton>
+            )}
+          </div>
+        </div>
+      )}
       <div
-        className={`padding-3 radius-md margin-bottom-3 ${
-          sideBarCardGradientBackground[props.card.id]
+        className={`padding-top-205 text-base radius-bottom-md text-white ${
+          !props.card.header && "radius-top-md"
         }`}
-        {...{ "data-testid": props.card.id }}
       >
-        {props.card.header && (
-          <div className="radius-top-md">
-            <div className="flex flex-justify">
-              <Heading level={3} className="margin-0-override text-white">
-                <span>
-                  <ModifiedContent>{props.card.header}</ModifiedContent>
-                </span>
-              </Heading>
-              {props.card.hasCloseButton && (
-                <UnStyledButton onClick={closeSelf} ariaLabel="Close">
-                  <Icon className="font-sans-xl text-white" iconName="close" />
-                </UnStyledButton>
-              )}
-            </div>
+        {props.card.preBodySpanButtonText && (
+          <UnStyledButton
+            isTextBold
+            onClick={props.preBodyButtonOnClick}
+            dataTestid={`${props.card.id}-preBodyButtonText`}
+          >
+            <span className="text-white text-underline margin-right-05">
+              {props.card.preBodySpanButtonText}
+            </span>
+          </UnStyledButton>
+        )}
+        <Content className="text-white display-inline anchor-element-text-white-override go-to-profile-display-inline-children-p">
+          {props.card.contentMd}
+        </Content>
+        {props.ctaOnClick && props.card.ctaText && (
+          <div className="margin-top-205 flex flex-justify-center desktop:flex-justify-end">
+            {ctaButton}
           </div>
         )}
-        <div
-          className={`padding-top-205 text-base radius-bottom-md text-white ${
-            !props.card.header && "radius-top-md"
-          }`}
-        >
-          {props.card.preBodySpanButtonText && (
-            <UnStyledButton
-              isTextBold
-              onClick={props.preBodyButtonOnClick}
-              dataTestid={`${props.card.id}-preBodyButtonText`}
-            >
-              <span className="text-white text-underline margin-right-05">
-                {props.card.preBodySpanButtonText}
-              </span>
-            </UnStyledButton>
-          )}
-          <Content className="text-white display-inline anchor-element-text-white-override go-to-profile-display-inline-children-p">
-            {props.card.contentMd}
-          </Content>
-          {props.ctaOnClick && props.card.ctaText && (
-            <div className="margin-top-205 flex flex-justify-center desktop:flex-justify-end">
-              {ctaButton}
-            </div>
-          )}
-        </div>
       </div>
-    </>
+    </div>
   );
 };

@@ -21,7 +21,7 @@ export const ActionBarLayout = (props: Props): ReactElement => {
       )}
 
       {props.disableReverseOrderInMobile ? (
-        <>{props.children}</>
+        props.children
       ) : (
         <ReverseOrderInMobile className="mobile-lg:flex-justify-end">
           {props.children}

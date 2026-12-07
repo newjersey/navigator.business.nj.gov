@@ -212,7 +212,7 @@ export const XrayStatus = (props: Props): ReactElement => {
     }
 
     if (!props.error) {
-      return <></>;
+      return null;
     } else if (props.error === "NOT_FOUND") {
       return (
         <Alert dataTestid={`error-alert-${props.error}`} variant="warning">

@@ -28,7 +28,7 @@ export const Task = (props: Props): ReactElement => {
 
   const renderRequiredLabel = (): ReactNode => {
     if (!props.task.required || !props.showRequiredLabel) {
-      return <></>;
+      return null;
     }
     return (
       <span

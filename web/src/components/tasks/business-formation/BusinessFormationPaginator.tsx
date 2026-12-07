@@ -463,7 +463,7 @@ export const BusinessFormationPaginator = (): ReactElement => {
   const getErrorComponent = (): ReactNode => {
     if (hasGenericApiError()) {
       if (!business?.formationData.formationResponse) {
-        return <></>;
+        return null;
       }
       return (
         <Alert variant="error">
@@ -485,7 +485,7 @@ export const BusinessFormationPaginator = (): ReactElement => {
     }
 
     if (stepsWithErrors.length === 0) {
-      return <></>;
+      return null;
     }
 
     if (isStep("Review")) {
@@ -544,7 +544,7 @@ export const BusinessFormationPaginator = (): ReactElement => {
       );
     }
 
-    return <></>;
+    return null;
   };
 
   return (

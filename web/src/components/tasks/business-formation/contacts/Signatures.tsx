@@ -200,6 +200,7 @@ export const Signatures = (): ReactElement => {
           required
           renderValue={(selected): ReactNode => {
             if (!selected) {
+              // biome-ignore lint/complexity/noUselessFragments: an empty fragment keeps the empty Select display truly empty; null makes MUI insert a zero-width-space placeholder span
               return <></>;
             }
 
@@ -277,24 +278,22 @@ export const Signatures = (): ReactElement => {
     };
 
     return (
-      <>
-        <ScrollableFormFieldWrapper fieldName="signers">
-          <GenericTextField
-            inputWidth="full"
-            value={state.formationFormData.signers[index].name}
-            handleChange={(value: string): void => handleSignerChange(value, index)}
-            error={hasError && doesRowHaveError(index)}
-            onValidation={(): void => {
-              setFieldsInteracted([FIELD_NAME]);
-            }}
-            validationText={getInlineValidationText(needsSignerType)}
-            fieldName="signer"
-            className={`margin-top-0`}
-            ariaLabel={`Signer ${index}`}
-            required
-          />
-        </ScrollableFormFieldWrapper>
-      </>
+      <ScrollableFormFieldWrapper fieldName="signers">
+        <GenericTextField
+          inputWidth="full"
+          value={state.formationFormData.signers[index].name}
+          handleChange={(value: string): void => handleSignerChange(value, index)}
+          error={hasError && doesRowHaveError(index)}
+          onValidation={(): void => {
+            setFieldsInteracted([FIELD_NAME]);
+          }}
+          validationText={getInlineValidationText(needsSignerType)}
+          fieldName="signer"
+          className={`margin-top-0`}
+          ariaLabel={`Signer ${index}`}
+          required
+        />
+      </ScrollableFormFieldWrapper>
     );
   };
 
@@ -318,135 +317,131 @@ export const Signatures = (): ReactElement => {
     state.formationFormData.signers && state.formationFormData.signers?.length > 0;
 
   return (
-    <>
-      <div className="grid-col" data-testid="signers-section">
-        <Heading level={2}>{Config.formation.fields.signers.label}</Heading>
-        <Content>{getDescription()}</Content>
-        <LargeCallout calloutType="informational">
-          <Content>{Config.formation.fields.signers.keepInMindCallout}</Content>
-        </LargeCallout>
-        <div className={`grid-row margin-y-2 flex-align-start`}>
-          <div className={`grid-col`} data-testid="signers-0">
-            {atLeastOneSignerExists && (
+    <div className="grid-col" data-testid="signers-section">
+      <Heading level={2}>{Config.formation.fields.signers.label}</Heading>
+      <Content>{getDescription()}</Content>
+      <LargeCallout calloutType="informational">
+        <Content>{Config.formation.fields.signers.keepInMindCallout}</Content>
+      </LargeCallout>
+      <div className={`grid-row margin-y-2 flex-align-start`}>
+        <div className={`grid-col`} data-testid="signers-0">
+          {atLeastOneSignerExists && (
+            <WithErrorBar
+              hasError={doesRowHaveError(0)}
+              type="ALWAYS"
+              className="grid-row flex-align-start"
+            >
+              <div className="grid-col">
+                <div className="grid-row margin-top-1">
+                  <div className={`grid-col-12 ${needsSignerType ? "tablet:grid-col-6" : ""}`}>
+                    <strong>
+                      <ModifiedContent>{Config.formation.fields.signers.nameLabel}</ModifiedContent>
+                    </strong>
+                    {getSignatureField(0)}
+                  </div>
+                  {needsSignerType && (
+                    <div
+                      className={`${
+                        isTabletAndUp ? "grid-col-6 padding-x-2" : "grid-col-12 margin-y-2"
+                      }`}
+                    >
+                      <strong>
+                        <Content>{Config.formation.fields.signers.titleLabel}</Content>
+                      </strong>
+                      {getTypeField(0)}
+                    </div>
+                  )}
+                </div>
+              </div>
+              <div className="margin-top-1" style={{ marginBottom: "1em" }}>
+                <strong>
+                  <ModifiedContent>{`${Config.formation.fields.signers.columnLabel}`}</ModifiedContent>
+                </strong>
+                {renderSignatureColumn({
+                  index: 0,
+                })}
+              </div>
+            </WithErrorBar>
+          )}
+        </div>
+      </div>
+
+      {(state.formationFormData.signers ?? [])
+        .slice(1)
+        .map((_it: FormationSigner, _index: number) => {
+          const index = _index + 1;
+          return (
+            <div key={`signature-${index}`}>
+              {isTabletAndUp ? null : <hr className="margin-top-2" />}
               <WithErrorBar
-                hasError={doesRowHaveError(0)}
+                hasError={doesRowHaveError(index)}
                 type="ALWAYS"
-                className="grid-row flex-align-start"
+                className="grid-row margin-bottom-1"
               >
                 <div className="grid-col">
-                  <div className="grid-row margin-top-1">
-                    <div className={`grid-col-12 ${needsSignerType ? "tablet:grid-col-6" : ""}`}>
-                      <strong>
-                        <ModifiedContent>
-                          {Config.formation.fields.signers.nameLabel}
-                        </ModifiedContent>
-                      </strong>
-                      {getSignatureField(0)}
-                    </div>
-                    {needsSignerType && (
-                      <div
-                        className={`${
-                          isTabletAndUp ? "grid-col-6 padding-x-2" : "grid-col-12 margin-y-2"
-                        }`}
-                      >
-                        <strong>
-                          <Content>{Config.formation.fields.signers.titleLabel}</Content>
-                        </strong>
-                        {getTypeField(0)}
-                      </div>
-                    )}
-                  </div>
-                </div>
-                <div className="margin-top-1" style={{ marginBottom: "1em" }}>
-                  <strong>
-                    <ModifiedContent>{`${Config.formation.fields.signers.columnLabel}`}</ModifiedContent>
-                  </strong>
-                  {renderSignatureColumn({
-                    index: 0,
-                  })}
-                </div>
-              </WithErrorBar>
-            )}
-          </div>
-        </div>
-
-        {(state.formationFormData.signers ?? [])
-          .slice(1)
-          .map((_it: FormationSigner, _index: number) => {
-            const index = _index + 1;
-            return (
-              <div key={`signature-${index}`}>
-                {isTabletAndUp ? <></> : <hr className="margin-top-2" />}
-                <WithErrorBar
-                  hasError={doesRowHaveError(index)}
-                  type="ALWAYS"
-                  className="grid-row margin-bottom-1"
-                >
-                  <div className="grid-col">
-                    <div className="grid-row flex-align-start" data-testid={`signers-${index}`}>
-                      <div className="grid-col">
-                        <div className="grid-row margin-top-1">
+                  <div className="grid-row flex-align-start" data-testid={`signers-${index}`}>
+                    <div className="grid-col">
+                      <div className="grid-row margin-top-1">
+                        <div
+                          className={`grid-col-12 ${needsSignerType ? "tablet:grid-col-6" : ""}`}
+                        >
+                          <strong>
+                            <ModifiedContent>
+                              {Config.formation.fields.signers.nameLabel}
+                            </ModifiedContent>
+                          </strong>
+                          {getSignatureField(index)}
+                        </div>
+                        {needsSignerType && (
                           <div
-                            className={`grid-col-12 ${needsSignerType ? "tablet:grid-col-6" : ""}`}
+                            className={`${
+                              isTabletAndUp ? "grid-col-6 padding-x-2" : "grid-col-12 margin-y-2"
+                            }`}
                           >
                             <strong>
-                              <ModifiedContent>
-                                {Config.formation.fields.signers.nameLabel}
-                              </ModifiedContent>
+                              <Content>{Config.formation.fields.signers.titleLabel}</Content>
                             </strong>
-                            {getSignatureField(index)}
+                            {getTypeField(index)}
                           </div>
-                          {needsSignerType && (
-                            <div
-                              className={`${
-                                isTabletAndUp ? "grid-col-6 padding-x-2" : "grid-col-12 margin-y-2"
-                              }`}
-                            >
-                              <strong>
-                                <Content>{Config.formation.fields.signers.titleLabel}</Content>
-                              </strong>
-                              {getTypeField(index)}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                      <div className="grid-row margin-top-1" style={{ marginBottom: "1em" }}>
-                        <div>
-                          <strong>
-                            <ModifiedContent>{`${Config.formation.fields.signers.columnLabel}`}</ModifiedContent>
-                          </strong>
-                          {renderSignatureColumn({
-                            index: index,
-                          })}
-                        </div>
-                        {isTabletAndUp &&
-                          renderDeleteColumn({
-                            onClick: (): void => removeSigner(index),
-                          })}
+                        )}
                       </div>
                     </div>
-                    {!isTabletAndUp &&
-                      renderDeleteColumn({
-                        onClick: (): void => removeSigner(index),
-                      })}
+                    <div className="grid-row margin-top-1" style={{ marginBottom: "1em" }}>
+                      <div>
+                        <strong>
+                          <ModifiedContent>{`${Config.formation.fields.signers.columnLabel}`}</ModifiedContent>
+                        </strong>
+                        {renderSignatureColumn({
+                          index: index,
+                        })}
+                      </div>
+                      {isTabletAndUp &&
+                        renderDeleteColumn({
+                          onClick: (): void => removeSigner(index),
+                        })}
+                    </div>
                   </div>
-                </WithErrorBar>
-              </div>
-            );
-          })}
+                  {!isTabletAndUp &&
+                    renderDeleteColumn({
+                      onClick: (): void => removeSigner(index),
+                    })}
+                </div>
+              </WithErrorBar>
+            </div>
+          );
+        })}
 
-        {(state.formationFormData.signers?.length ?? 0) < 10 && (
-          <UnStyledButton onClick={addSignerField} dataTestid="add-new-signer">
-            <Icon iconName="add" />{" "}
-            <span className="text-underline" style={{ textUnderlinePosition: "under" }}>
-              {Config.formation.fields.signers.addButtonText}
-            </span>
-          </UnStyledButton>
-        )}
-        <p className="margin-bottom-2">
-          <em>* {Config.formation.fields.signers.aidText}</em>
-        </p>
-      </div>
-    </>
+      {(state.formationFormData.signers?.length ?? 0) < 10 && (
+        <UnStyledButton onClick={addSignerField} dataTestid="add-new-signer">
+          <Icon iconName="add" />{" "}
+          <span className="text-underline" style={{ textUnderlinePosition: "under" }}>
+            {Config.formation.fields.signers.addButtonText}
+          </span>
+        </UnStyledButton>
+      )}
+      <p className="margin-bottom-2">
+        <em>* {Config.formation.fields.signers.aidText}</em>
+      </p>
+    </div>
   );
 };

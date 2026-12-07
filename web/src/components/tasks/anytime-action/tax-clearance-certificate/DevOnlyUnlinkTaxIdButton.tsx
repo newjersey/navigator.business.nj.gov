@@ -33,9 +33,7 @@ export const DevOnlyUnlinkTaxIdButton = (props: Props): ReactElement => {
             Unlink Tax ID
           </PrimaryButton>
         </div>
-      ) : (
-        <></>
-      )}
+      ) : null}
     </>
   );
 };

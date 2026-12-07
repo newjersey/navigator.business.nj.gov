@@ -22,7 +22,7 @@ interface Props {
   clearGovDeliveryError: () => void;
 }
 
-export const ContactInformationTab = ({ clearGovDeliveryError }: Props): ReactElement => {
+export const ContactInformationTab = ({ clearGovDeliveryError }: Props): ReactElement | null => {
   const { Config } = useConfig();
   const { userData, updateQueue, refresh } = useUserData();
   const [user, setUser] = useState<BusinessUser | undefined>(undefined);
@@ -108,8 +108,8 @@ export const ContactInformationTab = ({ clearGovDeliveryError }: Props): ReactEl
     checkboxId: string,
     labelKey: NotificationTextKey,
     descriptionKey: NotificationTextKey,
-  ): ReactElement => {
-    if (!user) return <></>;
+  ): ReactElement | null => {
+    if (!user) return null;
     return (
       <FormControlLabel
         control={
@@ -130,7 +130,7 @@ export const ContactInformationTab = ({ clearGovDeliveryError }: Props): ReactEl
   };
 
   if (!user) {
-    return <></>;
+    return null;
   }
 
   return (

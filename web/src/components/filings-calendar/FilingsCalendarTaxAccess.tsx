@@ -65,7 +65,7 @@ export const FilingsCalendarTaxAccess = (): ReactElement => {
     );
   };
 
-  const getWidgetComponent = (): ReactElement => {
+  const getWidgetComponent = (): ReactElement | null => {
     if (business?.taxFilingData.registeredISO) {
       if (business?.taxFilingData.state === "PENDING") {
         return (
@@ -87,7 +87,7 @@ export const FilingsCalendarTaxAccess = (): ReactElement => {
           </div>
         );
       } else {
-        return <></>;
+        return null;
       }
     } else {
       return (

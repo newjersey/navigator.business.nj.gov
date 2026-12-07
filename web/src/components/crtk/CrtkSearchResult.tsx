@@ -92,61 +92,58 @@ export const CrtkSearchResult = (props: Props): ReactElement => {
             />
             <HorizontalLine customMargin={"margin-top-2"} />
 
-            {/* Conditional rendering based on status */}
-            <>
-              <ResultsSectionAccordion
-                title={"Your CRTK Details"}
-                headingStyleOverride={"font-open-sans-7"}
-                titleIcon={
-                  <Icon
-                    iconName={"comment"}
-                    className={`text-accent-warm-darker bg-warning-lighter height-3 width-3 padding-5px radius-pill margin-right-1`}
-                  />
-                }
-              >
-                <div className="margin-top-1 font-open-sans-5">
-                  <p className="margin-bottom-1">
-                    <strong>Facility Type:</strong> {crtkData.crtkEntry.type || "N/A"}
-                  </p>
-                  <p className="margin-bottom-1">
-                    <strong>Eligibility:</strong> {crtkData.crtkEntry.eligibility || "N/A"}
-                  </p>
-                  <p className="margin-bottom-1">
-                    <strong>Facility Status:</strong> {crtkData.crtkEntry.status || "N/A"}
-                  </p>
-                </div>
-              </ResultsSectionAccordion>
+            <ResultsSectionAccordion
+              title={"Your CRTK Details"}
+              headingStyleOverride={"font-open-sans-7"}
+              titleIcon={
+                <Icon
+                  iconName={"comment"}
+                  className={`text-accent-warm-darker bg-warning-lighter height-3 width-3 padding-5px radius-pill margin-right-1`}
+                />
+              }
+            >
+              <div className="margin-top-1 font-open-sans-5">
+                <p className="margin-bottom-1">
+                  <strong>Facility Type:</strong> {crtkData.crtkEntry.type || "N/A"}
+                </p>
+                <p className="margin-bottom-1">
+                  <strong>Eligibility:</strong> {crtkData.crtkEntry.eligibility || "N/A"}
+                </p>
+                <p className="margin-bottom-1">
+                  <strong>Facility Status:</strong> {crtkData.crtkEntry.status || "N/A"}
+                </p>
+              </div>
+            </ResultsSectionAccordion>
 
-              <ResultsSectionAccordion
-                title={"Next Steps"}
-                headingStyleOverride={"font-open-sans-7"}
-                titleIcon={
-                  <Icon
-                    iconName={"check_circle"}
-                    className={`text-accent-warm-darker bg-warning-lighter height-3 width-3 padding-5px radius-pill margin-right-1`}
-                  />
-                }
-              >
-                <div className="margin-top-1 font-open-sans-5">
-                  <p className="margin-bottom-2">{Config.crtkTask.ehsSurveyText}</p>
-                  <p className="margin-bottom-2">
-                    Complete an exemption form if any of the following are true:
-                  </p>
-                  <ul className="margin-bottom-2">
-                    <li>Your building is an administrative site only</li>
-                    <li>Your building has no EHS</li>
-                    <li>Your building has EHS below the threshold</li>
-                    <li>Your building has staff on-site</li>
-                  </ul>
-                  <p className="margin-bottom-2">
-                    <strong>Note:</strong>{" "}
-                    {`If CRTK approves your exemption, you don't need to fill
+            <ResultsSectionAccordion
+              title={"Next Steps"}
+              headingStyleOverride={"font-open-sans-7"}
+              titleIcon={
+                <Icon
+                  iconName={"check_circle"}
+                  className={`text-accent-warm-darker bg-warning-lighter height-3 width-3 padding-5px radius-pill margin-right-1`}
+                />
+              }
+            >
+              <div className="margin-top-1 font-open-sans-5">
+                <p className="margin-bottom-2">{Config.crtkTask.ehsSurveyText}</p>
+                <p className="margin-bottom-2">
+                  Complete an exemption form if any of the following are true:
+                </p>
+                <ul className="margin-bottom-2">
+                  <li>Your building is an administrative site only</li>
+                  <li>Your building has no EHS</li>
+                  <li>Your building has EHS below the threshold</li>
+                  <li>Your building has staff on-site</li>
+                </ul>
+                <p className="margin-bottom-2">
+                  <strong>Note:</strong>{" "}
+                  {`If CRTK approves your exemption, you don't need to fill
                     out the form every year.`}
-                  </p>
-                  <CrtkContactInfo title={Config.crtkTask.contactCrtkExpertTitle} />
-                </div>
-              </ResultsSectionAccordion>
-            </>
+                </p>
+                <CrtkContactInfo title={Config.crtkTask.contactCrtkExpertTitle} />
+              </div>
+            </ResultsSectionAccordion>
           </div>
           <p className="text-base-darkest font-body-2xs padding-top-2">
             <span className="text-bold">Issuing Agency: </span> Community Right to Know, Office of

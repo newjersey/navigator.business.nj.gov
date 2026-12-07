@@ -239,108 +239,100 @@ const NJEDAFundingsOnboardingPage = (props: Props): ReactElement => {
           onBack: () => {},
         }}
       >
-        <>
-          <ModalOneButton
-            isOpen={!shouldCloseModal}
-            title={Config.fundingsOnboardingModal.modalHeader}
-            primaryButtonOnClick={() => {
-              saveUserData();
-            }}
-            primaryButtonText={Config.fundingsOnboardingModal.saveButtonText}
-            maxWidth={true}
-          >
-            <div>
-              <div className={"padding-bottom-3"}>
-                {shouldShowErrorAlert && (
-                  <Alert variant={"error"}>
-                    {getQuestionsAnsweredCount() === 2
-                      ? Config.fundingsOnboardingModal.incompleteWarningSingularText
-                      : Config.fundingsOnboardingModal.incompleteWarningMultipleText}
-                  </Alert>
-                )}
-                {!shouldShowErrorAlert && (
-                  <Alert variant={"info"}>
-                    <Content>{Config.fundingsOnboardingModal.headerTooltip}</Content>
-                  </Alert>
-                )}
-              </div>
-              <div className={"text-bold"}>
-                <FieldLabelDescriptionOnly fieldName="sectorId" />
-                <Sectors />
-              </div>
-
-              <div className={"padding-top-1 border-error error-side-border"}>
-                <WithErrorBar hasError={shouldShowEmployeeCountError()} type={"ALWAYS"}>
-                  <div>
-                    <div className={"text-bold"}>
-                      {Config.fundingsOnboardingModal.numberOfEmployeesQuestion.questionText}
-                    </div>
-                    <ExistingEmployees
-                      onChange={(val) => {
-                        setNumberOfEmployees(val);
-                      }}
-                    />
-                  </div>
-                  {shouldShowEmployeeCountError() && (
-                    <div
-                      className="text-error-dark text-bold"
-                      data-testid="business-structure-error"
-                    >
-                      {Config.fundingsOnboardingModal.numberOfEmployeesQuestion.selectAnAnswerText}
-                    </div>
-                  )}
-                </WithErrorBar>
-              </div>
-
-              <div className={"padding-top-1"}>
-                <WithErrorBar hasError={shouldShowNonProfitError()} type={"ALWAYS"}>
-                  <div className={"text-bold"}>
-                    {Config.fundingsOnboardingModal.nonProfitQuestion.questionText}
-                  </div>
-                  <FormControl variant="outlined" fullWidth>
-                    <RadioGroup
-                      aria-label="Nonprofit status"
-                      name="nonprofit-status"
-                      onChange={(event) => {
-                        setIsNonProfit(
-                          (event.target.value as string) ===
-                            Config.fundingsOnboardingModal.nonProfitQuestion.responses.yes,
-                        );
-                      }}
-                      row={true}
-                    >
-                      {radioButtonOption(
-                        Config.fundingsOnboardingModal.nonProfitQuestion.responses.yes,
-                        shouldShowNonProfitError(),
-                      )}
-                      {radioButtonOption(
-                        Config.fundingsOnboardingModal.nonProfitQuestion.responses.no,
-                        shouldShowNonProfitError(),
-                      )}
-                    </RadioGroup>
-                  </FormControl>
-                  {shouldShowNonProfitError() && (
-                    <div
-                      className="text-error-dark text-bold"
-                      data-testid="business-structure-error"
-                    >
-                      {Config.fundingsOnboardingModal.nonProfitQuestion.selectAnAnswerText}
-                    </div>
-                  )}
-                </WithErrorBar>
-              </div>
+        <ModalOneButton
+          isOpen={!shouldCloseModal}
+          title={Config.fundingsOnboardingModal.modalHeader}
+          primaryButtonOnClick={() => {
+            saveUserData();
+          }}
+          primaryButtonText={Config.fundingsOnboardingModal.saveButtonText}
+          maxWidth={true}
+        >
+          <div>
+            <div className={"padding-bottom-3"}>
+              {shouldShowErrorAlert && (
+                <Alert variant={"error"}>
+                  {getQuestionsAnsweredCount() === 2
+                    ? Config.fundingsOnboardingModal.incompleteWarningSingularText
+                    : Config.fundingsOnboardingModal.incompleteWarningMultipleText}
+                </Alert>
+              )}
+              {!shouldShowErrorAlert && (
+                <Alert variant={"info"}>
+                  <Content>{Config.fundingsOnboardingModal.headerTooltip}</Content>
+                </Alert>
+              )}
             </div>
-          </ModalOneButton>
-          <FundingsHeader />
-          {filteredFundings.length === 0 && (
-            <Alert variant={"info"} dataTestid={"alert-no-results"}>
-              <Content>{Config.fundingsOnboardingModal.page.noResultsFoundAlertText}</Content>
-            </Alert>
-          )}
-          {filteredFundings.map((funding, index) => {
-            return fundingEntry(funding, index === 0);
-          })}
-        </>
+            <div className={"text-bold"}>
+              <FieldLabelDescriptionOnly fieldName="sectorId" />
+              <Sectors />
+            </div>
+
+            <div className={"padding-top-1 border-error error-side-border"}>
+              <WithErrorBar hasError={shouldShowEmployeeCountError()} type={"ALWAYS"}>
+                <div>
+                  <div className={"text-bold"}>
+                    {Config.fundingsOnboardingModal.numberOfEmployeesQuestion.questionText}
+                  </div>
+                  <ExistingEmployees
+                    onChange={(val) => {
+                      setNumberOfEmployees(val);
+                    }}
+                  />
+                </div>
+                {shouldShowEmployeeCountError() && (
+                  <div className="text-error-dark text-bold" data-testid="business-structure-error">
+                    {Config.fundingsOnboardingModal.numberOfEmployeesQuestion.selectAnAnswerText}
+                  </div>
+                )}
+              </WithErrorBar>
+            </div>
+
+            <div className={"padding-top-1"}>
+              <WithErrorBar hasError={shouldShowNonProfitError()} type={"ALWAYS"}>
+                <div className={"text-bold"}>
+                  {Config.fundingsOnboardingModal.nonProfitQuestion.questionText}
+                </div>
+                <FormControl variant="outlined" fullWidth>
+                  <RadioGroup
+                    aria-label="Nonprofit status"
+                    name="nonprofit-status"
+                    onChange={(event) => {
+                      setIsNonProfit(
+                        (event.target.value as string) ===
+                          Config.fundingsOnboardingModal.nonProfitQuestion.responses.yes,
+                      );
+                    }}
+                    row={true}
+                  >
+                    {radioButtonOption(
+                      Config.fundingsOnboardingModal.nonProfitQuestion.responses.yes,
+                      shouldShowNonProfitError(),
+                    )}
+                    {radioButtonOption(
+                      Config.fundingsOnboardingModal.nonProfitQuestion.responses.no,
+                      shouldShowNonProfitError(),
+                    )}
+                  </RadioGroup>
+                </FormControl>
+                {shouldShowNonProfitError() && (
+                  <div className="text-error-dark text-bold" data-testid="business-structure-error">
+                    {Config.fundingsOnboardingModal.nonProfitQuestion.selectAnAnswerText}
+                  </div>
+                )}
+              </WithErrorBar>
+            </div>
+          </div>
+        </ModalOneButton>
+        <FundingsHeader />
+        {filteredFundings.length === 0 && (
+          <Alert variant={"info"} dataTestid={"alert-no-results"}>
+            <Content>{Config.fundingsOnboardingModal.page.noResultsFoundAlertText}</Content>
+          </Alert>
+        )}
+        {filteredFundings.map((funding, index) => {
+          return fundingEntry(funding, index === 0);
+        })}
       </ProfileDataContext.Provider>
     </DataFormErrorMapContext.Provider>
   );

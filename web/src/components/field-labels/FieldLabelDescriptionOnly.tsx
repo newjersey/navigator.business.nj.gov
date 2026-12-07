@@ -26,10 +26,8 @@ export const FieldLabelDescriptionOnly = (props: Props): ReactElement => {
   const altDescription = contentFromConfig.altDescription;
 
   return (
-    <>
-      <Content className={`${props.bold ? "text-bold" : ""} margin-bottom-05`}>
-        {props.isAltDescriptionDisplayed ? altDescription : description}
-      </Content>
-    </>
+    <Content className={`${props.bold ? "text-bold" : ""} margin-bottom-05`}>
+      {props.isAltDescriptionDisplayed ? altDescription : description}
+    </Content>
   );
 };

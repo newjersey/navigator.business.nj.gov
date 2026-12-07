@@ -82,10 +82,8 @@ const TestApp = ({ children, storage }: TestAppProps): ReactElement => {
             <RoadmapContext.Provider value={{ roadmap: undefined, setRoadmap }}>
               <IntercomContext.Provider value={intercom}>
                 <UserDataProvider userDataStorage={storage}>
-                  <>
-                    <LocalUserDataProbe />
-                    {children}
-                  </>
+                  <LocalUserDataProbe />
+                  {children}
                 </UserDataProvider>
               </IntercomContext.Provider>
             </RoadmapContext.Provider>
