@@ -15,6 +15,7 @@ issuingAgency: NJ Department of Environmental Protection, Division of Water
   Supply and Geoscience
 callToActionText: File a Record for My Customer’s Well
 callToActionLink: https://dep.nj.gov/online/
+displayOnStaticSite: true
 ---
 
 ## Record Requirements

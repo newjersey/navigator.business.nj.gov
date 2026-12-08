@@ -24,19 +24,19 @@ summaryDescriptionMd: >-
 issuingAgency: NJ Division of Fire Safety or your local fire department
 callToActionText: Contact My Local Enforcing Agency (LEA)
 callToActionLink: https://www.nj.gov/dca/dfs/pdf/fire%20directory_county%20summary/fire_code_enforcement_director.pdf
+displayOnStaticSite: true
 ---
-
 ## How to Apply
 
 Contact your town's `Local Enforcing Agency (LEA)|lea` to apply for the permit. Your LEA can be your local fire department or the New Jersey Division of Fire Safety.
 
-:::largeCallout{ showHeader="true" headerText="" calloutType="informational" }
+:::largeCallout{ showHeader="true" headerText="" calloutType="informational" amountIconText="" filingTypeIconText="" frequencyIconText="" phoneIconText="" phoneIconLabel="" emailIconText="" }
 
 This page does not list all business activities that require a fire permit. You may need to get other fire permits depending on your business activity, so check requirements with your LEA.
 
 :::
 
-:::largeCallout{ showHeader="true" headerText="" calloutType="conditional" }
+:::largeCallout{ showHeader="true" headerText="" calloutType="conditional" amountIconText="" filingTypeIconText="" frequencyIconText="" phoneIconText="" phoneIconLabel="" emailIconText="" }
 
 A fire permit to own a vacant or unoccupied property.
 
