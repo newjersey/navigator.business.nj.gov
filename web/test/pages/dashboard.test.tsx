@@ -15,9 +15,11 @@ import type { Business } from "@businessnjgovnavigator/shared/userData";
 import type * as materialUi from "@mui/material";
 import { createTheme, ThemeProvider, useMediaQuery } from "@mui/material";
 import { render, screen, waitFor } from "@testing-library/react";
+import { IsAuthenticated } from "@/lib/auth/AuthContext";
 import { QUERIES, ROUTES } from "@/lib/domain-logic/routes";
 import DashboardPage from "@/pages/dashboard";
 import { generateSidebarCardContent, generateXrayRenewalCalendarEvent } from "@/test/factories";
+import { withAuth } from "@/test/helpers/helpers-renderers";
 import { mockPush, useMockRouter } from "@/test/mock/mockRouter";
 import { useMockRoadmap } from "@/test/mock/mockUseRoadmap";
 import {
@@ -69,22 +71,29 @@ describe("dashboard page", () => {
     jest.useFakeTimers();
   });
 
-  const renderDashboardPage = (): void => {
+  const renderDashboardPage = ({
+    isAuthenticated = IsAuthenticated.UNKNOWN,
+  }: {
+    readonly isAuthenticated?: IsAuthenticated;
+  } = {}): void => {
     render(
-      <ThemeProvider theme={createTheme()}>
-        <DashboardPage
-          operateReferences={{}}
-          displayContent={createDisplayContent()}
-          fundings={[]}
-          certifications={[]}
-          municipalities={[]}
-          anytimeActionTasks={[]}
-          anytimeActionLicenseReinstatements={[]}
-          licenseEvents={[]}
-          xrayRenewalEvent={generateXrayRenewalCalendarEvent({})}
-          commonBusinessTasks={[]}
-        />
-      </ThemeProvider>,
+      withAuth(
+        <ThemeProvider theme={createTheme()}>
+          <DashboardPage
+            operateReferences={{}}
+            displayContent={createDisplayContent()}
+            fundings={[]}
+            certifications={[]}
+            municipalities={[]}
+            anytimeActionTasks={[]}
+            anytimeActionLicenseReinstatements={[]}
+            licenseEvents={[]}
+            xrayRenewalEvent={generateXrayRenewalCalendarEvent({})}
+            commonBusinessTasks={[]}
+          />
+        </ThemeProvider>,
+        { isAuthenticated },
+      ),
     );
   };
 
@@ -156,23 +165,100 @@ describe("dashboard page", () => {
 
     it("redirects a learn mode user to the learn pages", async () => {
       setupLearnModeUser();
-      renderDashboardPage();
+      renderDashboardPage({ isAuthenticated: IsAuthenticated.FALSE });
       await waitFor(() => {
         expect(mockPush).toHaveBeenCalledWith(ROUTES.learnFlowLandingPage);
       });
     });
 
-    it("does not render the dashboard for a learn mode user", () => {
+    it("does not render the dashboard for a learn mode user", async () => {
       setupLearnModeUser();
-      renderDashboardPage();
+      renderDashboardPage({ isAuthenticated: IsAuthenticated.FALSE });
+      await waitFor(() => {
+        expect(mockPush).toHaveBeenCalledWith(ROUTES.learnFlowLandingPage);
+      });
       expect(screen.getByText("Loading", { exact: false })).toBeInTheDocument();
+      expect(screen.queryByTestId("desktop")).not.toBeInTheDocument();
+      expect(screen.queryByTestId("mobile")).not.toBeInTheDocument();
     });
 
     it("does not redirect a learn mode user when the intent selection flow is disabled", () => {
       process.env.FEATURE_ENABLE_INTENT_SELECTION_FLOW = "false";
       setupLearnModeUser();
-      renderDashboardPage();
+      renderDashboardPage({ isAuthenticated: IsAuthenticated.FALSE });
       expect(mockPush).not.toHaveBeenCalledWith(ROUTES.learnFlowLandingPage);
+    });
+  });
+
+  describe("ready to start guest without an account", () => {
+    const originalFlag = process.env.FEATURE_ENABLE_INTENT_SELECTION_FLOW;
+
+    const setupReadyGuestUser = (): void => {
+      const business = generateBusiness({
+        onboardingFormProgress: "COMPLETED",
+        profileData: generateProfileData({ businessPersona: "STARTING" }),
+      });
+      useMockUserData(
+        generateUserDataForBusiness(business, {
+          user: generateUser({ onboardedAsLearningUser: false }),
+        }),
+      );
+    };
+
+    beforeEach(() => {
+      process.env.FEATURE_ENABLE_INTENT_SELECTION_FLOW = "true";
+    });
+
+    afterAll(() => {
+      process.env.FEATURE_ENABLE_INTENT_SELECTION_FLOW = originalFlag;
+    });
+
+    it("redirects to account setup", async () => {
+      setupReadyGuestUser();
+      renderDashboardPage({ isAuthenticated: IsAuthenticated.FALSE });
+      await waitFor(() => {
+        expect(mockPush).toHaveBeenCalledWith(ROUTES.accountSetup);
+      });
+    });
+
+    it("does not render the dashboard", async () => {
+      setupReadyGuestUser();
+      renderDashboardPage({ isAuthenticated: IsAuthenticated.FALSE });
+      await waitFor(() => {
+        expect(mockPush).toHaveBeenCalledWith(ROUTES.accountSetup);
+      });
+      expect(screen.getByText("Loading", { exact: false })).toBeInTheDocument();
+      expect(screen.queryByTestId("desktop")).not.toBeInTheDocument();
+      expect(screen.queryByTestId("mobile")).not.toBeInTheDocument();
+    });
+
+    it("does not redirect a guest who skipped the intent question through the industry query param", () => {
+      useMockUserData(
+        generateUserDataForBusiness(
+          generateBusiness({
+            onboardingFormProgress: "COMPLETED",
+            profileData: generateProfileData({ businessPersona: "STARTING" }),
+          }),
+          { user: generateUser({ onboardedAsLearningUser: undefined }) },
+        ),
+      );
+      renderDashboardPage({ isAuthenticated: IsAuthenticated.FALSE });
+      expect(mockPush).not.toHaveBeenCalledWith(ROUTES.accountSetup);
+      expect(screen.getByTestId("mobile")).toBeInTheDocument();
+    });
+
+    it("does not redirect a logged-in starting user without a myNJ key", () => {
+      setupReadyGuestUser();
+      renderDashboardPage({ isAuthenticated: IsAuthenticated.TRUE });
+      expect(mockPush).not.toHaveBeenCalledWith(ROUTES.accountSetup);
+      expect(screen.getByTestId("mobile")).toBeInTheDocument();
+    });
+
+    it("does not redirect when the intent selection flow is disabled", () => {
+      process.env.FEATURE_ENABLE_INTENT_SELECTION_FLOW = "false";
+      setupReadyGuestUser();
+      renderDashboardPage({ isAuthenticated: IsAuthenticated.FALSE });
+      expect(mockPush).not.toHaveBeenCalledWith(ROUTES.accountSetup);
     });
   });
 

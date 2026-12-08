@@ -8,8 +8,10 @@ import {
 import { createEmptyUserData, type UserData } from "@businessnjgovnavigator/shared/userData";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { NavBarDashboardLink } from "@/components/navbar/NavBarDashboardLink";
+import { IsAuthenticated } from "@/lib/auth/AuthContext";
 import { ROUTES } from "@/lib/domain-logic/routes";
 import analytics from "@/lib/utils/analytics";
+import { withAuth } from "@/test/helpers/helpers-renderers";
 import { mockPush, useMockRouter } from "@/test/mock/mockRouter";
 import {
   currentUserData,
@@ -42,16 +44,21 @@ const displayedLinkText = "random-text-to-display";
 const renderComponent = ({
   userData,
   previousBusinessId,
+  isAuthenticated = IsAuthenticated.UNKNOWN,
 }: {
   userData?: UserData | undefined;
   previousBusinessId?: string | undefined;
+  isAuthenticated?: IsAuthenticated;
 }): void => {
   render(
-    <WithStatefulUserData
-      initialUserData={userData === undefined ? createEmptyUserData(generateUser({})) : userData}
-    >
-      <NavBarDashboardLink linkText={displayedLinkText} previousBusinessId={previousBusinessId} />
-    </WithStatefulUserData>,
+    withAuth(
+      <WithStatefulUserData
+        initialUserData={userData === undefined ? createEmptyUserData(generateUser({})) : userData}
+      >
+        <NavBarDashboardLink linkText={displayedLinkText} previousBusinessId={previousBusinessId} />
+      </WithStatefulUserData>,
+      { isAuthenticated },
+    ),
   );
 };
 
@@ -142,10 +149,38 @@ describe("<NavBarDashboardLink/>", () => {
           }),
           { user: generateUser({ onboardedAsLearningUser: true }) },
         );
-        renderComponent({ userData });
+        renderComponent({ userData, isAuthenticated: IsAuthenticated.FALSE });
         fireEvent.click(screen.getByText(displayedLinkText));
         await waitFor(() => {
           expect(mockPush).toHaveBeenCalledWith(ROUTES.learnFlowLandingPage);
+        });
+        expect(mockPush).not.toHaveBeenCalledWith(ROUTES.dashboard);
+      });
+    });
+
+    describe("when the user is a ready to start guest without an account", () => {
+      const originalFlag = process.env.FEATURE_ENABLE_INTENT_SELECTION_FLOW;
+
+      beforeEach(() => {
+        process.env.FEATURE_ENABLE_INTENT_SELECTION_FLOW = "true";
+      });
+
+      afterAll(() => {
+        process.env.FEATURE_ENABLE_INTENT_SELECTION_FLOW = originalFlag;
+      });
+
+      it("navigates to account setup instead of the dashboard", async () => {
+        const userData = generateUserDataForBusiness(
+          generateBusiness({
+            onboardingFormProgress: "COMPLETED",
+            profileData: generateProfileData({ businessPersona: "STARTING" }),
+          }),
+          { user: generateUser({ onboardedAsLearningUser: false }) },
+        );
+        renderComponent({ userData, isAuthenticated: IsAuthenticated.FALSE });
+        fireEvent.click(screen.getByText(displayedLinkText));
+        await waitFor(() => {
+          expect(mockPush).toHaveBeenCalledWith(ROUTES.accountSetup);
         });
         expect(mockPush).not.toHaveBeenCalledWith(ROUTES.dashboard);
       });
