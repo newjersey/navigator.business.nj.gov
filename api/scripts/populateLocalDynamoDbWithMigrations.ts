@@ -1,4 +1,4 @@
-// Run pnpm exec ts-node -r tsconfig-paths/register scripts/populateLocalDynamoDbWithMigrations.ts
+// Run pnpm exec tsx scripts/populateLocalDynamoDbWithMigrations.ts
 
 /*
   This script is for testing purposes. It populates the local DynamoDB with users
