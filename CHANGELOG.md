@@ -1,3 +1,18 @@
+# [2026.30.0](https://github.com/newjersey/navigator.business.nj.gov/compare/v2026.29.0...v2026.30.0) (2026-12-08)
+
+
+### Bug Fixes
+
+* remove unused @aws-sdk/smithy-client and @aws-sdk/types ([#13207](https://github.com/newjersey/navigator.business.nj.gov/issues/13207)) ([e7f49a4](https://github.com/newjersey/navigator.business.nj.gov/commit/e7f49a46581e22311b7c3bf650aa284ca591e601))
+
+
+### Features
+
+* [AB#18096](https://dev.azure.com/NJInnovation/BizX/_workitems/edit/18096) Node updates for lambda runtimes ([#13225](https://github.com/newjersey/navigator.business.nj.gov/issues/13225)) ([d1c2b46](https://github.com/newjersey/navigator.business.nj.gov/commit/d1c2b4620da214675ed455dfe5e7ef25bb035654))
+* [AB#18097](https://dev.azure.com/NJInnovation/BizX/_workitems/edit/18097) upgrade shared tooling from Node.js 24 to Node.js 26 ([#13226](https://github.com/newjersey/navigator.business.nj.gov/issues/13226)) ([daf77f2](https://github.com/newjersey/navigator.business.nj.gov/commit/daf77f271a3a94e594eec95b5f7b3af5fdfd9366))
+* [AB#18098](https://dev.azure.com/NJInnovation/BizX/_workitems/edit/18098) upgrade web runtime to Node.js 26 ([#13227](https://github.com/newjersey/navigator.business.nj.gov/issues/13227)) ([ba08bb1](https://github.com/newjersey/navigator.business.nj.gov/commit/ba08bb1058e6e2e3d01374c3c4edd56a1cd6d721))
+* [AB#18099](https://dev.azure.com/NJInnovation/BizX/_workitems/edit/18099) upgrade static site to Node.js 26 ([#13228](https://github.com/newjersey/navigator.business.nj.gov/issues/13228)) ([0852e7c](https://github.com/newjersey/navigator.business.nj.gov/commit/0852e7c9e4277addf603d7a4cb8ed8cf2590e3b5))
+
 # [2026.29.0](https://github.com/newjersey/navigator.business.nj.gov/compare/v2026.28.3...v2026.29.0) (2026-12-01)
 
 
