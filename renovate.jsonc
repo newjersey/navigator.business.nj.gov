@@ -55,7 +55,9 @@
   // cimg/node is the CircleCI node image used in BuilderImage.Dockerfile;
   // it tracks .nvmrc manually.
   // The pnpm version is managed explicitly alongside the builder image.
-  "ignoreDeps": ["node", "cimg/node", "kill-port", "semantic-release", "pnpm"],
+  // trim is a deprecated transitive dep of decap-cms's remark packages; its
+  // security override in pnpm-workspace.yaml stays until decap-cms drops it.
+  "ignoreDeps": ["node", "cimg/node", "kill-port", "semantic-release", "pnpm", "trim"],
 
   // Refresh stale dependency branches during the configured off-hours window.
   "rebaseWhen": "behind-base-branch",

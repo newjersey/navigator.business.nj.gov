@@ -2,13 +2,13 @@ import type { NonSharedBuffer } from "node:buffer";
 import * as crypto from "node:crypto";
 import { TextDecoder } from "node:util";
 import * as AWSCrypto from "@aws-crypto/client-node";
-import { fromBase64, toBase64 } from "@aws-sdk/util-base64-node";
 import {
   type EncryptionContext,
   type ForeignEnvironmentPolicy,
   validateCiphertextMetadata,
 } from "@client/CiphertextMetadata";
 import type { CryptoClient } from "@domain/types";
+import { fromBase64, toBase64 } from "@smithy/util-base64";
 
 export interface AWSCryptoFactoryConfig {
   readonly generatorKeyId: string;

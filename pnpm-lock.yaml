@@ -236,18 +236,9 @@ importers:
       '@aws-sdk/lib-dynamodb':
         specifier: 3.1185.0
         version: 3.1185.0(@aws-sdk/client-dynamodb@3.1185.0)
-      '@aws-sdk/protocol-http':
-        specifier: 3.374.0
-        version: 3.374.0
       '@aws-sdk/s3-request-presigner':
         specifier: 3.1185.0
         version: 3.1185.0
-      '@aws-sdk/url-parser':
-        specifier: 3.374.0
-        version: 3.374.0
-      '@aws-sdk/util-base64-node':
-        specifier: 3.209.0
-        version: 3.209.0
       '@aws-sdk/util-dynamodb':
         specifier: 3.996.9
         version: 3.996.9(@aws-sdk/client-dynamodb@3.1185.0)
@@ -293,6 +284,15 @@ importers:
       '@smithy/node-http-handler':
         specifier: 4.14.2
         version: 4.14.2
+      '@smithy/protocol-http':
+        specifier: 5.6.2
+        version: 5.6.2
+      '@smithy/url-parser':
+        specifier: 4.5.2
+        version: 4.5.2
+      '@smithy/util-base64':
+        specifier: 4.6.2
+        version: 4.6.2
       '@types/mdast':
         specifier: 4.0.4
         version: 4.0.4
@@ -341,9 +341,6 @@ importers:
       gray-matter:
         specifier: 4.0.3
         version: 4.0.3
-      hast:
-        specifier: 1.0.0
-        version: 1.0.0
       hast-util-from-html:
         specifier: 2.1.0
         version: 2.1.0
@@ -570,9 +567,6 @@ importers:
       '@types/cypress-dotenv':
         specifier: 3.0.0
         version: 3.0.0(dotenv@17.4.2)
-      '@types/dedent':
-        specifier: 0.7.2
-        version: 0.7.2
       '@types/express':
         specifier: 5.0.6
         version: 5.0.6
@@ -612,9 +606,6 @@ importers:
       '@types/supertest':
         specifier: 7.2.1
         version: 7.2.1
-      '@types/uuid':
-        specifier: 11.0.0
-        version: 11.0.0
       '@types/xml2js':
         specifier: 0.4.14
         version: 0.4.14
@@ -810,9 +801,6 @@ importers:
       '@aws-sdk/lib-dynamodb':
         specifier: 3.1185.0
         version: 3.1185.0(@aws-sdk/client-dynamodb@3.1185.0)
-      '@aws-sdk/util-base64-node':
-        specifier: 3.209.0
-        version: 3.209.0
       '@aws-sdk/util-dynamodb':
         specifier: 3.996.9
         version: 3.996.9(@aws-sdk/client-dynamodb@3.1185.0)
@@ -822,6 +810,9 @@ importers:
       '@smithy/node-http-handler':
         specifier: 4.14.2
         version: 4.14.2
+      '@smithy/util-base64':
+        specifier: 4.6.2
+        version: 4.6.2
       axios:
         specifier: 1.22.0
         version: 1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -883,9 +874,6 @@ importers:
       '@types/cors':
         specifier: 2.8.19
         version: 2.8.19
-      '@types/dedent':
-        specifier: 0.7.2
-        version: 0.7.2
       '@types/express':
         specifier: 5.0.6
         version: 5.0.6
@@ -1232,9 +1220,6 @@ importers:
       '@types/seedrandom':
         specifier: 3.0.8
         version: 3.0.8
-      '@types/uuid':
-        specifier: 11.0.0
-        version: 11.0.0
       cspell:
         specifier: 9.8.0
         version: 9.8.0
@@ -1268,15 +1253,9 @@ importers:
       '@aws-crypto/sha256-browser':
         specifier: 5.2.0
         version: 5.2.0
-      '@aws-sdk/protocol-http':
-        specifier: 3.374.0
-        version: 3.374.0
       '@aws-sdk/s3-request-presigner':
         specifier: 3.1185.0
         version: 3.1185.0
-      '@aws-sdk/url-parser':
-        specifier: 3.374.0
-        version: 3.374.0
       '@aws-sdk/util-format-url':
         specifier: 3.972.63
         version: 3.972.63
@@ -1307,6 +1286,12 @@ importers:
       '@pigment-css/react':
         specifier: 0.0.31
         version: 0.0.31(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(supports-color@8.1.1)(typescript@5.9.3)
+      '@smithy/protocol-http':
+        specifier: 5.6.2
+        version: 5.6.2
+      '@smithy/url-parser':
+        specifier: 4.5.2
+        version: 4.5.2
       '@types/mdast':
         specifier: 4.0.4
         version: 4.0.4
@@ -1337,9 +1322,6 @@ importers:
       gray-matter:
         specifier: 4.0.3
         version: 4.0.3
-      hast:
-        specifier: 1.0.0
-        version: 1.0.0
       hast-util-from-html:
         specifier: 2.1.0
         version: 2.1.0
@@ -1951,10 +1933,6 @@ packages:
     resolution: {integrity: sha512-8q1ICxcDjHId3bBryuu/j+1L9y5/3uQnwzLDt5j2ElcjZSoWmFtymdJy7OjLrluSMe0Z4mq5bcH4fxBXvlEHfw==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/is-array-buffer@3.201.0':
-    resolution: {integrity: sha512-UPez5qLh3dNgt0DYnPD/q0mVJY84rA17QE26hVNOW3fAji8W2wrwrxdacWOxyXvlxWsVRcKmr+lay1MDqpAMfg==}
-    engines: {node: '>=14.0.0'}
-
   '@aws-sdk/lib-dynamodb@3.1185.0':
     resolution: {integrity: sha512-RPu94oPPT+HXE2qVMLt8x0C6HVLcS+Vptw4JB7uOzqFdn9qh7PFPgYvFKX+Awn6k5Z8gA/gqjmfizdI/LOx34g==}
     engines: {node: '>=20.0.0'}
@@ -1996,11 +1974,6 @@ packages:
   '@aws-sdk/nested-clients@3.998.6':
     resolution: {integrity: sha512-e9lyMp9sAlqvgrg6MAx01f0ydpVeXNAKFVLFnnX6yqj9PF2QhHv9kSFilJBKDUD++qJITCMl7MohN98FbOjPRQ==}
     engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/protocol-http@3.374.0':
-    resolution: {integrity: sha512-9WpRUbINdGroV3HiZZIBoJvL2ndoWk39OfwxWs2otxByppJZNN14bg/lvCx5e8ggHUti7IBk5rb0nqQZ4m05pg==}
-    engines: {node: '>=14.0.0'}
-    deprecated: This package has moved to @smithy/protocol-http
 
   '@aws-sdk/region-config-resolver@3.936.0':
     resolution: {integrity: sha512-wOKhzzWsshXGduxO4pqSiNyL9oUtk4BEvjWm9aaq6Hmfdoydq6v6t0rAGHWPjFwy9z2haovGRi3C8IxdMB4muw==}
@@ -2060,19 +2033,6 @@ packages:
   '@aws-sdk/types@3.975.2':
     resolution: {integrity: sha512-i5x3rnVFwM3ILVRDwCYDEFME/ij1peaqXyS0QiQprTMlUSkjIDp/YQ54KvUkKSjowovJstHVkqafog25RzfTTg==}
     engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/url-parser@3.374.0':
-    resolution: {integrity: sha512-RC3yEj4iqw5vbCmR4IQ3rhmFQilwHtWO1mZ9kRTUxfJCge3TVlrZzj9PRW3hxlYKdu3xZjSvCgX3ip8SFKXtbw==}
-    deprecated: This package has moved to @smithy/url-parser
-
-  '@aws-sdk/util-base64-node@3.209.0':
-    resolution: {integrity: sha512-U6pjb6uF/BameQLmzoSrqeiTxu5otwwGV7fO+TyE/3SJm/lyIsBaO+wr0qsoK0ae1VqggR+KCsUG13pWhdltpw==}
-    engines: {node: '>=14.0.0'}
-    deprecated: The package @aws-sdk/util-base64-node has been renamed to @aws-sdk/util-base64. Please install the renamed package.
-
-  '@aws-sdk/util-buffer-from@3.208.0':
-    resolution: {integrity: sha512-7L0XUixNEFcLUGPeBF35enCvB9Xl+K6SQsmbrPk1P3mlV9mguWSDQqbOBwY1Ir0OVbD6H/ZOQU7hI/9RtRI0Zw==}
-    engines: {node: '>=14.0.0'}
 
   '@aws-sdk/util-dynamodb@3.996.9':
     resolution: {integrity: sha512-16x2tRvl7OYpZ0W/DdFJieFriD13+RvuRBDbe5sj/tCEfK86HSGd7I2s5j0ivz8p6KWGkS+5wKRO9OliJkjUOQ==}
@@ -5334,20 +5294,8 @@ packages:
     resolution: {integrity: sha512-EtCTbyIveCKeOXDSWSdze3k612yCPq1YbXsbqX3UHhkOSW8zKsM9NOJG5gTIya0vbY2DIaieG8pKo1rITHYL0w==}
     engines: {node: '>=18.0.0'}
 
-  '@smithy/protocol-http@1.2.0':
-    resolution: {integrity: sha512-GfGfruksi3nXdFok5RhgtOnWe5f6BndzYfmEXISD+5gAGdayFGpjWu5pIqIweTudMtse20bGbc+7MFZXT1Tb8Q==}
-    engines: {node: '>=14.0.0'}
-
-  '@smithy/protocol-http@5.3.12':
-    resolution: {integrity: sha512-fit0GZK9I1xoRlR4jXmbLhoN0OdEpa96ul8M65XdmXnxXkuMxM0Y8HDT0Fh0Xb4I85MBvBClOzgSrV1X2s1Hxw==}
-    engines: {node: '>=18.0.0'}
-
-  '@smithy/querystring-parser@1.1.0':
-    resolution: {integrity: sha512-Lm/FZu2qW3XX+kZ4WPwr+7aAeHf1Lm84UjNkKyBu16XbmEV7ukfhXni2aIwS2rcVf8Yv5E7wchGGpOFldj9V4Q==}
-    engines: {node: '>=14.0.0'}
-
-  '@smithy/querystring-parser@4.2.8':
-    resolution: {integrity: sha512-vUurovluVy50CUlazOiXkPq40KGvGWSdmusa3130MwrR1UNnNgKAlj58wlOe61XSHRpUfIIh6cE0zZ8mzKaDPA==}
+  '@smithy/protocol-http@5.6.2':
+    resolution: {integrity: sha512-Asd04MaxODN6FNY8EPTeCAM4kPNi3jDUAjZU0Y4F9rHvpLUrrUo7KLcxFgSthywFr6dZfIyDLIJda6jxmVTk5w==}
     engines: {node: '>=18.0.0'}
 
   '@smithy/service-error-classification@4.2.8':
@@ -5373,10 +5321,6 @@ packages:
       Deprecated due to a bug in custom logger data redaction. Upgrade to the latest version. If you used a custom logger with
         this version, review your logs and rotate any credentials or other secrets. See https://github.com/aws/aws-sdk-js-v3/issues/8393.
 
-  '@smithy/types@1.2.0':
-    resolution: {integrity: sha512-z1r00TvBqF3dh4aHhya7nz1HhvCg4TRmw51fjMrh5do3h+ngSstt/yKlNbHeb9QxJmFbmN8KEVSWgb1bRvfEoA==}
-    engines: {node: '>=14.0.0'}
-
   '@smithy/types@2.12.0':
     resolution: {integrity: sha512-QwYgloJ0sVNBeBuBs65cIkTbfzV/Q6ZNPCJ99EICFEdJYG50nGIY/uYXp+TbsdJReIuPr0a0kXmCvren3MbRRw==}
     engines: {node: '>=14.0.0'}
@@ -5393,19 +5337,16 @@ packages:
     resolution: {integrity: sha512-4zXqqxCPZFUQ5ByaqaCrMCiaKo2aJ7df05sVEy+hdWMtDzNXIkPoy8S0ZpgYZSrBAii/3YtLAAkfq92lNeEd0g==}
     engines: {node: '>=18.0.0'}
 
-  '@smithy/url-parser@1.1.0':
-    resolution: {integrity: sha512-tpvi761kzboiLNGEWczuybMPCJh6WHB3cz9gWAG95mSyaKXmmX8ZcMxoV+irZfxDqLwZVJ22XTumu32S7Ow8aQ==}
-
-  '@smithy/url-parser@4.2.8':
-    resolution: {integrity: sha512-NQho9U68TGMEU639YkXnVMV3GEFFULmmaWdlu1E9qzyIePOHsoSnagTGSDv1Zi8DCNN6btxOSdgmy5E/hsZwhA==}
+  '@smithy/url-parser@4.5.2':
+    resolution: {integrity: sha512-xqZcyU/YjOt9ofe8WM1y9aCaAmxel2iRiHpkT0x2BN++mRXw0M4VdxPAOtuux279JndY6wWMiOt5BJ2xmAuMYA==}
     engines: {node: '>=18.0.0'}
 
   '@smithy/util-base64@3.0.0':
     resolution: {integrity: sha512-Kxvoh5Qtt0CDsfajiZOCpJxgtPHXOKwmM+Zy4waD43UoEMA+qPxxa98aE/7ZhdnBFZFXMOiBR5xbcaMhLtznQQ==}
     engines: {node: '>=16.0.0'}
 
-  '@smithy/util-base64@4.3.0':
-    resolution: {integrity: sha512-GkXZ59JfyxsIwNTWFnjmFEI8kZpRNIBfxKjv09+nkAWPt/4aGaEWMM04m4sxgNVWkbt2MdSvE3KF/PfX4nFedQ==}
+  '@smithy/util-base64@4.6.2':
+    resolution: {integrity: sha512-wTQX1hPfElIqY6AzM/s6c4UgpMxCL4MwJ5u6340ksLPq78lur6Y+keheIDk5gMX4G3KFh4MERcDt6xhRq+ie1Q==}
     engines: {node: '>=18.0.0'}
 
   '@smithy/util-body-length-browser@4.2.0':
@@ -6096,9 +6037,6 @@ packages:
   '@types/debug@4.1.12':
     resolution: {integrity: sha512-vIChWdVG3LG1SMxEvI/AK+FWJthlrqlTu7fbrlywTkkaONwk/UAGaULXRlf8vkzFBLVm0zkMdCquhL5aOjhXPQ==}
 
-  '@types/dedent@0.7.2':
-    resolution: {integrity: sha512-kRiitIeUg1mPV9yH4VUJ/1uk2XjyANfeL8/7rH1tsjvHeO9PJLBHJIYsFWmAvmGj5u8rj+1TZx7PZzW2qLw3Lw==}
-
   '@types/deep-eql@4.0.2':
     resolution: {integrity: sha512-c9h9dVVMigMPc4bwTvC5dxqtqJZwQPePsWjPlpSOnojbor6pGqdk541lfA7AqFQr5pB1BRdq0juY9db81BwyFw==}
 
@@ -6293,10 +6231,6 @@ packages:
 
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
-
-  '@types/uuid@11.0.0':
-    resolution: {integrity: sha512-HVyk8nj2m+jcFRNazzqyVKiZezyhDKrGUA3jlEcg/nZ6Ms+qHwocba1Y/AaVaznJTAM9xpdFSh+ptbNrhOGvZA==}
-    deprecated: This is a stub types definition. uuid provides its own type definitions, so you do not need this installed.
 
   '@types/uuid@9.0.8':
     resolution: {integrity: sha512-jg+97EGIcY9AGHJJRaaPVgetKDsrTgbRjQ5Msgjh/DQKEFl0DtyRr/VCOyD1T2R1MNeWPK/u7JoGhlDZnKBAfA==}
@@ -9601,10 +9535,6 @@ packages:
 
   hast-util-whitespace@3.0.0:
     resolution: {integrity: sha512-88JUN06ipLwsnv+dVn+OIYOvAuvBMy/Qoi6O7mQHxdPXpjy+Cd6xRkWwux7DKO+4sYILtLBRIKgsdpS2gQc7qw==}
-
-  hast@1.0.0:
-    resolution: {integrity: sha512-vFUqlRV5C+xqP76Wwq2SrM0kipnmpxJm7OfvVXpB35Fp+Fn4MV+ozr+JZr5qFvyR1q/U+Foim2x+3P+x9S1PLA==}
-    deprecated: Renamed to rehype
 
   hastscript@5.1.2:
     resolution: {integrity: sha512-WlztFuK+Lrvi3EggsqOkQ52rKbxkXL3RwB6t5lwoa8QLMemoWfBuL43eDrwOamJyR7uKQKdmKYaBH1NZBiIRrQ==}
@@ -15073,11 +15003,11 @@ snapshots:
       '@smithy/middleware-stack': 4.2.8
       '@smithy/node-config-provider': 4.3.8
       '@smithy/node-http-handler': 4.14.2
-      '@smithy/protocol-http': 5.3.12
+      '@smithy/protocol-http': 5.6.2
       '@smithy/smithy-client': 4.11.5
       '@smithy/types': 4.16.1
-      '@smithy/url-parser': 4.2.8
-      '@smithy/util-base64': 4.3.0
+      '@smithy/url-parser': 4.5.2
+      '@smithy/util-base64': 4.6.2
       '@smithy/util-body-length-browser': 4.2.0
       '@smithy/util-body-length-node': 4.2.1
       '@smithy/util-defaults-mode-browser': 4.3.32
@@ -15205,11 +15135,11 @@ snapshots:
       '@smithy/middleware-stack': 4.2.8
       '@smithy/node-config-provider': 4.3.8
       '@smithy/node-http-handler': 4.14.2
-      '@smithy/protocol-http': 5.3.12
+      '@smithy/protocol-http': 5.6.2
       '@smithy/smithy-client': 4.11.5
       '@smithy/types': 4.16.1
-      '@smithy/url-parser': 4.2.8
-      '@smithy/util-base64': 4.3.0
+      '@smithy/url-parser': 4.5.2
+      '@smithy/util-base64': 4.6.2
       '@smithy/util-body-length-browser': 4.2.0
       '@smithy/util-body-length-node': 4.2.1
       '@smithy/util-defaults-mode-browser': 4.3.32
@@ -15229,11 +15159,11 @@ snapshots:
       '@smithy/core': 3.31.1
       '@smithy/node-config-provider': 4.3.8
       '@smithy/property-provider': 4.2.8
-      '@smithy/protocol-http': 5.3.12
+      '@smithy/protocol-http': 5.6.2
       '@smithy/signature-v4': 5.6.12
       '@smithy/smithy-client': 4.11.5
       '@smithy/types': 4.16.1
-      '@smithy/util-base64': 4.3.0
+      '@smithy/util-base64': 4.6.2
       '@smithy/util-middleware': 4.2.8
       '@smithy/util-utf8': 4.2.0
       tslib: 2.8.1
@@ -15291,7 +15221,7 @@ snapshots:
       '@smithy/fetch-http-handler': 5.6.13
       '@smithy/node-http-handler': 4.14.2
       '@smithy/property-provider': 4.2.8
-      '@smithy/protocol-http': 5.3.12
+      '@smithy/protocol-http': 5.6.2
       '@smithy/smithy-client': 4.11.5
       '@smithy/types': 4.16.1
       '@smithy/util-stream': 4.5.12
@@ -15379,7 +15309,7 @@ snapshots:
       '@aws-sdk/nested-clients': 3.936.0
       '@aws-sdk/types': 3.936.0
       '@smithy/property-provider': 4.2.8
-      '@smithy/protocol-http': 5.3.12
+      '@smithy/protocol-http': 5.6.2
       '@smithy/shared-ini-file-loader': 4.4.3
       '@smithy/types': 4.16.1
       tslib: 2.8.1
@@ -15562,10 +15492,6 @@ snapshots:
       mnemonist: 0.38.3
       tslib: 2.8.1
 
-  '@aws-sdk/is-array-buffer@3.201.0':
-    dependencies:
-      tslib: 2.8.1
-
   '@aws-sdk/lib-dynamodb@3.1185.0(@aws-sdk/client-dynamodb@3.1185.0)':
     dependencies:
       '@aws-sdk/client-dynamodb': 3.1185.0
@@ -15586,7 +15512,7 @@ snapshots:
   '@aws-sdk/middleware-host-header@3.936.0':
     dependencies:
       '@aws-sdk/types': 3.936.0
-      '@smithy/protocol-http': 5.3.12
+      '@smithy/protocol-http': 5.6.2
       '@smithy/types': 4.16.1
       tslib: 2.8.1
 
@@ -15600,7 +15526,7 @@ snapshots:
     dependencies:
       '@aws-sdk/types': 3.936.0
       '@aws/lambda-invoke-store': 0.2.1
-      '@smithy/protocol-http': 5.3.12
+      '@smithy/protocol-http': 5.6.2
       '@smithy/types': 4.16.1
       tslib: 2.8.1
 
@@ -15619,7 +15545,7 @@ snapshots:
       '@aws-sdk/types': 3.936.0
       '@aws-sdk/util-endpoints': 3.936.0
       '@smithy/core': 3.31.1
-      '@smithy/protocol-http': 5.3.12
+      '@smithy/protocol-http': 5.6.2
       '@smithy/types': 4.16.1
       tslib: 2.8.1
 
@@ -15649,11 +15575,11 @@ snapshots:
       '@smithy/middleware-stack': 4.2.8
       '@smithy/node-config-provider': 4.3.8
       '@smithy/node-http-handler': 4.14.2
-      '@smithy/protocol-http': 5.3.12
+      '@smithy/protocol-http': 5.6.2
       '@smithy/smithy-client': 4.11.5
       '@smithy/types': 4.16.1
-      '@smithy/url-parser': 4.2.8
-      '@smithy/util-base64': 4.3.0
+      '@smithy/url-parser': 4.5.2
+      '@smithy/util-base64': 4.6.2
       '@smithy/util-body-length-browser': 4.2.0
       '@smithy/util-body-length-node': 4.2.1
       '@smithy/util-defaults-mode-browser': 4.3.32
@@ -15686,11 +15612,6 @@ snapshots:
       '@smithy/fetch-http-handler': 5.8.1
       '@smithy/node-http-handler': 4.14.2
       '@smithy/types': 4.21.0
-      tslib: 2.8.1
-
-  '@aws-sdk/protocol-http@3.374.0':
-    dependencies:
-      '@smithy/protocol-http': 1.2.0
       tslib: 2.8.1
 
   '@aws-sdk/region-config-resolver@3.936.0':
@@ -15774,21 +15695,6 @@ snapshots:
       '@smithy/types': 4.21.0
       tslib: 2.8.1
 
-  '@aws-sdk/url-parser@3.374.0':
-    dependencies:
-      '@smithy/url-parser': 1.1.0
-      tslib: 2.8.1
-
-  '@aws-sdk/util-base64-node@3.209.0':
-    dependencies:
-      '@aws-sdk/util-buffer-from': 3.208.0
-      tslib: 2.8.1
-
-  '@aws-sdk/util-buffer-from@3.208.0':
-    dependencies:
-      '@aws-sdk/is-array-buffer': 3.201.0
-      tslib: 2.8.1
-
   '@aws-sdk/util-dynamodb@3.996.9(@aws-sdk/client-dynamodb@3.1185.0)':
     dependencies:
       '@aws-sdk/client-dynamodb': 3.1185.0
@@ -15798,7 +15704,7 @@ snapshots:
     dependencies:
       '@aws-sdk/types': 3.936.0
       '@smithy/types': 4.16.1
-      '@smithy/url-parser': 4.2.8
+      '@smithy/url-parser': 4.5.2
       '@smithy/util-endpoints': 3.2.8
       tslib: 2.8.1
 
@@ -19232,7 +19138,7 @@ snapshots:
 
   '@smithy/middleware-content-length@4.2.8':
     dependencies:
-      '@smithy/protocol-http': 5.3.12
+      '@smithy/protocol-http': 5.6.2
       '@smithy/types': 4.16.1
       tslib: 2.8.1
 
@@ -19243,14 +19149,14 @@ snapshots:
       '@smithy/node-config-provider': 4.3.8
       '@smithy/shared-ini-file-loader': 4.4.3
       '@smithy/types': 4.16.1
-      '@smithy/url-parser': 4.2.8
+      '@smithy/url-parser': 4.5.2
       '@smithy/util-middleware': 4.2.8
       tslib: 2.8.1
 
   '@smithy/middleware-retry@4.4.33':
     dependencies:
       '@smithy/node-config-provider': 4.3.8
-      '@smithy/protocol-http': 5.3.12
+      '@smithy/protocol-http': 5.6.2
       '@smithy/service-error-classification': 4.2.8
       '@smithy/smithy-client': 4.11.5
       '@smithy/types': 4.16.1
@@ -19261,7 +19167,7 @@ snapshots:
 
   '@smithy/middleware-serde@4.2.9':
     dependencies:
-      '@smithy/protocol-http': 5.3.12
+      '@smithy/protocol-http': 5.6.2
       '@smithy/types': 4.16.1
       tslib: 2.8.1
 
@@ -19288,24 +19194,9 @@ snapshots:
       '@smithy/types': 4.16.1
       tslib: 2.8.1
 
-  '@smithy/protocol-http@1.2.0':
+  '@smithy/protocol-http@5.6.2':
     dependencies:
-      '@smithy/types': 1.2.0
-      tslib: 2.8.1
-
-  '@smithy/protocol-http@5.3.12':
-    dependencies:
-      '@smithy/types': 4.16.1
-      tslib: 2.8.1
-
-  '@smithy/querystring-parser@1.1.0':
-    dependencies:
-      '@smithy/types': 1.2.0
-      tslib: 2.8.1
-
-  '@smithy/querystring-parser@4.2.8':
-    dependencies:
-      '@smithy/types': 4.16.1
+      '@smithy/core': 3.42.0
       tslib: 2.8.1
 
   '@smithy/service-error-classification@4.2.8':
@@ -19334,13 +19225,9 @@ snapshots:
       '@smithy/core': 3.31.1
       '@smithy/middleware-endpoint': 4.4.16
       '@smithy/middleware-stack': 4.2.8
-      '@smithy/protocol-http': 5.3.12
+      '@smithy/protocol-http': 5.6.2
       '@smithy/types': 4.16.1
       '@smithy/util-stream': 4.5.12
-      tslib: 2.8.1
-
-  '@smithy/types@1.2.0':
-    dependencies:
       tslib: 2.8.1
 
   '@smithy/types@2.12.0':
@@ -19359,16 +19246,9 @@ snapshots:
     dependencies:
       tslib: 2.8.1
 
-  '@smithy/url-parser@1.1.0':
+  '@smithy/url-parser@4.5.2':
     dependencies:
-      '@smithy/querystring-parser': 1.1.0
-      '@smithy/types': 1.2.0
-      tslib: 2.8.1
-
-  '@smithy/url-parser@4.2.8':
-    dependencies:
-      '@smithy/querystring-parser': 4.2.8
-      '@smithy/types': 4.16.1
+      '@smithy/core': 3.42.0
       tslib: 2.8.1
 
   '@smithy/util-base64@3.0.0':
@@ -19377,10 +19257,9 @@ snapshots:
       '@smithy/util-utf8': 3.0.0
       tslib: 2.8.1
 
-  '@smithy/util-base64@4.3.0':
+  '@smithy/util-base64@4.6.2':
     dependencies:
-      '@smithy/util-buffer-from': 4.2.0
-      '@smithy/util-utf8': 4.2.0
+      '@smithy/core': 3.42.0
       tslib: 2.8.1
 
   '@smithy/util-body-length-browser@4.2.0':
@@ -19457,7 +19336,7 @@ snapshots:
       '@smithy/fetch-http-handler': 5.6.13
       '@smithy/node-http-handler': 4.14.2
       '@smithy/types': 4.16.1
-      '@smithy/util-base64': 4.3.0
+      '@smithy/util-base64': 4.6.2
       '@smithy/util-buffer-from': 4.2.0
       '@smithy/util-hex-encoding': 4.2.0
       '@smithy/util-utf8': 4.2.0
@@ -20279,8 +20158,6 @@ snapshots:
     dependencies:
       '@types/ms': 2.1.0
 
-  '@types/dedent@0.7.2': {}
-
   '@types/deep-eql@4.0.2': {}
 
   '@types/doctrine@0.0.9': {}
@@ -20489,10 +20366,6 @@ snapshots:
   '@types/unist@2.0.11': {}
 
   '@types/unist@3.0.3': {}
-
-  '@types/uuid@11.0.0':
-    dependencies:
-      uuid: 14.0.3
 
   '@types/uuid@9.0.8': {}
 
@@ -24511,8 +24384,6 @@ snapshots:
   hast-util-whitespace@3.0.0:
     dependencies:
       '@types/hast': 3.0.5
-
-  hast@1.0.0: {}
 
   hastscript@5.1.2:
     dependencies:
