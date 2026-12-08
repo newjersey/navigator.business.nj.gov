@@ -12,6 +12,7 @@
     "strict": true,
     "target": "ES2020",
     "outDir": "lib",
+    "rootDir": "..",
     "types": ["node", "jest"],
     "skipLibCheck": true,
     "paths": {
