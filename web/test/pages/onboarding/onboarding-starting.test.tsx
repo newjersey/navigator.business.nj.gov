@@ -17,6 +17,7 @@ import {
 } from "@businessnjgovnavigator/shared/test";
 import { act, screen, waitFor, within } from "@testing-library/react";
 import { onboardingFlows } from "@/components/onboarding/OnboardingFlows";
+import { IsAuthenticated } from "@/lib/auth/AuthContext";
 import { QUERIES, ROUTES } from "@/lib/domain-logic/routes";
 import analytics from "@/lib/utils/analytics";
 import * as mockRouter from "@/test/mock/mockRouter";
@@ -425,6 +426,41 @@ describe("onboarding - starting a business", () => {
         setupMockAnalytics();
         jest.useFakeTimers();
         process.env.FEATURE_ENABLE_INTENT_SELECTION_FLOW = "true";
+      });
+
+      describe("when a guest returns after completing onboarding", () => {
+        const generateCompletedStartingGuestUserData = (
+          onboardedAsLearningUser: boolean | undefined,
+        ): UserData =>
+          generateUserDataForBusiness(
+            generateBusiness({
+              onboardingFormProgress: "COMPLETED",
+              profileData: generateProfileData({ businessPersona: "STARTING" }),
+            }),
+            { user: generateUser({ onboardedAsLearningUser }) },
+          );
+
+        it("redirects a learn mode user to the learn pages", async () => {
+          renderPage({
+            userData: generateCompletedStartingGuestUserData(true),
+            isAuthenticated: IsAuthenticated.FALSE,
+          });
+          await waitFor(() => {
+            expect(mockPush).toHaveBeenCalledWith(ROUTES.learnFlowLandingPage);
+          });
+          expect(mockPush).not.toHaveBeenCalledWith(ROUTES.dashboard);
+        });
+
+        it("redirects a ready to start user to account setup", async () => {
+          renderPage({
+            userData: generateCompletedStartingGuestUserData(false),
+            isAuthenticated: IsAuthenticated.FALSE,
+          });
+          await waitFor(() => {
+            expect(mockPush).toHaveBeenCalledWith(ROUTES.accountSetup);
+          });
+          expect(mockPush).not.toHaveBeenCalledWith(ROUTES.dashboard);
+        });
       });
 
       it("shows error alert if you try to advance without choosing an intent", async () => {

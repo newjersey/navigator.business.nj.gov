@@ -24,12 +24,13 @@ import type {
 import { useMediaQuery } from "@mui/material";
 import type { GetStaticPropsResult } from "next";
 import { useRouter } from "next/compat/router";
-import { type ReactElement, useState } from "react";
+import { type ReactElement, useContext, useState } from "react";
 import { Dashboard } from "@/components/dashboard/Dashboard";
 import { DashboardAlerts } from "@/components/dashboard/DashboardAlerts";
 import { PageSkeleton } from "@/components/njwds-layout/PageSkeleton";
 import { PageCircularIndicator } from "@/components/PageCircularIndicator";
 import { PageSeo } from "@/components/Seo";
+import { AuthContext } from "@/contexts/authContext";
 import { MunicipalitiesContext } from "@/contexts/municipalitiesContext";
 import * as api from "@/lib/api-client/apiClient";
 import { usePageWithNeedsAccountSnackbar } from "@/lib/auth/usePageWithNeedsAccountSnackbar";
@@ -37,7 +38,7 @@ import { useConfig } from "@/lib/data-hooks/useConfig";
 import { useRoadmap } from "@/lib/data-hooks/useRoadmap";
 import { useUserData } from "@/lib/data-hooks/useUserData";
 import { getNextSeoTitle } from "@/lib/domain-logic/getNextSeoTitle";
-import { isLearnModeUser } from "@/lib/domain-logic/isLearnModeUser";
+import { isLearnModeUser, needsAccountSetup } from "@/lib/domain-logic/isLearnModeUser";
 import { ROUTES } from "@/lib/domain-logic/routes";
 import { MediaQueries } from "@/lib/PageSizes";
 import { useMountEffectWhenDefined } from "@/lib/utils/helpers";
@@ -61,8 +62,15 @@ const DashboardPage = (props: Props): ReactElement => {
   const router = useRouter();
   const { roadmap } = useRoadmap();
   const { Config } = useConfig();
-  const isLearnMode = isLearnModeUser(userData);
-  const isLoading = business?.onboardingFormProgress !== "COMPLETED" || !roadmap || isLearnMode;
+  const { state } = useContext(AuthContext);
+  const intentFlowUserState = { userData, isAuthenticated: state.isAuthenticated };
+  const isLearnMode = isLearnModeUser(intentFlowUserState);
+  const userNeedsAccountSetup = needsAccountSetup(intentFlowUserState);
+  const isLoading =
+    business?.onboardingFormProgress !== "COMPLETED" ||
+    !roadmap ||
+    isLearnMode ||
+    userNeedsAccountSetup;
   const isDesktopAndUp = useMediaQuery(MediaQueries.desktopAndUp);
   const [hasElevatorViolations, setHasElevatorViolations] = useState(false);
 
@@ -70,6 +78,11 @@ const DashboardPage = (props: Props): ReactElement => {
     void (async (): Promise<void> => {
       if (isLearnMode) {
         router && (await router.replace(ROUTES.learnFlowLandingPage));
+        return;
+      }
+
+      if (userNeedsAccountSetup) {
+        router && (await router.replace(ROUTES.accountSetup));
         return;
       }
 
