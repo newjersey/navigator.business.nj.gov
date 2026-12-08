@@ -9,7 +9,7 @@
   "containerDefinitions": [
     {
       "name": "static-site",
-      "image": "public.ecr.aws/docker/library/node:24-alpine",
+      "image": "public.ecr.aws/docker/library/node:26-alpine",
       "essential": true,
       "portMappings": [
         {

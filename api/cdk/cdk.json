@@ -1,5 +1,5 @@
 {
-  "app": "pnpm exec ts-node --prefer-ts-exts bin/app.ts",
+  "app": "pnpm exec tsx bin/app.ts",
   "watch": {
     "include": ["**"],
     "exclude": [
