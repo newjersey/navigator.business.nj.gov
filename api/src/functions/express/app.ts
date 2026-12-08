@@ -16,6 +16,7 @@ import { taxClearanceCertificateRouterFactory } from "@api/taxClearanceCertifica
 import { userRouterFactory } from "@api/userRouter";
 import { userSchemaRouterFactory } from "@api/userSchemaRouter";
 import { xrayRegistrationRouterFactory } from "@api/xrayRegistrationRouter";
+import { LambdaClient } from "@aws-sdk/client-lambda";
 import { AbcEmergencyTripPermitClient } from "@client/AbcEmergencyTripPermitClient";
 import { ApiBusinessNameClient } from "@client/ApiBusinessNameClient";
 import { ApiCigaretteLicenseClient } from "@client/ApiCigaretteLicenseClient";
@@ -25,6 +26,7 @@ import { AWSCryptoFactory } from "@client/AwsCryptoFactory";
 import { AwsMessagingServiceClient } from "@client/AwsMessagingServiceClient";
 import { CigaretteLicenseEmailClient } from "@client/CigaretteLicenseEmailClient";
 import { CrtkEmailClient } from "@client/CrtkEmailClient";
+import { DolEmployerRatesClient } from "@client/DolEmployerRatesClient";
 import { CrtkLookupClient } from "@client/dep/crtk/CrtkLookupClient";
 import { CrtkSearchClient } from "@client/dep/crtk/CrtkSearchClient";
 import { XrayRegistrationHealthCheckClient } from "@client/dep/xray/XrayRegistrationHealthCheckClient";
@@ -306,7 +308,14 @@ const GOV2GO_REGISTRATION_BASE_URL = isLocal
   ? `http://${IS_DOCKER ? "wiremock" : "localhost"}:9000`
   : process.env.GOV2GO_REGISTRATION_BASE_URL || "";
 
-const EmployerRatesClient = WebserviceEmployerRatesClient(logger);
+const DOL_EMPLOYER_RATES_FUNCTION_NAME = process.env.DOL_EMPLOYER_RATES_FUNCTION_NAME || "";
+const EmployerRatesClient = DOL_EMPLOYER_RATES_FUNCTION_NAME
+  ? DolEmployerRatesClient({
+      logWriter: logger,
+      lambdaClient: new LambdaClient({}),
+      functionName: DOL_EMPLOYER_RATES_FUNCTION_NAME,
+    })
+  : WebserviceEmployerRatesClient(logger);
 
 const ABC_ETP_API_ACCOUNT = process.env.ABC_ETP_API_ACCOUNT || "";
 const ABC_ETP_API_KEY = process.env.ABC_ETP_API_KEY || "";

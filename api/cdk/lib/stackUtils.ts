@@ -10,7 +10,7 @@ import {
 } from "aws-cdk-lib/aws-dynamodb";
 import type { ISecurityGroup, ISubnet, IVpc } from "aws-cdk-lib/aws-ec2";
 import type { Role } from "aws-cdk-lib/aws-iam";
-import { type IFunction, Runtime } from "aws-cdk-lib/aws-lambda";
+import { type IFunction, type ILayerVersion, Runtime } from "aws-cdk-lib/aws-lambda";
 import { LogLevel, NodejsFunction, type NodejsFunctionProps } from "aws-cdk-lib/aws-lambda-nodejs";
 import * as logs from "aws-cdk-lib/aws-logs";
 import { ConfigurationSet } from "aws-cdk-lib/aws-ses";
@@ -50,6 +50,7 @@ export interface LambdaFunctionProps {
   memorySize?: number;
   ephemeralStorageSize?: Size;
   bundling?: NodejsFunctionProps["bundling"];
+  layers?: ILayerVersion[];
 }
 
 export function createLambda(stack: Stack, props: LambdaFunctionProps): NodejsFunction {
@@ -69,6 +70,7 @@ export function createLambda(stack: Stack, props: LambdaFunctionProps): NodejsFu
     securityGroups: props.securityGroups,
     vpcSubnets: props.vpcSubnets,
     role: props.role,
+    layers: props.layers,
     environment: {
       STAGE: props.stage,
       ...props.environment,
