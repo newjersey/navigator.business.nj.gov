@@ -55,6 +55,14 @@ export const STATIC_SITE_CERTIFICATE_IDS_BY_STAGE: Record<string, string> = {
   [STAGING_STAGE]: "e25a9a20-422f-4d6f-8d9b-8ea9a17b13a6",
   [PROD_STAGE]: "360cd9b3-13b8-41ce-a7f9-2a3131c7269b",
 };
+/** API domain names by environment. */
+export const API_CUSTOM_DOMAIN_NAMES_BY_STAGE: Readonly<Record<string, string>> = {
+  [DEV_STAGE]: "dev.api.account.business.nj.gov",
+  [CONTENT_STAGE]: "content.api.account.business.nj.gov",
+  [TESTING_STAGE]: "testing.api.account.business.nj.gov",
+  [STAGING_STAGE]: "staging.api.account.business.nj.gov",
+  [PROD_STAGE]: "api.account.business.nj.gov",
+};
 /**
  * api.{stage}.account.business.nj.gov domains served alongside the existing
  * {stage}.api.account.business.nj.gov domains until those are retired. They share the stage's

@@ -182,6 +182,9 @@ jobs:
 
       - name: Deploy to Production
         uses: ./.github/actions/deploy
+        env:
+          API_ALLOWED_CIDR_01: ${{ secrets.API_ALLOWED_CIDR_01 }}
+          API_ALLOWED_CIDR_02: ${{ secrets.API_ALLOWED_CIDR_02 }}
         with:
           service_name: bfs-navigator
           stage: prod

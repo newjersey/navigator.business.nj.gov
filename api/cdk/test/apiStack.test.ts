@@ -1,9 +1,10 @@
 import { API_SERVICE_NAME } from "@businessnjgovnavigator/api/src/libs/constants";
 import { App, Stack } from "aws-cdk-lib";
 import { Match, Template } from "aws-cdk-lib/assertions";
-import * as iam from "aws-cdk-lib/aws-iam";
 import * as lambda from "aws-cdk-lib/aws-lambda";
+import { ApiPrivateEndpointStack } from "../lib/apiPrivateEndpointStack";
 import { ApiStack } from "../lib/apiStack";
+import { PrivateApiStack } from "../lib/privateApiStack";
 
 const TEST_AWS_ACCOUNT_ID = "123456789012";
 const TEST_AWS_REGION = "us-east-1";
@@ -17,33 +18,6 @@ interface TestApiStackTemplate {
   /** Synthesized CloudFormation template for the API stack under test. */
   readonly template: Template;
 }
-
-interface CreateTestLambdaRoleProps {
-  /** Stack that owns the Lambda role. */
-  readonly stack: Stack;
-}
-
-interface CreateImportedLambdaProps {
-  /** Stack that owns the imported Lambda reference. */
-  readonly stack: Stack;
-
-  /** Construct identifier and Lambda function name suffix. */
-  readonly id: string;
-}
-
-const createTestLambdaRole = (props: CreateTestLambdaRoleProps): iam.Role => {
-  return new iam.Role(props.stack, "ApiStackTestLambdaRole", {
-    assumedBy: new iam.ServicePrincipal("lambda.amazonaws.com"),
-  });
-};
-
-const createImportedLambda = (props: CreateImportedLambdaProps): lambda.IFunction => {
-  return lambda.Function.fromFunctionArn(
-    props.stack,
-    props.id,
-    `arn:aws:lambda:${TEST_AWS_REGION}:${TEST_AWS_ACCOUNT_ID}:function:${props.id}`,
-  );
-};
 
 interface CloudFormationReference {
   readonly Ref?: string;
@@ -131,25 +105,40 @@ const getAuthorizationTypesByRoute = (
   );
 };
 
+const createApiProps = (app: App, stage: string) => {
+  const env = TEST_API_STACK_ENVIRONMENT;
+  const handlers = new Stack(app, "Handlers", { env });
+  const createHandler = (id: string) => ({
+    lambda: new lambda.Function(handlers, id, {
+      runtime: lambda.Runtime.NODEJS_26_X,
+      handler: "index.handler",
+      code: lambda.Code.fromInline("exports.handler = async () => ({});"),
+    }),
+  });
+  return {
+    stage,
+    env,
+    lambdas: { express: createHandler("Express"), githubOauth2: createHandler("Github") },
+  };
+};
+
 const createApiStackTemplate = (stage: string): TestApiStackTemplate => {
   const app = new App();
-  const dependencyStack = new Stack(app, `${stage}ApiStackDependencies`, {
-    env: TEST_API_STACK_ENVIRONMENT,
-  });
-  const stack = new ApiStack(app, `${stage}ApiStack`, {
-    stage,
-    env: TEST_API_STACK_ENVIRONMENT,
-    lambdaRole: createTestLambdaRole({ stack: dependencyStack }),
-    lambdas: {
-      express: { lambda: createImportedLambda({ stack: dependencyStack, id: "ExpressLambda" }) },
-      githubOauth2: {
-        lambda: createImportedLambda({ stack: dependencyStack, id: "GithubOauth2Lambda" }),
-      },
-    },
-  });
+  const stack = new ApiStack(app, "Public", createApiProps(app, stage));
+  return { template: Template.fromStack(stack) };
+};
 
+const createGateways = () => {
+  const app = new App();
+  const props = createApiProps(app, "dev");
+  const { endpoint } = new ApiPrivateEndpointStack(app, "Endpoint", { env: props.env });
+  const publicStack = new ApiStack(app, "Public", props);
+  const privateStack = new PrivateApiStack(app, "Private", { ...props, endpoint });
   return {
-    template: Template.fromStack(stack),
+    publicTemplate: Template.fromStack(publicStack),
+    template: Template.fromStack(privateStack),
+    endpointId: privateStack.resolve(endpoint.vpcEndpointId),
+    apiArn: privateStack.resolve(privateStack.restApi.arnForExecuteApi("*", "/*", "*")),
   };
 };
 
@@ -163,6 +152,8 @@ describe("ApiStack", () => {
     process.env.SUBNET_ID_01 = "subnet-11111111111111111";
     process.env.SUBNET_ID_02 = "subnet-22222222222222222";
     process.env.VPC_ID = "vpc-1234567890abcdef0";
+    process.env.API_ALLOWED_CIDR_01 = "10.0.1.0/24";
+    process.env.API_ALLOWED_CIDR_02 = "10.0.2.0/24";
     delete process.env.FEATURE_USERDATA_ENDPOINT;
   });
 
@@ -176,9 +167,106 @@ describe("ApiStack", () => {
     expect(template.toJSON()).toBeDefined();
     template.hasResourceProperties("AWS::ApiGateway::RestApi", {
       Name: `${API_SERVICE_NAME}-dev`,
+      SecurityPolicy: "SecurityPolicy_TLS12_2018_EDGE",
+      EndpointAccessMode: "BASIC",
+      DisableExecuteApiEndpoint: false,
     });
     template.resourceCountIs("AWS::ApiGatewayV2::Api", 0);
     template.resourceCountIs("AWS::ApiGatewayV2::Stage", 0);
+  });
+
+  test("restricts the private gateway to its endpoint without changing route authorization", () => {
+    const { template, publicTemplate, endpointId } = createGateways();
+
+    expect(getAuthorizationTypesByRoute(template, "ANY")).toEqual(
+      getAuthorizationTypesByRoute(publicTemplate, "ANY"),
+    );
+    expect(getAuthorizationTypesByRoute(template, "OPTIONS")).toEqual(
+      getAuthorizationTypesByRoute(publicTemplate, "OPTIONS"),
+    );
+    template.hasResourceProperties("AWS::ApiGateway::RestApi", {
+      EndpointConfiguration: {
+        Types: ["PRIVATE"],
+        IpAddressType: "dualstack",
+        VpcEndpointIds: [endpointId],
+      },
+      SecurityPolicy: "SecurityPolicy_TLS13_1_2_PQ_2025_09",
+      EndpointAccessMode: "BASIC",
+      Policy: {
+        Statement: Match.arrayEquals([
+          {
+            Action: "execute-api:Invoke",
+            Effect: "Allow",
+            Principal: { AWS: "*" },
+            Resource: "execute-api:/*",
+          },
+          {
+            Action: "execute-api:Invoke",
+            Effect: "Deny",
+            Principal: { AWS: "*" },
+            Resource: "execute-api:/*",
+            Condition: { StringNotEquals: { "aws:SourceVpce": endpointId } },
+          },
+        ]),
+      },
+    });
+  });
+
+  test("maps each private domain to the intended API, stage and endpoint", () => {
+    const { template, endpointId } = createGateways();
+    const api = template.getResourceId("AWS::ApiGateway::RestApi");
+    const stage = template.getResourceId("AWS::ApiGateway::Stage", {
+      Properties: { StageName: "dev" },
+    });
+    expect(Object.keys(template.findResources("AWS::ApiGateway::DomainNameV2"))).toHaveLength(2);
+    template.resourceCountIs("AWS::ApiGateway::BasePathMappingV2", 2);
+    template.resourceCountIs("AWS::ApiGateway::DomainNameAccessAssociation", 2);
+    for (const domainName of [
+      "dev.api.account.business.nj.gov",
+      "api.dev.account.business.nj.gov",
+    ]) {
+      const domain = template.getResourceId("AWS::ApiGateway::DomainNameV2", {
+        Properties: {
+          DomainName: domainName,
+          Policy: {
+            Statement: Match.arrayWith([
+              Match.objectLike({
+                Effect: "Deny",
+                Condition: { StringNotEquals: { "aws:SourceVpce": endpointId } },
+              }),
+            ]),
+          },
+        },
+      });
+      const domainArn = { "Fn::GetAtt": [domain, "DomainNameArn"] };
+      template.hasResourceProperties("AWS::ApiGateway::BasePathMappingV2", {
+        DomainNameArn: domainArn,
+        RestApiId: { Ref: api },
+        Stage: { Ref: stage },
+      });
+      template.hasResourceProperties("AWS::ApiGateway::DomainNameAccessAssociation", {
+        DomainNameArn: domainArn,
+        AccessAssociationSource: endpointId,
+      });
+    }
+  });
+
+  test("grants one private permission per handler and keeps public permissions per route", () => {
+    const { template, publicTemplate, apiArn } = createGateways();
+    template.resourceCountIs("AWS::Lambda::Permission", 2);
+    template.allResourcesProperties("AWS::Lambda::Permission", {
+      Action: "lambda:InvokeFunction",
+      Principal: "apigateway.amazonaws.com",
+      SourceArn: apiArn,
+    });
+    const permissions = Object.values(template.findResources("AWS::Lambda::Permission"));
+    expect(permissions[0].Properties.FunctionName).not.toEqual(
+      permissions[1].Properties.FunctionName,
+    );
+    publicTemplate.resourceCountIs(
+      "AWS::Lambda::Permission",
+      Object.keys(getAuthorizationTypesByRoute(publicTemplate, "ANY")).length * 2,
+    );
   });
 
   test("requires Cognito authorization on every route not explicitly listed as public", () => {
@@ -208,30 +296,21 @@ describe("ApiStack", () => {
     expect(new Set(Object.values(optionsAuthorizationTypes))).toEqual(new Set(["NONE"]));
   });
 
-  test("creates an internal HTTPS API load balancer", () => {
+  test("retires only the API proxy resources while preserving shared access and historical logs", () => {
     const { template } = createApiStackTemplate("dev");
 
-    expect(template.toJSON()).toBeDefined();
-    template.hasResourceProperties("AWS::ElasticLoadBalancingV2::LoadBalancer", {
-      Name: `${API_SERVICE_NAME}-dev-alb`,
-      Scheme: "internal",
-      Type: "application",
-      LoadBalancerAttributes: Match.arrayWith([
-        { Key: "deletion_protection.enabled", Value: "true" },
-      ]),
-    });
-    template.hasResourceProperties("AWS::ElasticLoadBalancingV2::Listener", {
-      Port: 443,
-      Protocol: "HTTPS",
-      Certificates: [{ CertificateArn: TEST_API_GATEWAY_CERT_ARN }],
-      SslPolicy: "ELBSecurityPolicy-TLS13-1-2-2021-06",
-      DefaultActions: Match.arrayWith([
-        Match.objectLike({
-          Type: "forward",
-          TargetGroupArn: Match.anyValue(),
-        }),
-      ]),
-    });
+    template.resourceCountIs("AWS::ElasticLoadBalancingV2::LoadBalancer", 0);
+    template.resourceCountIs("AWS::ElasticLoadBalancingV2::Listener", 0);
+    template.resourceCountIs("AWS::ElasticLoadBalancingV2::TargetGroup", 0);
+    const proxy = `${API_SERVICE_NAME}-dev-apiGatewayLoadBalancerProxy`;
+    template.resourcePropertiesCountIs("AWS::Lambda::Function", { FunctionName: proxy }, 0);
+    template.resourcePropertiesCountIs(
+      "AWS::Lambda::Permission",
+      {
+        Principal: "elasticloadbalancing.amazonaws.com",
+      },
+      0,
+    );
     template.hasResourceProperties("AWS::EC2::SecurityGroupIngress", {
       GroupId: "sg-1234567890abcdef0",
       IpProtocol: "tcp",
@@ -240,55 +319,20 @@ describe("ApiStack", () => {
       CidrIp: "0.0.0.0/0",
       Description: "Allow HTTPS traffic to the API load balancer.",
     });
-    template.hasOutput("ApiLoadBalancerDnsName", {
-      Value: Match.anyValue(),
-      Export: {
-        Name: `${API_SERVICE_NAME}-dev-ApiLoadBalancerDnsName`,
+    template.hasResource("AWS::Logs::LogGroup", {
+      DeletionPolicy: "Retain",
+      UpdateReplacePolicy: "Retain",
+      Properties: {
+        LogGroupName: `/aws/lambda/${proxy}`,
       },
     });
-    template.hasOutput("ApiLoadBalancerTargetGroupArn", {
-      Value: Match.anyValue(),
-      Export: {
-        Name: `${API_SERVICE_NAME}-dev-ApiLoadBalancerTargetGroupArn`,
-      },
-    });
-    template.hasOutput("ApiLoadBalancerListenerArn", {
-      Value: Match.anyValue(),
-      Export: {
-        Name: `${API_SERVICE_NAME}-dev-ApiLoadBalancerListenerArn`,
-      },
-    });
-  });
-
-  test("routes the API load balancer to the REST API proxy Lambda target group", () => {
-    const { template } = createApiStackTemplate("dev");
-
-    expect(template.toJSON()).toBeDefined();
-    template.hasResourceProperties("AWS::ElasticLoadBalancingV2::TargetGroup", {
-      Name: `${API_SERVICE_NAME}-dev-tg`,
-      TargetType: "lambda",
-      HealthCheckEnabled: true,
-      HealthCheckPath: "/health",
-      Targets: Match.arrayWith([
-        Match.objectLike({
-          Id: Match.anyValue(),
-        }),
-      ]),
-    });
-    template.hasResourceProperties("AWS::Lambda::Function", {
-      FunctionName: `${API_SERVICE_NAME}-dev-apiGatewayLoadBalancerProxy`,
-      Runtime: "nodejs26.x",
-      Environment: {
-        Variables: Match.objectLike({
-          API_GATEWAY_PROXY_BASE_URL: Match.anyValue(),
-          STAGE: "dev",
-        }),
-      },
-    });
-    template.hasResourceProperties("AWS::Lambda::Permission", {
-      Action: "lambda:InvokeFunction",
-      Principal: "elasticloadbalancing.amazonaws.com",
-    });
+    for (const output of [
+      "ApiLoadBalancerDnsName",
+      "ApiLoadBalancerTargetGroupArn",
+      "ApiLoadBalancerListenerArn",
+    ]) {
+      expect(template.toJSON().Outputs).not.toHaveProperty(output);
+    }
   });
 
   test.each([

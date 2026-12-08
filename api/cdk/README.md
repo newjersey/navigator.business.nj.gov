@@ -40,6 +40,12 @@ The CDK entry file is `bin/app.ts`, which initializes the stacks in dependency o
 - `IamStack` — defines IAM roles and permissions
 - `LambdaStack` — defines and builds Lambda functions
 - `ApiStack` — configures API Gateway & Cognito authorization
+- `ApiPrivateEndpointStack` — manages shared API connectivity
+- `PrivateApiStack` — provides an additional API entry point
+
+Both API entry points use `apiGatewayRoutes.ts` to keep routes and authorization rules consistent.
+
+Review the deployment instructions in the associated work item before releasing infrastructure changes.
 
 ### Stack Responsibilities
 

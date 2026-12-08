@@ -1,5 +1,6 @@
 import * as cdk from "aws-cdk-lib";
 import * as dotenv from "dotenv";
+import { ApiPrivateEndpointStack } from "../lib/apiPrivateEndpointStack";
 import { ApiStack } from "../lib/apiStack";
 import { BackupStack } from "../lib/backupStack";
 import { CognitoStack } from "../lib/cognitoStack";
@@ -19,6 +20,7 @@ import { EncryptionStack } from "../lib/encryptionStack";
 import { IamStack } from "../lib/iamStack";
 import { LambdaStack } from "../lib/lambdaStack";
 import { MonitoringStack } from "../lib/monitoringStack";
+import { PrivateApiStack } from "../lib/privateApiStack";
 import { requireEnvVar } from "../lib/stackUtils";
 import { StaticSiteClusterStack } from "../lib/staticSiteClusterStack";
 import { StaticSiteRepositoryStack } from "../lib/staticSiteRepositoryStack";
@@ -141,12 +143,24 @@ if (isMyAccountDeploy) {
 
   new ApiStack(app, `ApiStack-${stage}`, {
     stage,
-    lambdaRole: iamStack.role,
     lambdas: {
       express: { lambda: lambdaStack.expressLambda },
       githubOauth2: { lambda: lambdaStack.githubOauth2Lambda },
     },
   });
+
+  if (stage !== LOCAL_STAGE) {
+    const endpointStack = new ApiPrivateEndpointStack(app, "ApiPrivateEndpointStack", { env });
+    new PrivateApiStack(app, `PrivateApiStack-${stage}`, {
+      stage,
+      env,
+      endpoint: endpointStack.endpoint,
+      lambdas: {
+        express: { lambda: lambdaStack.expressLambda },
+        githubOauth2: { lambda: lambdaStack.githubOauth2Lambda },
+      },
+    });
+  }
 
   new CognitoStack(app, `CognitoStack-${stage}`, {
     stage,
