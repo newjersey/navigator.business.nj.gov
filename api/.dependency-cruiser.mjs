@@ -40,7 +40,7 @@ export default {
     },
     {
       from: {},
-      to: { path: "@aws-sdk/util-base64-node" },
+      to: { path: "@smithy/util-base64" },
     },
     {
       from: {},

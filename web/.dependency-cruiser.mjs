@@ -12,7 +12,7 @@ export default {
     },
     {
       from: {},
-      to: { path: "@aws-sdk/protocol-http" },
+      to: { path: "@smithy/protocol-http" },
     },
     {
       from: {},
@@ -20,7 +20,7 @@ export default {
     },
     {
       from: {},
-      to: { path: "@aws-sdk/url-parser" },
+      to: { path: "@smithy/url-parser" },
     },
     {
       from: {},
