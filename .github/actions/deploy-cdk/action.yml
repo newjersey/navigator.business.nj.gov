@@ -46,6 +46,8 @@ runs:
           "EncryptionStack-${STAGE}"
           "MonitoringStack-${STAGE}"
           "LambdaStack-${STAGE}"
+          "ApiPrivateEndpointStack"
+          "PrivateApiStack-${STAGE}"
           "ApiStack-${STAGE}"
           "CognitoStack-${STAGE}"
         )
@@ -56,12 +58,14 @@ runs:
           stacks+=("BackupStack-${STAGE}")
         fi
 
+        # Keep connection details in stack outputs rather than the deployment log.
+        set -o pipefail
         pnpm --filter @businessnjgovnavigator/api-cdk run cdk deploy \
           "${stacks[@]}" \
           --qualifier biz-nj \
-          --verbose \
+          --no-color \
           --region us-east-1 \
-          --require-approval never
+          --require-approval never 2>&1 | sed -E '/(ApiPrivateEndpointStack|PrivateApiStack-[[:alnum:]-]+)\..* = /d'
 
     - name: Preserve expiring backup recovery points
       shell: bash

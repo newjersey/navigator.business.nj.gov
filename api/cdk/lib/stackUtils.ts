@@ -88,10 +88,10 @@ export function createLambda(stack: Stack, props: LambdaFunctionProps): NodejsFu
 }
 
 export const attachLambdaToResource = (
-  _scope: Construct,
   resource: apigateway.IResource,
   lambda?: IFunction,
   authorizer?: apigateway.CognitoUserPoolsAuthorizer,
+  integrationOptions?: apigateway.LambdaIntegrationOptions,
 ) => {
   const methodOptions: apigateway.MethodOptions = authorizer
     ? { authorizationType: apigateway.AuthorizationType.COGNITO, authorizer }
@@ -101,7 +101,11 @@ export const attachLambdaToResource = (
     // biome-ignore lint/suspicious/noConsole: intentional CDK synth/deploy output
     console.warn(`No lambda attached for resource: ${resource.path}`);
   } else {
-    resource.addMethod("ANY", new apigateway.LambdaIntegration(lambda), methodOptions);
+    resource.addMethod(
+      "ANY",
+      new apigateway.LambdaIntegration(lambda, integrationOptions),
+      methodOptions,
+    );
   }
   const hasOptionsMethod = resource.node.tryFindChild("OPTIONS");
   if (hasOptionsMethod === undefined) {
