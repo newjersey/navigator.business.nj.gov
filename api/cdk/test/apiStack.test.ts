@@ -181,6 +181,20 @@ describe("ApiStack", () => {
     template.resourceCountIs("AWS::ApiGatewayV2::Stage", 0);
   });
 
+  test("keeps the proxy endpoint enabled with TLS 1.2 and newer compatibility", () => {
+    const { template } = createApiStackTemplate("dev");
+
+    expect(Object.values(template.findResources("AWS::ApiGateway::RestApi"))).toEqual([
+      expect.objectContaining({
+        Properties: expect.objectContaining({
+          SecurityPolicy: "SecurityPolicy_TLS12_2018_EDGE",
+          EndpointAccessMode: "BASIC",
+          DisableExecuteApiEndpoint: false,
+        }),
+      }),
+    ]);
+  });
+
   test("requires Cognito authorization on every route not explicitly listed as public", () => {
     const { template } = createApiStackTemplate("dev");
 

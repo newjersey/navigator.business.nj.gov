@@ -155,6 +155,7 @@ export class ApiStack extends Stack {
     this.restApi = new apigateway.RestApi(this, `APIGatewayRestApi-${props.stage}`, {
       restApiName: `${API_SERVICE_NAME}-${props.stage}`,
       description: `API Gateway managed by CDK for stage: ${props.stage}`,
+      disableExecuteApiEndpoint: false,
       deployOptions: {
         stageName: props.stage,
       },
@@ -164,6 +165,11 @@ export class ApiStack extends Stack {
         allowMethods: apigateway.Cors.ALL_METHODS,
       },
     });
+
+    // RestApi does not expose these endpoint settings yet; domain policies are independent.
+    const cfnRestApi = this.restApi.node.defaultChild as apigateway.CfnRestApi;
+    cfnRestApi.securityPolicy = apigateway.SecurityPolicy.TLS12_2018_EDGE;
+    cfnRestApi.endpointAccessMode = apigateway.EndpointAccessMode.BASIC;
 
     this.addGatewayResponses();
     const expressLambda = props.lambdas.express?.lambda;
