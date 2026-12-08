@@ -15,7 +15,7 @@ export const uploadFile = async (
     region: "us-east-1",
     requestHandler: new NodeHttpHandler({
       httpsAgent: new https.Agent({
-        secureProtocol: "TLSv1_2_method",
+        minVersion: "TLSv1.2",
       }),
     }),
   });
