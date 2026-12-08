@@ -61,6 +61,13 @@
   "rebaseWhen": "behind-base-branch",
 
   "packageRules": [
+    // Our reusable workflows intentionally follow main, not a pinned commit.
+    {
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["newjersey/navigator.business.nj.gov"],
+      "enabled": false
+    },
+
     // Python compatibility is a support policy; .python-version selects the
     // development interpreter independently.
     {
