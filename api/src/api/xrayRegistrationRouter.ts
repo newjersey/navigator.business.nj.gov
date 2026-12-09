@@ -39,7 +39,7 @@ export const xrayRegistrationRouterFactory = (
       logger.LogError(
         `${method} ${endpoint} - Missing required facility details, status: ${status}, duration: ${getDurationMs(
           requestStart,
-        )}ms`,
+        )}`,
       );
       res.status(status).json({ error: "Missing required facility details" });
       return;
@@ -55,7 +55,7 @@ export const xrayRegistrationRouterFactory = (
       logger.LogInfo(
         `[END] ${method} ${endpoint} - status: ${status}, successfully looked up x-ray registration, duration: ${getDurationMs(
           requestStart,
-        )}ms`,
+        )}`,
       );
       res.json(registrationStatus);
     } catch (error) {
@@ -64,7 +64,7 @@ export const xrayRegistrationRouterFactory = (
       logger.LogError(
         `${method} ${endpoint} - Failed to look up x-ray registration: ${message}, status: ${status}, duration: ${getDurationMs(
           requestStart,
-        )}ms`,
+        )}`,
       );
       res.status(status).json({ error: "Failed to look up x-ray registration" });
     }
