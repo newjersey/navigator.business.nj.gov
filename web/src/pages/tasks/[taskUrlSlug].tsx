@@ -36,6 +36,7 @@ interface Props {
   displayContent: FormationDbaDisplayContent;
   municipalities: Municipality[];
   housingMunicipalities: HousingMunicipality[];
+  noAuth?: boolean;
 }
 
 const TaskPage = (props: Props): ReactElement => {
@@ -51,7 +52,7 @@ const TaskPage = (props: Props): ReactElement => {
     };
   }, [props.task.urlSlug, roadmap]);
   const { Config } = useConfig();
-  const renderLoadingState = !business || !roadmap;
+  const renderLoadingState = !props.noAuth && (!business || !roadmap);
 
   const renderNextAndPreviousButtons = (): ReactElement | undefined => {
     const isValidLegalStructure = allowFormation(
@@ -100,10 +101,12 @@ const TaskPage = (props: Props): ReactElement => {
         value={{ municipalities: props.housingMunicipalities }}
       >
         <PageSeo title={getNextSeoTitle(props.task.name)} />
-        <PageSkeleton showNavBar showSidebar task={props.task}>
+        <PageSkeleton showNavBar={!props.noAuth} showSidebar={!props.noAuth} task={props.task}>
           <TaskSidebarPageLayout
             task={props.task}
             belowBoxComponent={renderNextAndPreviousButtons()}
+            hideMiniRoadmap={props.noAuth}
+            showBackButton={!props.noAuth}
           >
             {renderLoadingState && <PageCircularIndicator />}
             {!renderLoadingState && (
@@ -140,6 +143,7 @@ export const getStaticProps = ({
       displayContent: loadFormationDbaContent(),
       municipalities: loadAllMunicipalities(),
       housingMunicipalities: loadAllHousingMunicipalities(),
+      noAuth: params.taskUrlSlug === "xray-reg",
     },
   };
 };

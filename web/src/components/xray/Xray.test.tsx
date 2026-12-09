@@ -9,16 +9,21 @@ import {
 } from "@businessnjgovnavigator/shared/test";
 import type { Task, XrayRenewalCalendarEventType } from "@businessnjgovnavigator/shared/types";
 import type { Business } from "@businessnjgovnavigator/shared/userData";
-import type { XrayData } from "@businessnjgovnavigator/shared/xray";
+import type { XrayData, XrayRegistrationStatusResponse } from "@businessnjgovnavigator/shared/xray";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { Xray } from "@/components/xray/Xray";
 import * as api from "@/lib/api-client/apiClient";
 import analytics from "@/lib/utils/analytics";
 import { generateTask, generateXrayRenewalCalendarEvent } from "@/test/factories";
-import { WithStatefulUserData } from "@/test/mock/withStatefulUserData";
+import {
+  currentBusiness,
+  setupStatefulUserDataContext,
+  WithStatefulUserData,
+} from "@/test/mock/withStatefulUserData";
 
 jest.mock("@/lib/api-client/apiClient", () => ({
   checkXrayRegistrationStatus: jest.fn(),
+  postUserData: jest.fn(),
 }));
 const mockApi = api as jest.Mocked<typeof api>;
 
@@ -29,6 +34,9 @@ jest.mock("@/lib/utils/helpers", () => {
     openInNewTab: jest.fn(),
   };
 });
+jest.mock("next/compat/router", () => ({ useRouter: jest.fn() }));
+jest.mock("@/lib/data-hooks/useUserData", () => ({ useUserData: jest.fn() }));
+jest.mock("@/lib/data-hooks/useRoadmap", () => ({ useRoadmap: jest.fn() }));
 
 const mockAnalytics = analytics as jest.Mocked<typeof analytics>;
 
@@ -84,6 +92,14 @@ describe("<Xray />", () => {
     );
   };
 
+  const renderTaskWithNoBusinessData = (task?: Task): void => {
+    render(
+      <WithStatefulUserData initialUserData={undefined}>
+        <Xray task={task ?? generateTask({ id: "xray-reg" })} />
+      </WithStatefulUserData>,
+    );
+  };
+
   const renderRenewalWithBusinessData = (
     business?: Partial<Business>,
     xrayRenewal?: XrayRenewalCalendarEventType,
@@ -105,6 +121,7 @@ describe("<Xray />", () => {
 
   beforeEach(() => {
     jest.resetAllMocks();
+    setupStatefulUserDataContext();
   });
 
   describe("application", () => {
@@ -129,41 +146,27 @@ describe("<Xray />", () => {
   });
 
   describe("search", () => {
-    const userDataWithValidResponse = generateUserDataForBusiness(
-      generateBusiness({
-        xrayRegistrationData: {
-          facilityDetails: {
-            businessName: "Valid Business",
-            addressLine1: "123 Main St",
-            addressLine2: "",
-            addressZipCode: "12345",
-          },
-          status: "ACTIVE",
-          expirationDate: getCurrentDate().add(2, "month").toString(),
-          machines: [
-            {
-              registrationNumber: "12345A",
-              roomId: "01",
-              registrationCategory: "DENTIST",
-              name: "CORP",
-              modelNumber: "some-model-number",
-              serialNumber: "some-serial-number",
-              annualFee: 94,
-            },
-          ],
+    const registrationFoundResponse: XrayRegistrationStatusResponse = {
+      status: "ACTIVE",
+      expirationDate: getCurrentDate().add(2, "month").toString(),
+      machines: [
+        {
+          registrationNumber: "12345A",
+          roomId: "01",
+          registrationCategory: "DENTIST",
+          name: "CORP",
+          modelNumber: "some-model-number",
+          serialNumber: "some-serial-number",
+          annualFee: 94,
         },
-      }),
-    );
+      ],
+    };
 
-    const userDataWithErrorResponse = generateUserDataForBusiness(
-      generateBusiness({
-        xrayRegistrationData: {
-          status: undefined,
-          machines: [],
-          expirationDate: undefined,
-        },
-      }),
-    );
+    const registrationNotFoundResponse: XrayRegistrationStatusResponse = {
+      status: undefined,
+      machines: [],
+      expirationDate: undefined,
+    };
 
     it("displays the search page if xray registration data is unavailable", () => {
       renderTaskWithBusinessData();
@@ -171,9 +174,38 @@ describe("<Xray />", () => {
       expect(screen.getByText(Config.xrayRegistrationTask.checkStatusText)).toBeInTheDocument();
     });
 
-    it("displays the summary screen when the form is submitted sucessfully", async () => {
-      mockApi.checkXrayRegistrationStatus.mockResolvedValue(userDataWithValidResponse);
+    it("displays the summary with the searched facility when the form is submitted sucessfully", async () => {
+      mockApi.checkXrayRegistrationStatus.mockResolvedValue(registrationFoundResponse);
       renderTaskWithBusinessData();
+      goToCheckStatusTab();
+      fillOutSearchTab("Valid Business", "123 Main St", "12345");
+      fireEvent.submit(screen.getByTestId("check-status-submit"));
+      await waitFor(() => {
+        expect(screen.getByTestId("xray-registration-summary")).toBeInTheDocument();
+      });
+      expect(screen.getByText("Valid Business")).toBeInTheDocument();
+      expect(mockApi.checkXrayRegistrationStatus).toHaveBeenCalledWith(
+        expect.objectContaining({
+          businessName: "Valid Business",
+          addressLine1: "123 Main St",
+          addressZipCode: "12345",
+        }),
+      );
+      expect(currentBusiness().xrayRegistrationData).toEqual(
+        expect.objectContaining({
+          ...registrationFoundResponse,
+          facilityDetails: expect.objectContaining({
+            businessName: "Valid Business",
+            addressLine1: "123 Main St",
+            addressZipCode: "12345",
+          }),
+        }),
+      );
+    });
+
+    it("displays the summary for a user without business data", async () => {
+      mockApi.checkXrayRegistrationStatus.mockResolvedValue(registrationFoundResponse);
+      renderTaskWithNoBusinessData();
       goToCheckStatusTab();
       fillOutSearchTab("Valid Business", "123 Main St", "12345");
       fireEvent.submit(screen.getByTestId("check-status-submit"));
@@ -203,7 +235,7 @@ describe("<Xray />", () => {
     });
 
     it("displays NOT_FOUND error when api return empty xrayRegistration data", async () => {
-      mockApi.checkXrayRegistrationStatus.mockResolvedValue(userDataWithErrorResponse);
+      mockApi.checkXrayRegistrationStatus.mockResolvedValue(registrationNotFoundResponse);
       renderTaskWithBusinessData();
       goToCheckStatusTab();
       expect(screen.queryByTestId("error-alert-NOT_FOUND")).not.toBeInTheDocument();
@@ -229,7 +261,7 @@ describe("<Xray />", () => {
 
     describe("analytics", () => {
       it("fires error analytics event when the api returns empty xrayRegistration data", async () => {
-        mockApi.checkXrayRegistrationStatus.mockResolvedValue(userDataWithErrorResponse);
+        mockApi.checkXrayRegistrationStatus.mockResolvedValue(registrationNotFoundResponse);
         renderTaskWithBusinessData();
         goToCheckStatusTab();
         expect(screen.queryByTestId("error-alert-NOT_FOUND")).not.toBeInTheDocument();
@@ -243,7 +275,7 @@ describe("<Xray />", () => {
       });
 
       it("fires submit analytics event when submit is clicked", async () => {
-        mockApi.checkXrayRegistrationStatus.mockResolvedValue(userDataWithValidResponse);
+        mockApi.checkXrayRegistrationStatus.mockResolvedValue(registrationFoundResponse);
         renderTaskWithBusinessData();
         goToCheckStatusTab();
         fillOutSearchTab("Valid Business", "123 Main St", "12345");
@@ -256,7 +288,7 @@ describe("<Xray />", () => {
       });
 
       it("fires active registration found analytics event when xray registration status is ACTIVE", async () => {
-        mockApi.checkXrayRegistrationStatus.mockResolvedValue(userDataWithValidResponse);
+        mockApi.checkXrayRegistrationStatus.mockResolvedValue(registrationFoundResponse);
         renderTaskWithBusinessData();
         goToCheckStatusTab();
         fillOutSearchTab("Valid Business", "123 Main St", "12345");
@@ -270,33 +302,21 @@ describe("<Xray />", () => {
       });
 
       it("fires expired registration found analytics event when xray registration status is EXPIRED", async () => {
-        mockApi.checkXrayRegistrationStatus.mockResolvedValue(
-          generateUserDataForBusiness(
-            generateBusiness({
-              xrayRegistrationData: {
-                facilityDetails: {
-                  businessName: "Valid Business",
-                  addressLine1: "123 Main St",
-                  addressLine2: "",
-                  addressZipCode: "12345",
-                },
-                status: "EXPIRED",
-                expirationDate: getCurrentDate().subtract(2, "month").toString(),
-                machines: [
-                  {
-                    registrationNumber: "12345A",
-                    roomId: "01",
-                    registrationCategory: "DENTIST",
-                    name: "CORP",
-                    modelNumber: "some-model-number",
-                    serialNumber: "some-serial-number",
-                    annualFee: 94,
-                  },
-                ],
-              },
-            }),
-          ),
-        );
+        mockApi.checkXrayRegistrationStatus.mockResolvedValue({
+          status: "EXPIRED",
+          expirationDate: getCurrentDate().subtract(2, "month").toString(),
+          machines: [
+            {
+              registrationNumber: "12345A",
+              roomId: "01",
+              registrationCategory: "DENTIST",
+              name: "CORP",
+              modelNumber: "some-model-number",
+              serialNumber: "some-serial-number",
+              annualFee: 94,
+            },
+          ],
+        });
         renderTaskWithBusinessData();
         goToCheckStatusTab();
         fillOutSearchTab("Valid Business", "123 Main St", "12345");

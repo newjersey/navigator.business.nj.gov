@@ -13,6 +13,7 @@ import { generateInputFile } from "@/test/factories";
 import {
   checkEmployerRates,
   checkLicenseStatus,
+  checkXrayRegistrationStatus,
   get,
   getUserData,
   postBusinessFormation,
@@ -129,6 +130,22 @@ describe("apiClient", () => {
     expect(mockAxios.post).toHaveBeenCalledWith(
       "/api/guest/environment-requirements-email",
       { emailMetaData },
+      {},
+    );
+  });
+
+  it("posts xray registration lookup to the guest endpoint without token", async () => {
+    const facilityDetails = {
+      businessName: "Test Business",
+      addressLine1: "123 Main St",
+      addressZipCode: "12345",
+    };
+    const registrationStatus = { machines: [], status: "ACTIVE" };
+    mockAxios.post.mockResolvedValue({ data: registrationStatus });
+    expect(await checkXrayRegistrationStatus(facilityDetails)).toEqual(registrationStatus);
+    expect(mockAxios.post).toHaveBeenCalledWith(
+      "/api/guest/xray-registration",
+      { facilityDetails },
       {},
     );
   });

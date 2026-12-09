@@ -27,13 +27,13 @@ jest.mock("next/compat/router", () => ({ useRouter: jest.fn() }));
 jest.mock("@/lib/data-hooks/useUserData", () => ({ useUserData: jest.fn() }));
 jest.mock("@/lib/data-hooks/useRoadmap", () => ({ useRoadmap: jest.fn() }));
 
-const renderTaskHeader = (task: Task, business?: Business): void => {
+const renderTaskHeader = (task: Task, business?: Business, hideToDoCheckbox?: boolean): void => {
   render(
     <ThemeProvider theme={createTheme()}>
       <WithStatefulUserData
         initialUserData={business ? generateUserDataForBusiness(business) : generateUserData({})}
       >
-        <TaskHeader task={task} />
+        <TaskHeader hideToDoCheckbox={hideToDoCheckbox} task={task} />
       </WithStatefulUserData>
     </ThemeProvider>,
   );
@@ -81,5 +81,15 @@ describe("<TaskHeader />", () => {
 
     fireEvent.click(screen.getByTestId("change-task-progress-checkbox"));
     expect(screen.getByTestId("status-info-tooltip")).toBeInTheDocument();
+  });
+
+  it("shows the to-do checkbox by default", () => {
+    renderTaskHeader(generateTask({ required: false }));
+    expect(screen.getByRole("checkbox")).toBeInTheDocument();
+  });
+
+  it("does not display the to-do checkbox if it is not supposed to be there", () => {
+    renderTaskHeader(generateTask({ required: false }), undefined, true);
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
   });
 });
