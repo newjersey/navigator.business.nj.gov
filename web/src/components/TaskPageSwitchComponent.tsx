@@ -82,10 +82,7 @@ export const TaskPageSwitchComponent = ({
   const isCigaretteLicenseEnabled = process.env.FEATURE_CIGARETTE_LICENSE === "true";
 
   if (!business || !roadmap) {
-    if (task.id === "xray-reg") {
-      return <Xray task={task} CMS_ONLY_disable_overlay={CMS_ONLY_disable_default_functionality} />;
-    }
-    return;
+    return <Xray task={task} CMS_ONLY_disable_overlay={CMS_ONLY_disable_default_functionality} />;
   }
 
   return rswitch(task.id, {
