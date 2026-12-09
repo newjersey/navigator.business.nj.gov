@@ -9,7 +9,6 @@ import type {
 import { Box, Tab, Tabs } from "@mui/material";
 import type React from "react";
 import { type ReactElement, type ReactNode, useEffect, useState } from "react";
-import { NeedsAccountModalWrapper } from "@/components/auth/NeedsAccountModalWrapper";
 import { getTabId, getTabPanelId, TabPanel } from "@/components/TabPanel";
 import { TaskHeader } from "@/components/TaskHeader";
 import { XrayTabOne } from "@/components/xray/XrayTabOne";
@@ -123,7 +122,7 @@ export const Xray = (props: Props): ReactElement => {
 
   const getHeader = (): ReactNode => {
     if (props.task) {
-      return <TaskHeader task={props.task} />;
+      return <TaskHeader hideToDoCheckbox={!business} task={props.task} />;
     }
     if (props.renewal) {
       return (
@@ -168,67 +167,65 @@ export const Xray = (props: Props): ReactElement => {
   const xrayContent = xrayContentFromMarkdownAndConfig();
 
   return (
-    <NeedsAccountModalWrapper CMS_ONLY_disable_overlay={props.CMS_ONLY_disable_overlay}>
-      <div className="flex flex-column">
-        {getHeader()}
-        <Box sx={{ width: "100%" }}>
-          <Box>
-            <Tabs
-              onChange={onSelectTab}
-              aria-label={xrayContent.ariaLabel}
-              value={tabIndex}
-              sx={{
-                borderBottom: 1,
-                borderColor: "divider",
-                marginTop: ".25rem",
-                marginLeft: ".5rem",
-              }}
-            >
-              <Tab
-                aria-controls={getTabPanelId("xray", APPLICATION_TAB_INDEX)}
-                data-testid={"start-application-tab"}
-                id={getTabId("xray", APPLICATION_TAB_INDEX)}
-                value={APPLICATION_TAB_INDEX}
-                sx={tabStyle}
-                label={xrayContent.tab1Text}
-              />
-              <Tab
-                aria-controls={getTabPanelId("xray", STATUS_TAB_INDEX)}
-                data-testid={"check-status-tab"}
-                id={getTabId("xray", STATUS_TAB_INDEX)}
-                value={STATUS_TAB_INDEX}
-                sx={tabStyle}
-                label={xrayContent.tab2Text}
-              />
-            </Tabs>
-          </Box>
-          <TabPanel activeValue={tabIndex} idPrefix="xray" value={APPLICATION_TAB_INDEX}>
-            <XrayTabZero
-              xrayContent={xrayContent}
-              ctaPrimaryText={xrayContent.callToActionPrimaryText}
-              ctaPrimaryOnClick={(callToActionLink: string): void => {
-                analytics.event.xray_registration_expired_cta.click.xray_renewal_started_cta();
-                openInNewTab(callToActionLink);
-              }}
-              ctaSecondaryText={xrayContent.callToActionSecondaryText}
-              ctaSecondaryOnClick={(): void => {
-                setTabIndex(STATUS_TAB_INDEX);
-              }}
-              issuingAgency={Config.xrayRegistrationTask.issuingAgency}
+    <div className="flex flex-column">
+      {getHeader()}
+      <Box sx={{ width: "100%" }}>
+        <Box>
+          <Tabs
+            onChange={onSelectTab}
+            aria-label={xrayContent.ariaLabel}
+            value={tabIndex}
+            sx={{
+              borderBottom: 1,
+              borderColor: "divider",
+              marginTop: ".25rem",
+              marginLeft: ".5rem",
+            }}
+          >
+            <Tab
+              aria-controls={getTabPanelId("xray", APPLICATION_TAB_INDEX)}
+              data-testid={"start-application-tab"}
+              id={getTabId("xray", APPLICATION_TAB_INDEX)}
+              value={APPLICATION_TAB_INDEX}
+              sx={tabStyle}
+              label={xrayContent.tab1Text}
             />
-          </TabPanel>
-          <TabPanel activeValue={tabIndex} idPrefix="xray" value={STATUS_TAB_INDEX}>
-            <XrayTabOne
-              xrayRegistrationData={xrayRegistrationData}
-              error={error}
-              isLoading={isLoading}
-              onEdit={onEdit}
-              onSubmit={onSubmit}
-              goToRegistrationTab={goToRegistrationTab}
+            <Tab
+              aria-controls={getTabPanelId("xray", STATUS_TAB_INDEX)}
+              data-testid={"check-status-tab"}
+              id={getTabId("xray", STATUS_TAB_INDEX)}
+              value={STATUS_TAB_INDEX}
+              sx={tabStyle}
+              label={xrayContent.tab2Text}
             />
-          </TabPanel>
+          </Tabs>
         </Box>
-      </div>
-    </NeedsAccountModalWrapper>
+        <TabPanel activeValue={tabIndex} idPrefix="xray" value={APPLICATION_TAB_INDEX}>
+          <XrayTabZero
+            xrayContent={xrayContent}
+            ctaPrimaryText={xrayContent.callToActionPrimaryText}
+            ctaPrimaryOnClick={(callToActionLink: string): void => {
+              analytics.event.xray_registration_expired_cta.click.xray_renewal_started_cta();
+              openInNewTab(callToActionLink);
+            }}
+            ctaSecondaryText={xrayContent.callToActionSecondaryText}
+            ctaSecondaryOnClick={(): void => {
+              setTabIndex(STATUS_TAB_INDEX);
+            }}
+            issuingAgency={Config.xrayRegistrationTask.issuingAgency}
+          />
+        </TabPanel>
+        <TabPanel activeValue={tabIndex} idPrefix="xray" value={STATUS_TAB_INDEX}>
+          <XrayTabOne
+            xrayRegistrationData={xrayRegistrationData}
+            error={error}
+            isLoading={isLoading}
+            onEdit={onEdit}
+            onSubmit={onSubmit}
+            goToRegistrationTab={goToRegistrationTab}
+          />
+        </TabPanel>
+      </Box>
+    </div>
   );
 };
