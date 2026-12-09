@@ -9,6 +9,7 @@ import type { Business } from "@businessnjgovnavigator/shared/userData";
 import type { ReactElement } from "react";
 import { CrtkPage } from "@/components/crtk/CrtkPage";
 import { TaskBody } from "@/components/TaskBody";
+import { TaskElement } from "@/components/TaskElement";
 import { TaskHeader } from "@/components/TaskHeader";
 import { GovernmentContractingElement } from "@/components/tasks/anytime-action/government-contracting/GovernmentContractingElement";
 import { BusinessFormation } from "@/components/tasks/business-formation/BusinessFormation";
@@ -82,7 +83,12 @@ export const TaskPageSwitchComponent = ({
   const isCigaretteLicenseEnabled = process.env.FEATURE_CIGARETTE_LICENSE === "true";
 
   if (!business || !roadmap) {
-    return <Xray task={task} CMS_ONLY_disable_overlay={CMS_ONLY_disable_default_functionality} />;
+    return rswitch(task.id, {
+      "xray-reg": (
+        <Xray task={task} CMS_ONLY_disable_overlay={CMS_ONLY_disable_default_functionality} />
+      ),
+      default: <TaskElement task={task}></TaskElement>,
+    });
   }
 
   return rswitch(task.id, {
