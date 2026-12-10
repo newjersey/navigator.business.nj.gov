@@ -135,7 +135,7 @@
     "raw-loader": "4.0.2",
     "rimraf": "6.1.4",
     "sass": "1.108.2",
-    "sass-loader": "16.0.8",
+    "sass-loader": "17.1.1",
     "storybook": "10.6.10",
     "style-loader": "4.0.0",
     "ts-jest": "29.4.15",
