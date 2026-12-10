@@ -71,7 +71,7 @@
     "tsx": "4.23.15",
     "typescript": "7.0.2",
     "vite": "8.4.1",
-    "vitest": "4.1.12"
+    "vitest": "5.1.2"
   },
   "lint-staged": {
     "*": "biome check --write --error-on-warnings --no-errors-on-unmatched"
