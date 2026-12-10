@@ -13,13 +13,15 @@ import * as materialUi from "@mui/material";
 import { useMediaQuery } from "@mui/material";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { taskIdsWithLicenseSearchEnabled } from "@/components/TaskPageSwitchComponent";
-import TaskPage from "@/pages/tasks/[taskUrlSlug]";
+import { IsAuthenticated } from "@/lib/auth/AuthContext";
+import TaskPage, { getStaticProps } from "@/pages/tasks/[taskUrlSlug]";
 import {
   generateStep,
   generateTask,
   generateTaskLink,
   randomPublicFilingLegalType,
 } from "@/test/factories";
+import { withAuth } from "@/test/helpers/helpers-renderers";
 import { mockPush, useMockRouter } from "@/test/mock/mockRouter";
 import {
   setMockRoadmapResponse,
@@ -44,6 +46,13 @@ jest.mock("@mui/material", () => mockMaterialUI());
 jest.mock("next/compat/router", () => ({ useRouter: jest.fn() }));
 jest.mock("@/lib/data-hooks/useUserData", () => ({ useUserData: jest.fn() }));
 jest.mock("@/lib/data-hooks/useRoadmap", () => ({ useRoadmap: jest.fn() }));
+jest.mock("@businessnjgovnavigator/shared/static", () => ({
+  loadAllHousingMunicipalities: jest.fn(),
+  loadAllMunicipalities: jest.fn(),
+  loadAllTaskUrlSlugs: jest.fn(),
+  loadFormationDbaContent: jest.fn(),
+  loadTaskByUrlSlug: jest.fn(),
+}));
 
 const setLargeScreen = (value = true): void => {
   (useMediaQuery as jest.Mock).mockImplementation(() => value);
@@ -134,6 +143,59 @@ describe("task page", () => {
       </WithStatefulUserData>,
     );
     expect(screen.getByTestId("loading")).toBeInTheDocument();
+  });
+
+  describe("page that allows optional login", () => {
+    const renderOptionalAuthPage = (
+      task: Task,
+      isAuthenticated: IsAuthenticated,
+      business: Business | undefined,
+    ): void => {
+      render(
+        withAuth(
+          <WithStatefulUserData
+            initialUserData={business ? generateUserDataForBusiness(business) : undefined}
+          >
+            <TaskPage
+              task={task}
+              displayContent={createEmptyTaskDisplayContent()}
+              municipalities={[]}
+              housingMunicipalities={[]}
+              optionalAuth
+            />
+          </WithStatefulUserData>,
+          { isAuthenticated },
+        ),
+      );
+    };
+
+    it("shows the task without roadmap navigation when no one is logged in", () => {
+      const task = generateTask({});
+      renderOptionalAuthPage(task, IsAuthenticated.FALSE, undefined);
+      expect(screen.queryByTestId("loading")).not.toBeInTheDocument();
+      expect(screen.getByText(task.name)).toBeInTheDocument();
+      expect(
+        screen.queryByText(Config.taskDefaults.backToRoadmapText, { exact: false }),
+      ).not.toBeInTheDocument();
+    });
+
+    it("shows roadmap navigation when a user is logged in", () => {
+      renderOptionalAuthPage(generateTask({}), IsAuthenticated.TRUE, generateBusiness({}));
+      expect(
+        screen.getByText(Config.taskDefaults.backToRoadmapText, { exact: false }),
+      ).toBeInTheDocument();
+    });
+
+    it("shows loading state while login status is unknown", () => {
+      renderOptionalAuthPage(generateTask({}), IsAuthenticated.UNKNOWN, undefined);
+      expect(screen.getByTestId("loading")).toBeInTheDocument();
+    });
+
+    it("allows optional login on the x-ray registration task", () => {
+      const result = getStaticProps({ params: { taskUrlSlug: "xray-reg" } });
+      expect(result).toEqual({ props: expect.objectContaining({ optionalAuth: true }) });
+      expect(result).not.toEqual({ props: expect.objectContaining({ noAuth: true }) });
+    });
   });
 
   it("shows loading state when roadmap is undefined", () => {

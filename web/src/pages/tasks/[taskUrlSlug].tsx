@@ -14,7 +14,7 @@ import {
 import type { FormationDbaDisplayContent, Task } from "@businessnjgovnavigator/shared/types";
 import type { GetStaticPathsResult, GetStaticPropsResult } from "next";
 import { useRouter } from "next/compat/router";
-import { type ReactElement, useMemo } from "react";
+import { type ReactElement, useContext, useMemo } from "react";
 import { Icon } from "@/components/njwds/Icon";
 import { UnStyledButton } from "@/components/njwds-extended/UnStyledButton";
 import { PageSkeleton } from "@/components/njwds-layout/PageSkeleton";
@@ -22,8 +22,10 @@ import { PageCircularIndicator } from "@/components/PageCircularIndicator";
 import { PageSeo } from "@/components/Seo";
 import { TaskPageSwitchComponent } from "@/components/TaskPageSwitchComponent";
 import { TaskSidebarPageLayout } from "@/components/TaskSidebarPageLayout";
+import { AuthContext } from "@/contexts/authContext";
 import { HousingMunicipalitiesContext } from "@/contexts/housingMunicipalitiesContext";
 import { MunicipalitiesContext } from "@/contexts/municipalitiesContext";
+import { IsAuthenticated } from "@/lib/auth/AuthContext";
 import { useConfig } from "@/lib/data-hooks/useConfig";
 import { useRoadmap } from "@/lib/data-hooks/useRoadmap";
 import { useUserData } from "@/lib/data-hooks/useUserData";
@@ -36,12 +38,13 @@ interface Props {
   displayContent: FormationDbaDisplayContent;
   municipalities: Municipality[];
   housingMunicipalities: HousingMunicipality[];
-  noAuth?: boolean;
+  optionalAuth?: boolean;
 }
 
 const TaskPage = (props: Props): ReactElement => {
   const router = useRouter();
   const { business } = useUserData();
+  const { state: authState } = useContext(AuthContext);
   const { roadmap } = useRoadmap();
   const { previousUrlSlug, nextUrlSlug } = useMemo(() => {
     const arrayOfTasks = getUrlSlugs(roadmap);
@@ -52,7 +55,9 @@ const TaskPage = (props: Props): ReactElement => {
     };
   }, [props.task.urlSlug, roadmap]);
   const { Config } = useConfig();
-  const renderLoadingState = !props.noAuth && (!business || !roadmap);
+  const isAnonymousVisitor =
+    props.optionalAuth === true && authState.isAuthenticated === IsAuthenticated.FALSE;
+  const renderLoadingState = !isAnonymousVisitor && (!business || !roadmap);
 
   const renderNextAndPreviousButtons = (): ReactElement | undefined => {
     const isValidLegalStructure = allowFormation(
@@ -101,12 +106,16 @@ const TaskPage = (props: Props): ReactElement => {
         value={{ municipalities: props.housingMunicipalities }}
       >
         <PageSeo title={getNextSeoTitle(props.task.name)} />
-        <PageSkeleton showNavBar={!props.noAuth} showSidebar={!props.noAuth} task={props.task}>
+        <PageSkeleton
+          showNavBar={!isAnonymousVisitor}
+          showSidebar={!isAnonymousVisitor}
+          task={props.task}
+        >
           <TaskSidebarPageLayout
             task={props.task}
             belowBoxComponent={renderNextAndPreviousButtons()}
-            hideMiniRoadmap={props.noAuth}
-            showBackButton={!props.noAuth}
+            hideMiniRoadmap={isAnonymousVisitor}
+            showBackButton={!isAnonymousVisitor}
           >
             {renderLoadingState && <PageCircularIndicator />}
             {!renderLoadingState && (
@@ -143,7 +152,7 @@ export const getStaticProps = ({
       displayContent: loadFormationDbaContent(),
       municipalities: loadAllMunicipalities(),
       housingMunicipalities: loadAllHousingMunicipalities(),
-      noAuth: params.taskUrlSlug === "xray-reg",
+      optionalAuth: params.taskUrlSlug === "xray-reg",
     },
   };
 };
