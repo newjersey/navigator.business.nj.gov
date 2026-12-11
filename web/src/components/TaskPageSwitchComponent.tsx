@@ -34,8 +34,8 @@ import { getTaskFromRoadmap } from "@/lib/utils/roadmap-helpers";
 interface Props {
   task: Task | TaskWithLicenseTaskId;
   displayContent: FormationDbaDisplayContent;
-  business: Business;
-  roadmap: Roadmap;
+  business?: Business;
+  roadmap?: Roadmap;
   CMS_ONLY_disable_default_functionality?: boolean;
 }
 
@@ -80,6 +80,10 @@ export const TaskPageSwitchComponent = ({
     );
   }
   const isCigaretteLicenseEnabled = process.env.FEATURE_CIGARETTE_LICENSE === "true";
+
+  if (!business || !roadmap) {
+    return <Xray task={task} CMS_ONLY_disable_overlay={CMS_ONLY_disable_default_functionality} />;
+  }
 
   return rswitch(task.id, {
     pwcr: <GovernmentContractingElement headerOverride={<TaskHeader task={task} />} />,

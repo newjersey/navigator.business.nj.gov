@@ -92,6 +92,30 @@ describe("xrayRegistrationLookupClient", () => {
     });
   });
 
+  it("returns empty registration data when address and business name results have no entries in common", async () => {
+    searchClient.searchByAddress.mockResolvedValue([
+      generateXrayRegistrationEntry({
+        registrationNumber: "registration-1",
+        businessName: "Some Other Business",
+        streetAddress: "123 Main Street",
+      }),
+    ]);
+    searchClient.searchByBusinessName.mockResolvedValue([
+      generateXrayRegistrationEntry({
+        registrationNumber: "registration-2",
+        businessName: "Some Business",
+        streetAddress: "456 Other Street",
+      }),
+    ]);
+    const response = await client.getStatus("Some Business", "123 Main Street", "12345");
+    expect(response).toEqual({
+      machines: [],
+      status: undefined,
+      expirationDate: undefined,
+      deactivationDate: undefined,
+    });
+  });
+
   it("throws an STATUS_MISMATCH error when there are entries with different status", async () => {
     const entryOne = generateXrayRegistrationEntry({
       registrationNumber: "registration-1",

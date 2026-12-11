@@ -33,6 +33,17 @@ export const onSignIn = async (dispatch: Dispatch<AuthAction>): Promise<void> =>
   setOnLoadDimensions(userData);
 };
 
+// Pages that work for anonymous visitors still need a logged-in user's session restored,
+// but must not send anonymous visitors through guest sign-in, which redirects them away.
+export const onOptionalAuthPageLoad = async (dispatch: Dispatch<AuthAction>): Promise<void> => {
+  try {
+    const activeUser = await session.getActiveUser();
+    dispatch({ type: "LOGIN", activeUser });
+  } catch {
+    dispatch({ type: "LOGOUT", activeUser: undefined });
+  }
+};
+
 export type SelfRegRouter = {
   replace: (url: string) => Promise<boolean>;
   asPath: string | undefined;

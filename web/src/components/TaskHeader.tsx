@@ -15,6 +15,7 @@ import {
 interface Props {
   task: Task;
   tooltipText?: string;
+  hideToDoCheckbox?: boolean;
 }
 
 export const TaskHeader = (props: Props): ReactElement => {
@@ -60,19 +61,24 @@ export const TaskHeader = (props: Props): ReactElement => {
       <div
         className={`${getBgColorClass()} margin-x-neg-4 margin-top-neg-4 padding-x-4 padding-bottom-2 padding-top-4 margin-bottom-2 radius-top-lg`}
       >
-        <div
-          className="flex flex-align-center flex-wrap margin-top-0 margin-bottom-2"
-          data-testid="taskProgress"
-        >
-          <div className="margin-right-105 margin-bottom-1">
-            <TaskProgressCheckbox taskId={props.task.id} disabledTooltipText={getDisabledText()} />
+        {!props.hideToDoCheckbox && (
+          <div
+            className="flex flex-align-center flex-wrap margin-top-0 margin-bottom-2"
+            data-testid="taskProgress"
+          >
+            <div className="margin-right-105 margin-bottom-1">
+              <TaskProgressCheckbox
+                taskId={props.task.id}
+                disabledTooltipText={getDisabledText()}
+              />
+            </div>
+            {getModifiedTaskBooleanUndefined(roadmap, props.task, "required") === true && (
+              <span className={`${getTextColorClass()} display-inline-block margin-bottom-1`}>
+                <Content>{Config.taskDefaults.requiredLabelText}</Content>
+              </span>
+            )}
           </div>
-          {getModifiedTaskBooleanUndefined(roadmap, props.task, "required") === true && (
-            <span className={`${getTextColorClass()} display-inline-block margin-bottom-1`}>
-              <Content>{Config.taskDefaults.requiredLabelText}</Content>
-            </span>
-          )}
-        </div>
+        )}
         <h1 data-task-id={props.task.id}>{getModifiedTaskContent(roadmap, props.task, "name")}</h1>
       </div>
 
