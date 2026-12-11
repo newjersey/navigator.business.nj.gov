@@ -10,6 +10,7 @@ import type { AuthAction } from "@/lib/auth/AuthContext";
 import * as session from "@/lib/auth/sessionHelper";
 import {
   onGuestSignIn,
+  onOptionalAuthPageLoad,
   onSelfRegister,
   onSignIn,
   onSignOut,
@@ -240,6 +241,21 @@ describe("SigninHelper", () => {
       });
       expect(update).not.toHaveBeenCalled();
       expect(mockPush).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("onOptionalAuthPageLoad", () => {
+    it("dispatches login when a user is logged in", async () => {
+      const activeUser = generateActiveUser({});
+      mockSession.getActiveUser.mockResolvedValue(activeUser);
+      await onOptionalAuthPageLoad(mockDispatch);
+      expect(mockDispatch).toHaveBeenCalledWith({ type: "LOGIN", activeUser });
+    });
+
+    it("marks the visitor as not authenticated when no one is logged in", async () => {
+      mockSession.getActiveUser.mockRejectedValue(new Error("The user is not authenticated"));
+      await onOptionalAuthPageLoad(mockDispatch);
+      expect(mockDispatch).toHaveBeenCalledWith({ type: "LOGOUT", activeUser: undefined });
     });
   });
 
