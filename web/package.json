@@ -125,7 +125,7 @@
     "cypress": "16.5.0",
     "cypress-dotenv": "3.0.1",
     "cypress-wait-until": "3.0.2",
-    "dependency-cruiser": "17.4.3",
+    "dependency-cruiser": "18.9.1",
     "dotenv": "17.4.2",
     "identity-obj-proxy": "3.0.0",
     "jest": "30.5.2",
