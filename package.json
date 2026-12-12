@@ -227,7 +227,7 @@
     "tsconfig-paths": "4.2.0",
     "tsx": "4.23.15",
     "typescript": "5.9.3",
-    "vite": "8.4.1",
+    "vite": "8.4.2",
     "vitest": "4.1.12",
     "webpack": "5.113.0",
     "wiremock": "3.13.2"
