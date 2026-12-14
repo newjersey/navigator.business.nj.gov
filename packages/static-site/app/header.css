@@ -70,10 +70,6 @@
   text-decoration: none;
 }
 
-.usa-nav__auth-dropdown a:hover {
-  background: var(--color-base-lightest);
-}
-
 .usa-nav__auth-dropdown {
   position: absolute;
   top: calc(100% + 4px);
@@ -118,6 +114,10 @@
 
 .usa-mobile-header > a {
   display: flex;
+}
+
+.usa-nav__auth-dropdown a:hover {
+  background: var(--color-base-lightest);
 }
 
 .usa-mobile-header__icons {
