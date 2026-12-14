@@ -5,153 +5,47 @@ on:
     types: ["labeled"]
 
 jobs:
-  pickaroo:
+  prepare:
     if: >-
       github.event.label.name == 'pr-review' || github.event.label.name == 'pr-show'
     runs-on: ubuntu-latest
-    permissions: {}
+    permissions:
+      contents: read
+    outputs:
+      message_title: ${{ steps.format-title.outputs.pr_title }}
     steps:
-      - name: Generate GitHub App Token
-        id: generate-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          app-id: "2454947"
-          private-key: ${{ secrets.OOI_PULL_REQUEST_APP }}
-
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: newjersey/innovation-shared-actions
+      - name: Check Slack channel configuration
         env:
-          GITHUB_TOKEN: ${{ steps.generate-token.outputs.token }}
+          CHANNEL_ID: ${{ vars.SLACK_BIZX_ENG_CHANNEL_ID }}
+        run: |
+          if [ -z "$CHANNEL_ID" ]; then
+            echo "::error::Set the SLACK_BIZX_ENG_CHANNEL_ID Actions variable before using Pickaroo."
+            exit 1
+          fi
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          path: self
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
 
       - name: Format PR title with ADO links
         id: format-title
-        shell: bash
-        run: python3 self/scripts/generate_ado_link.py "$PR_TITLE"
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
+        run: python3 scripts/generate_ado_link.py -- "$PR_TITLE"
 
-      - name: Find existing pickaroo comment
-        id: find-comment
-        run: python3 .github/scripts/pickaroo.py find-comment
-        env:
-          GITHUB_TOKEN: ${{ steps.generate-token.outputs.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-
-      - name: Select reviewers
-        if: github.event.label.name == 'pr-review'
-        id: select-reviewers
-        run: python3 .github/scripts/pickaroo.py select-reviewers
-        env:
-          GITHUB_TOKEN: ${{ steps.generate-token.outputs.token }}
-          INCLUDE_TEAMS: "business-dev"
-          EXCLUDE_USERS: "NJ-Innovation-CI ${{ steps.find-comment.outputs.previously-picked }}"
-          NUMBER_OF_REVIEWERS: 2
-          GH_PR_NUMBER: ${{ github.event.pull_request.number }}
-          GH_PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-          GH_SLACK_USER_MAP: ${{ vars.GH_SLACK_USER_MAP }}
-          SLACK_TOKEN: ${{ secrets.SLACK_OAUTH_TOKEN }}
-
-      - name: Look up new reviewers in Slack
-        if: github.event.label.name == 'pr-review'
-        id: lookup-new-reviewers
-        uses: ./.github/actions/lookup-slack-users
-        with:
-          github_usernames: ${{ steps.select-reviewers.outputs.picked_reviewers }}
-          github_slack_mapping: ${{ vars.GH_SLACK_USER_MAP }}
-
-      - name: Gather reviewers for Slack message
-        id: reviewers-for-slack
-        shell: bash
-        env:
-          IS_SHOW: ${{ github.event.label.name == 'pr-show' }}
-          SELECTED_REVIEWERS: ${{ steps.select-reviewers.outputs.all_reviewers }}
-        run: |
-          if [ "$IS_SHOW" = "true" ]; then
-            reviewers="$(jq -r '[.pull_request.requested_reviewers[]?.login] | join(" ")' "$GITHUB_EVENT_PATH")"
-          else
-            reviewers="$SELECTED_REVIEWERS"
-          fi
-
-          echo "github-usernames=$reviewers" >> "$GITHUB_OUTPUT"
-
-      - name: Look up all reviewers in Slack
-        id: lookup-all-reviewers
-        uses: ./.github/actions/lookup-slack-users
-        with:
-          github_usernames: ${{ steps.reviewers-for-slack.outputs.github-usernames }}
-          github_slack_mapping: ${{ vars.GH_SLACK_USER_MAP }}
-
-      - name: Look up PR author in Slack
-        id: lookup-pr-author
-        uses: ./.github/actions/lookup-slack-users
-        with:
-          github_usernames: ${{ github.event.pull_request.user.login }}
-          github_slack_mapping: ${{ vars.GH_SLACK_USER_MAP }}
-
-      - name: Build Slack messages
-        run: python .github/scripts/pickaroo.py build-messages
-        env:
-          NUMBER_OF_REVIEWERS: 2
-          EXTRAS: true
-          PICKED_REVIEWERS: ${{ steps.select-reviewers.outputs.picked_reviewers }}
-          PICKED_REVIEWER_MENTIONS: ${{ steps.lookup-new-reviewers.outputs.formatted_string }}
-          ALL_REVIEWER_MENTIONS: ${{ steps.lookup-all-reviewers.outputs.formatted_string }}
-          AUTHOR_MENTION: ${{ steps.lookup-pr-author.outputs.formatted_string }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
-          PR_TITLE: ${{ steps.format-title.outputs.pr_title }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          SHOW: ${{ github.event.label.name == 'pr-show' }}
-
-      - name: Send Slack message
-        id: send-slack-message
-        uses: ./.github/actions/slack-message
-        env:
-          CHANNEL_ID: ${{ secrets.SLACK_BIZX_ENG_CHANNEL_ID }}
-          MESSAGE_TS: ${{ steps.find-comment.outputs.message-ts }}
-          TOKEN: ${{ secrets.SLACK_OAUTH_TOKEN }}
-
-      - name: Post PR comment
-        run: python .github/scripts/pickaroo.py post-comment
-        env:
-          GITHUB_TOKEN: ${{ steps.generate-token.outputs.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PICKED_REVIEWERS: ${{ steps.select-reviewers.outputs.picked_reviewers }}
-          PREVIOUSLY_PICKED: ${{ steps.find-comment.outputs.previously-picked }}
-          MESSAGE_TS: ${{ steps.send-slack-message.outputs.message_ts }}
-          COMMENT_ID: ${{ steps.find-comment.outputs.comment-id }}
-
-  remove-label:
-    needs: pickaroo
-    if: >-
-      always() && (
-        github.event.label.name == 'pr-review' ||
-        github.event.label.name == 'pr-show'
-      )
-    runs-on: ubuntu-latest
+  pickaroo:
+    needs: prepare
+    uses: newjersey/innovation-shared-actions/.github/workflows/pickaroo.yml@bc7c7f74de833642bffe915af09981bc47255639
     permissions: {}
-    steps:
-      - name: Generate GitHub App Token
-        id: generate-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          app-id: "2454947"
-          private-key: ${{ secrets.OOI_PULL_REQUEST_APP }}
-
-      - name: Remove triggering label
-        run: |
-          set -euo pipefail
-
-          echo "Removing label '${{ github.event.label.name }}' from PR #${{ github.event.pull_request.number }}"
-          if ! gh api repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels/${{ github.event.label.name }} \
-            -X DELETE 2>&1; then
-            echo "WARNING: Failed to remove label '${{ github.event.label.name }}'"
-          else
-            echo "Successfully removed label"
-          fi
-        env:
-          GITHUB_TOKEN: ${{ steps.generate-token.outputs.token }}
+    with:
+      include_teams: "business-dev"
+      exclude_users: "NJ-Innovation-CI"
+      number_of_reviewers: 2
+      extras: true
+      channel_id: ${{ vars.SLACK_BIZX_ENG_CHANNEL_ID }}
+      show: ${{ github.event.label.name == 'pr-show' }}
+      message_title: ${{ needs.prepare.outputs.message_title }}
+    secrets:
+      OOI_PULL_REQUEST_APP: ${{ secrets.OOI_PULL_REQUEST_APP }}
+      SLACK_OAUTH_TOKEN: ${{ secrets.SLACK_OAUTH_TOKEN }}
