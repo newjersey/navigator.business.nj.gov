@@ -20,7 +20,8 @@
 
   "labels": ["dependencies", "renovate"],
 
-  // Keep our current throughput; minimumReleaseAge already throttles volume.
+  // Allow up to five new PRs per hour and fifteen open at once.
+  "prHourlyLimit": 5,
   "prConcurrentLimit": 15,
 
   // Don't surface a PR until its branch has finished building.
