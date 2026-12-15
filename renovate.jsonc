@@ -20,29 +20,33 @@
 
   "labels": ["dependencies", "renovate"],
 
-  // Allow up to five new PRs per hour and fifteen open at once.
-  "prHourlyLimit": 5,
-  "prConcurrentLimit": 15,
+  // Temporary batch: remove PR and branch limits until the eligible PRs are created.
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 0,
+  "branchConcurrentLimit": 0,
+  "automerge": false,
 
-  // Don't surface a PR until its branch has finished building.
-  "prCreation": "not-pending",
+  // CI runs on PRs, not on Renovate branches.
+  "prCreation": "immediate",
 
-  // Run outside business hours to minimize disruption.
-  "schedule": ["after 8pm every weekday", "before 8am every weekday", "every weekend"],
+  // Temporary batch: allow branch creation outside the normal off-hours schedule.
+  "schedule": [],
   "timezone": "US/Eastern",
 
-  // SUPPLY-CHAIN COOLDOWN: wait 3 days before adopting any release. Malicious
-  // versions are usually caught + unpublished within days; this keeps them out
-  // of branches/PRs and out of automerge.
-  "minimumReleaseAge": "3 days",
+  // Temporary batch: require at least one day and a release timestamp.
+  "minimumReleaseAge": "1 day",
+  "minimumReleaseAgeBehaviour": "timestamp-required",
+  "minimumReleaseAgePackageManagerSync": true,
+  "internalChecksFilter": "strict",
 
   // OSV feed flags MALICIOUS packages, not only CVEs.
   "osvVulnerabilityAlerts": true,
 
-  // Real security fixes bypass the cooldown + schedule so we can patch fast.
+  // Apply the batch cooldown to security fixes as well.
   "vulnerabilityAlerts": {
-    "minimumReleaseAge": null,
+    "minimumReleaseAge": "1 day",
     "schedule": [],
+    "automerge": false,
     "labels": ["security", "renovate"]
   },
 
@@ -87,8 +91,7 @@
       "automerge": false
     },
 
-    // Aggressive automerge for low-risk updates. CI + branch protection gate the
-    // merge, and minimumReleaseAge ensures the cooldown elapses first.
+    // Normal automerge policy, overridden by the temporary batch rule below.
     {
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "automerge": true,
@@ -229,7 +232,7 @@
       "groupName": "axe"
     },
 
-    // Python requirements: low-risk, skip test gating.
+    // Normal Python requirements policy, overridden by the temporary batch rule below.
     {
       "matchManagers": ["pip_requirements"],
       "automerge": true,
@@ -249,6 +252,15 @@
       "groupName": "lint-staged",
       "additionalBranchPrefix": "",
       "separateMajorMinor": false
+    },
+    // Temporary batch: review every PR and exclude direct design-system updates.
+    {
+      "matchPackageNames": ["*"],
+      "automerge": false
+    },
+    {
+      "matchPackageNames": ["/uswds|njwds/i"],
+      "enabled": false
     }
   ]
 }

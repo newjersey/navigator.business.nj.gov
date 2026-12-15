@@ -13,6 +13,9 @@ sharedWorkspaceLockfile: true
 includeWorkspaceRoot: false
 pmOnFail: error
 saveExact: true
+# Temporary Renovate batch: enforce the one-day cooldown for pnpm resolutions.
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: true
 verifyDepsBeforeRun: false
 enablePrePostScripts: true
 autoDedupe: false
