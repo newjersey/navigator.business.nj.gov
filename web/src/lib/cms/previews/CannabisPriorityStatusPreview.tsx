@@ -4,7 +4,7 @@ import { Content } from "@/components/Content";
 import { Alert } from "@/components/njwds-extended/Alert";
 import { Heading } from "@/components/njwds-extended/Heading";
 import { CannabisPriorityStatusTask } from "@/components/tasks/cannabis/CannabisPriorityStatusTask";
-import type { PreviewProps } from "@/lib/cms/helpers/previewHelpers";
+import { getPreviewSlug, type PreviewProps } from "@/lib/cms/helpers/previewHelpers";
 import { usePreviewConfig } from "@/lib/cms/helpers/usePreviewConfig";
 import { usePreviewRef } from "@/lib/cms/helpers/usePreviewRef";
 import { templateEval } from "@/lib/utils/helpers";
@@ -14,7 +14,7 @@ const CannabisPriorityStatusPreview = (props: PreviewProps): ReactElement => {
   const { config, setConfig } = usePreviewConfig(props);
   const ref = usePreviewRef(props);
 
-  const [, tab] = props.entry.toJS().slug.split("-");
+  const [, tab] = getPreviewSlug(props.entry).split("-");
 
   const priorityStatusTypes = {
     type1: config.cannabisPriorityStatus.minorityWomenOrVeteran,

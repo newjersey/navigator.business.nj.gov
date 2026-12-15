@@ -4,7 +4,7 @@ import type { ReactElement } from "react";
 import { Heading } from "@/components/njwds-extended/Heading";
 import { AnytimeActionTaxClearanceCertificate } from "@/components/tasks/anytime-action/tax-clearance-certificate/AnytimeActionTaxClearanceCertificate";
 import { AnytimeActionTaxClearanceCertificateAlert } from "@/components/tasks/anytime-action/tax-clearance-certificate/AnytimeActionTaxClearanceCertificateAlert";
-import type { PreviewProps } from "@/lib/cms/helpers/previewHelpers";
+import { getPreviewSlug, type PreviewProps } from "@/lib/cms/helpers/previewHelpers";
 import { usePreviewConfig } from "@/lib/cms/helpers/usePreviewConfig";
 import { usePreviewRef } from "@/lib/cms/helpers/usePreviewRef";
 import { generateAnytimeActionTask } from "@/test/factories";
@@ -16,7 +16,7 @@ const AnytimeActionTaxClearancePreview = (props: PreviewProps): ReactElement => 
     name: "Name is controlled by Task Metadata",
   });
 
-  const [, tab] = props.entry.toJS().slug.split("-");
+  const [, tab] = getPreviewSlug(props.entry).split("-");
 
   const taxClearanceFields = Object.keys(emptyTaxClearanceCertificateData);
 

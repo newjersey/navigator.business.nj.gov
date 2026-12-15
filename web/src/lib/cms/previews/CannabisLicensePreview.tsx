@@ -4,7 +4,7 @@ import type { ReactElement } from "react";
 import { Content } from "@/components/Content";
 import { Heading } from "@/components/njwds-extended/Heading";
 import { CannabisApplyForLicenseTask } from "@/components/tasks/cannabis/CannabisApplyForLicenseTask";
-import type { PreviewProps } from "@/lib/cms/helpers/previewHelpers";
+import { getPreviewSlug, type PreviewProps } from "@/lib/cms/helpers/previewHelpers";
 import { usePreviewConfig } from "@/lib/cms/helpers/usePreviewConfig";
 import { usePreviewRef } from "@/lib/cms/helpers/usePreviewRef";
 import { generateTask } from "@/test/factories";
@@ -13,9 +13,10 @@ const CannabisLicensePreview = (props: PreviewProps): ReactElement => {
   const { config, setConfig } = usePreviewConfig(props);
   const ref = usePreviewRef(props);
 
-  const [, tab] = props.entry.toJS().slug.split("-");
-  const isAnnual = props.entry.toJS().slug.includes("Annual");
-  const isConditional = props.entry.toJS().slug.includes("Conditional");
+  const slug = getPreviewSlug(props.entry);
+  const [, tab] = slug.split("-");
+  const isAnnual = slug.includes("Annual");
+  const isConditional = slug.includes("Conditional");
 
   const eachUniquePriorityTypeSelected = generateBusiness({
     profileData: generateProfileData({ cannabisMicrobusiness: true }),

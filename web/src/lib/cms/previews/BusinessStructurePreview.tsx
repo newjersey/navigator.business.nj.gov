@@ -2,7 +2,7 @@ import { ConfigContext } from "@businessnjgovnavigator/shared/contexts";
 import { generateBusiness, generateProfileData } from "@businessnjgovnavigator/shared/test";
 import type { ReactElement } from "react";
 import { BusinessStructureTask } from "@/components/tasks/business-structure/BusinessStructureTask";
-import type { PreviewProps } from "@/lib/cms/helpers/previewHelpers";
+import { getPreviewSlug, type PreviewProps } from "@/lib/cms/helpers/previewHelpers";
 import { usePreviewConfig } from "@/lib/cms/helpers/usePreviewConfig";
 import { usePreviewRef } from "@/lib/cms/helpers/usePreviewRef";
 import { generateTask } from "@/test/factories";
@@ -10,7 +10,7 @@ import { generateTask } from "@/test/factories";
 const BusinessStructurePreview = (props: PreviewProps): ReactElement => {
   const { config, setConfig } = usePreviewConfig(props);
   const ref = usePreviewRef(props);
-  const isRadioOptionsPreview = props.entry.toJS().slug === "business-structure-radio-options";
+  const isRadioOptionsPreview = getPreviewSlug(props.entry) === "business-structure-radio-options";
 
   const task = generateTask({
     name: "Name is controlled by Task Metadata",
