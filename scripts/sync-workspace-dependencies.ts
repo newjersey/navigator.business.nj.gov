@@ -14,7 +14,7 @@ interface WorkspaceManifest {
   readonly manifest: Manifest;
 }
 
-/** Synchronize Navigator dependencies without changing static-site's independent versions. */
+/** Synchronize Navigator dependencies and the shared Git hook tooling. */
 export const syncDependencies = (
   root: Manifest,
   workspaces: readonly WorkspaceManifest[],
@@ -26,7 +26,13 @@ export const syncDependencies = (
   const knownDependencies = { ...rootDependencies, ...rootDevDependencies };
 
   for (const { manifest } of workspaces) {
-    if (manifest.name === "@businessnjgovnavigator/static-site") continue;
+    if (manifest.name === "@businessnjgovnavigator/static-site") {
+      const lintStaged = rootDevDependencies["lint-staged"];
+      if (lintStaged && manifest.devDependencies?.["lint-staged"]) {
+        manifest.devDependencies["lint-staged"] = lintStaged;
+      }
+      continue;
+    }
     for (const section of ["dependencies", "devDependencies"] as const) {
       const dependencies = manifest[section];
       if (!dependencies) continue;
@@ -96,11 +102,7 @@ const run = (): void => {
   });
   syncDependencies(root, workspaces);
   writeIfChanged(rootPath, root);
-  for (const workspace of workspaces) {
-    if (workspace.manifest.name !== "@businessnjgovnavigator/static-site") {
-      writeIfChanged(workspace.path, workspace.manifest);
-    }
-  }
+  for (const workspace of workspaces) writeIfChanged(workspace.path, workspace.manifest);
 };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) run();

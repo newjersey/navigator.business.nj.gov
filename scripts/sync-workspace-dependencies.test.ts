@@ -26,3 +26,15 @@ test("synchronizes Navigator packages without changing static-site versions or w
   assert.deepEqual(site.devDependencies, { typescript: "7.0.2", playwright: "1.62.0" });
   assert.deepEqual(root.devDependencies, { typescript: "5.9.3" });
 });
+
+test("synchronizes lint-staged with the static site without changing its other dependencies", () => {
+  const root = { devDependencies: { "lint-staged": "17.7.0" } };
+  const site = {
+    name: "@businessnjgovnavigator/static-site",
+    devDependencies: { "lint-staged": "17.6.3", typescript: "7.0.2" },
+  };
+
+  syncDependencies(root, [{ path: "site", manifest: site }]);
+
+  assert.deepEqual(site.devDependencies, { "lint-staged": "17.7.0", typescript: "7.0.2" });
+});

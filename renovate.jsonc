@@ -241,6 +241,13 @@
       "matchFileNames": ["packages/static-site/**"],
       "additionalBranchPrefix": "static-site-",
       "addLabels": ["static-site"]
+    },
+    // lint-staged is shared Git hook tooling, so keep its workspace versions together.
+    {
+      "matchPackageNames": ["lint-staged"],
+      "groupName": "lint-staged",
+      "additionalBranchPrefix": "",
+      "separateMajorMinor": false
     }
   ]
 }
