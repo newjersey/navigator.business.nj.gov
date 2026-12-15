@@ -9,8 +9,8 @@ import { getModifiedTaskContent } from "@/lib/utils/roadmap-helpers";
 
 interface Props {
   task: Task;
-  business: Business;
-  roadmap: Roadmap;
+  business?: Business;
+  roadmap?: Roadmap;
 }
 export const TaskBody = (props: Props): ReactElement => {
   const addNaicsCodeData = (contentMd: string): string => {

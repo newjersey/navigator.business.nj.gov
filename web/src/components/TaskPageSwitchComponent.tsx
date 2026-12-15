@@ -34,8 +34,8 @@ import { getTaskFromRoadmap } from "@/lib/utils/roadmap-helpers";
 interface Props {
   task: Task | TaskWithLicenseTaskId;
   displayContent: FormationDbaDisplayContent;
-  business: Business;
-  roadmap: Roadmap;
+  business?: Business;
+  roadmap?: Roadmap;
   CMS_ONLY_disable_default_functionality?: boolean;
 }
 
@@ -91,9 +91,7 @@ export const TaskPageSwitchComponent = ({
       ) : (
         <TaskBody task={task} business={business} roadmap={roadmap} />
       ),
-    "xray-reg": (
-      <Xray task={task} CMS_ONLY_disable_overlay={CMS_ONLY_disable_default_functionality} />
-    ),
+    "xray-reg": <Xray task={task} />,
     "elevator-registration": (
       <ElevatorRegistrationTask
         task={task}

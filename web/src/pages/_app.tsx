@@ -24,7 +24,7 @@ import { UpdateQueueContext } from "@/contexts/updateQueueContext";
 import { UserDataErrorContext } from "@/contexts/userDataErrorContext";
 import { authReducer } from "@/lib/auth/AuthContext";
 import { getActiveUser } from "@/lib/auth/sessionHelper";
-import { onGuestSignIn, onSignIn } from "@/lib/auth/signinHelper";
+import { onGuestSignIn, onOptionalAuthPageLoad, onSignIn } from "@/lib/auth/signinHelper";
 import { UserDataProvider } from "@/lib/data-hooks/UserDataProvider";
 import { insertIndustryContent } from "@/lib/domain-logic/starterKits";
 import MuiTheme from "@/lib/muiTheme";
@@ -147,7 +147,9 @@ const App = ({ Component, pageProps }: AppProps): ReactElement => {
   }, updateQueue?.current);
 
   useMountEffect(() => {
-    if (!pageProps.noAuth) {
+    if (pageProps.optionalAuth) {
+      onOptionalAuthPageLoad(dispatch);
+    } else if (!pageProps.noAuth) {
       getActiveUser()
         .then((activeUser) => {
           dispatch({

@@ -57,9 +57,7 @@ export const XrayRegistrationSearchClient = (
       .catch((error) => {
         const message = (error as Error).message;
         if (message === "NOT_FOUND") {
-          logWriter.LogError(
-            `Xray Registration Search by Address - Id:${logId} - Error: No entries found`,
-          );
+          logWriter.LogInfo(`Xray Registration Search by Address - Id:${logId} - No entries found`);
           throw error;
         }
         logWriter.LogError(`Xray Registration Search by Address - Id:${logId} - Error:`, error);
@@ -110,8 +108,8 @@ export const XrayRegistrationSearchClient = (
       .catch((error) => {
         const message = (error as Error).message;
         if (message === "NOT_FOUND") {
-          logWriter.LogError(
-            `Xray Registration Search by Business Name - Id:${logId} - Error: No entries found`,
+          logWriter.LogInfo(
+            `Xray Registration Search by Business Name - Id:${logId} - No entries found`,
           );
           throw error;
         }

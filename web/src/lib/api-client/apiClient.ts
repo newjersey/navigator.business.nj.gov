@@ -18,6 +18,7 @@ import {
   type TaxClearanceCertificateResponse,
   type UnlinkTaxIdResponse,
   type UserData,
+  type XrayRegistrationStatusResponse,
 } from "@businessnjgovnavigator/shared";
 import type { SelfRegResponse } from "@businessnjgovnavigator/shared/types";
 import axios, { type AxiosError, type AxiosRequestConfig } from "axios";
@@ -78,8 +79,8 @@ export const checkHousingRegistrationStatus = (
 
 export const checkXrayRegistrationStatus = (
   facilityDetails: FacilityDetails,
-): Promise<UserData> => {
-  return post(`/xray-registration`, { facilityDetails });
+): Promise<XrayRegistrationStatusResponse> => {
+  return post(`/guest/xray-registration`, { facilityDetails }, false);
 };
 
 export const searchBusinessInCrtkDB = (

@@ -1,56 +1,32 @@
-import { getSignedInUserId } from "@api/userRouter";
 import { xrayRegistrationRouterFactory } from "@api/xrayRegistrationRouter";
-import type { FacilityDetails } from "@businessnjgovnavigator/shared";
+import type {
+  FacilityDetails,
+  XrayRegistrationStatusResponse,
+} from "@businessnjgovnavigator/shared";
 import { setupExpress } from "@libs/express";
 import { DummyLogWriter } from "@libs/logWriter";
-import {
-  generateBusiness,
-  generateUserDataForBusiness,
-  generateXrayRegistrationData,
-} from "@shared/test";
 import type { Express } from "express";
 import { StatusCodes } from "http-status-codes";
-import type { DatabaseClient } from "src/domain/types";
+import type { XrayRegistrationStatusLookup } from "src/domain/types";
 import request from "supertest";
-
-jest.mock("@api/userRouter", () => {
-  return {
-    getSignedInUserId: jest.fn(),
-  };
-});
-const fakeSignedInUserId = getSignedInUserId as jest.Mock;
 
 describe("xrayRegistrationRouter", () => {
   let app: Express;
 
-  let stubUpdateXrayRegistration: jest.Mock;
+  let stubXrayRegistrationLookup: jest.Mocked<XrayRegistrationStatusLookup>;
 
-  let stubDynamoDataClient: jest.Mocked<DatabaseClient>;
+  const facilityDetails: FacilityDetails = {
+    businessName: "Some Business LLC",
+    addressLine1: "123 Main Street",
+    addressLine2: "Apt 1",
+    addressZipCode: "12345",
+  };
 
   beforeEach(async () => {
     jest.resetAllMocks();
-    fakeSignedInUserId.mockReturnValue("some-id");
-    stubUpdateXrayRegistration = jest.fn();
-    stubDynamoDataClient = {
-      get: jest.fn(),
-      put: jest.fn(),
-      findByEmail: jest.fn(),
-      migrateOutdatedVersionUsers: jest.fn(),
-      findUserByBusinessName: jest.fn(),
-      findUsersByBusinessNamePrefix: jest.fn(),
-      findBusinessesByHashedTaxId: jest.fn(),
-    };
-    stubDynamoDataClient.put.mockImplementation((userData) => {
-      return Promise.resolve(userData);
-    });
+    stubXrayRegistrationLookup = { getStatus: jest.fn() };
     app = setupExpress(false);
-    app.use(
-      xrayRegistrationRouterFactory(
-        stubUpdateXrayRegistration,
-        stubDynamoDataClient,
-        DummyLogWriter,
-      ),
-    );
+    app.use(xrayRegistrationRouterFactory(stubXrayRegistrationLookup, DummyLogWriter));
     jest.spyOn(DummyLogWriter, "LogInfo").mockImplementation(() => {});
     jest.spyOn(DummyLogWriter, "LogError").mockImplementation(() => {});
   });
@@ -61,48 +37,69 @@ describe("xrayRegistrationRouter", () => {
     });
   });
 
-  it("returns updated userData and updates db when xray registration update is successful", async () => {
-    const facilityDetails = {
-      businessName: "Some Business LLC",
-      addressLine1: "123 Main Street",
-      addressLine2: "Apt 1",
-      addressZipCode: "12345",
+  it("returns the registration status for the facility without a signed-in user", async () => {
+    const registrationStatus: XrayRegistrationStatusResponse = {
+      machines: [
+        {
+          name: "CORAMEX",
+          registrationNumber: "12345",
+          roomId: "1",
+          registrationCategory: "Dentist in Private Practice",
+          modelNumber: "MODEL-1",
+          serialNumber: "SERIAL-1",
+          annualFee: 92,
+        },
+      ],
+      status: "ACTIVE",
+      expirationDate: "2027-08-31",
+      deactivationDate: undefined,
     };
+    stubXrayRegistrationLookup.getStatus.mockResolvedValue(registrationStatus);
 
-    const userData = generateUserDataForBusiness(
-      generateBusiness({
-        xrayRegistrationData: generateXrayRegistrationData({
-          facilityDetails,
-        }),
-      }),
-    );
+    const response = await request(app).post(`/xray-registration`).send({ facilityDetails });
 
-    stubUpdateXrayRegistration.mockResolvedValue(userData);
-
-    const response = await request(app).post(`/xray-registration`).send({
-      facilityDetails,
-    });
-    expect(stubDynamoDataClient.put).toHaveBeenCalledWith(userData);
     expect(response.status).toEqual(StatusCodes.OK);
-    expect(response.body).toEqual(userData);
-    expect(DummyLogWriter.LogInfo).toHaveBeenCalledWith(
-      expect.stringContaining("successfully updated x-ray registration"),
+    expect(response.body).toEqual({
+      machines: [
+        {
+          name: "CORAMEX",
+          registrationNumber: "12345",
+          roomId: "1",
+          registrationCategory: "Dentist in Private Practice",
+          modelNumber: "MODEL-1",
+          serialNumber: "SERIAL-1",
+          annualFee: 92,
+        },
+      ],
+      status: "ACTIVE",
+      expirationDate: "2027-08-31",
+    });
+    expect(stubXrayRegistrationLookup.getStatus).toHaveBeenCalledWith(
+      "Some Business LLC",
+      "123 Main Street",
+      "12345",
     );
   });
 
-  it("returns INTERNAL SERVER ERROR update xray registration fails", async () => {
-    stubUpdateXrayRegistration.mockRejectedValue({});
-    const facilityDetails: FacilityDetails = {
-      businessName: "Some Business LLC",
-      addressLine1: "123 Main Street",
-      addressLine2: "Apt 1",
-      addressZipCode: "12345",
-    };
-    const response = await request(app).post(`/xray-registration`).send(facilityDetails);
-    expect(stubDynamoDataClient.put).not.toHaveBeenCalled();
+  it("returns BAD REQUEST without looking up status when required facility details are missing", async () => {
+    const response = await request(app)
+      .post(`/xray-registration`)
+      .send({
+        facilityDetails: { businessName: "Some Business LLC", addressLine1: "123 Main Street" },
+      });
+
+    expect(response.status).toEqual(StatusCodes.BAD_REQUEST);
+    expect(stubXrayRegistrationLookup.getStatus).not.toHaveBeenCalled();
+  });
+
+  it("returns INTERNAL SERVER ERROR when the registration status lookup fails", async () => {
+    stubXrayRegistrationLookup.getStatus.mockRejectedValue(new Error("DEP unavailable"));
+
+    const response = await request(app).post(`/xray-registration`).send({ facilityDetails });
+
     expect(response.status).toEqual(StatusCodes.INTERNAL_SERVER_ERROR);
     expect(DummyLogWriter.LogError).toHaveBeenCalledWith(
-      expect.stringContaining("Failed to update x-ray registration:"),
+      expect.stringContaining("DEP unavailable"),
     );
   });
 });
