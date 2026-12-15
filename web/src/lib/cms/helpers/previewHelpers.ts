@@ -1,6 +1,6 @@
 interface PreviewEntry {
   getIn: (keyPath: string[]) => unknown;
-  toJS: () => { slug: string };
+  toJS: () => Record<string, unknown>;
 }
 
 export type PreviewProps = {
@@ -11,4 +11,9 @@ export type PreviewProps = {
   widgetsFor: (string: string) => unknown;
   widgetFor: (string: string) => unknown;
   getAsset: (string: string) => unknown;
+};
+
+export const getPreviewSlug = (entry: PreviewEntry): string => {
+  const { slug } = entry.toJS();
+  return typeof slug === "string" ? slug : "";
 };

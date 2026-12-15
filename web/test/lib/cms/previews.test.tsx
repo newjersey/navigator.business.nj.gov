@@ -23,6 +23,10 @@ const SLUGS_BY_PREVIEW: Record<string, string[]> = {
     "taxClearanceCertificate-shared",
     "taxClearanceCertificate-download",
   ],
+  "BusinessStructurePreview.tsx": [
+    "business-structure-selection",
+    "business-structure-radio-options",
+  ],
   "CannabisLicensePreview.tsx": [
     "cannabisLicense-1",
     "cannabisLicenseAnnual-2",
@@ -55,12 +59,12 @@ const slugDrivenCases = previewFileNames
   .filter((fileName) => fileName in SLUGS_BY_PREVIEW)
   .flatMap((fileName) => SLUGS_BY_PREVIEW[fileName].map((slug) => ({ fileName, slug })));
 
-const createPreviewProps = (slug: string): PreviewProps => {
+const createPreviewProps = (slug: unknown): PreviewProps => {
   const data = { slug };
   return {
     entry: {
       getIn: (): Record<string, unknown> => data,
-      toJS: (): { slug: string } => data,
+      toJS: (): Record<string, unknown> => data,
     },
     fieldsMetaData: {},
     widgetFor: (): undefined => undefined,
@@ -71,7 +75,7 @@ const createPreviewProps = (slug: string): PreviewProps => {
   };
 };
 
-const renderPreview = async (fileName: string, slug: string): Promise<HTMLElement> => {
+const renderPreview = async (fileName: string, slug: unknown): Promise<HTMLElement> => {
   const previewModule = await import(path.join(PREVIEWS_DIR, fileName));
   const Preview = previewModule.default as (props: PreviewProps) => ReactElement;
   const Themed = applyTheme(Preview);
@@ -111,5 +115,9 @@ describe("cms previews", () => {
   it.each(slugDrivenCases)("renders $fileName for slug $slug", async ({ fileName, slug }) => {
     const container = await renderPreview(fileName, slug);
     expect(container.textContent?.length).toBeGreaterThan(0);
+  });
+
+  it.each(Object.keys(SLUGS_BY_PREVIEW))("renders %s without a slug", async (fileName) => {
+    await expect(renderPreview(fileName, undefined)).resolves.toBeDefined();
   });
 });

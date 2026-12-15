@@ -2,7 +2,7 @@ import { ConfigContext } from "@businessnjgovnavigator/shared/contexts";
 import type { TaskWithLicenseTaskId } from "@businessnjgovnavigator/shared/types";
 import type { ReactElement } from "react";
 import { PassengerTransportCdl } from "@/components/tasks/passenger-transport-cdl/PassengerTransportCdl";
-import type { PreviewProps } from "@/lib/cms/helpers/previewHelpers";
+import { getPreviewSlug, type PreviewProps } from "@/lib/cms/helpers/previewHelpers";
 import { usePageData } from "@/lib/cms/helpers/usePageData";
 import { usePreviewConfig } from "@/lib/cms/helpers/usePreviewConfig";
 import { usePreviewRef } from "@/lib/cms/helpers/usePreviewRef";
@@ -15,7 +15,7 @@ const PassengerTransportCdlPreview = (props: PreviewProps): ReactElement => {
     name: "Name is controlled by Task Metadata",
   };
 
-  const tab = props.entry.toJS().slug.split("-")[3];
+  const tab = getPreviewSlug(props.entry).split("-")[3];
 
   return (
     <ConfigContext.Provider value={{ config, setOverrides: setConfig }}>
