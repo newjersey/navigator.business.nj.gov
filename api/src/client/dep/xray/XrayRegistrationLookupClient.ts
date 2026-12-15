@@ -40,6 +40,13 @@ const modifyStatusIfExpiredAndActive = (
   return isExpired ? "Expired" : status;
 };
 
+const notFoundResponse = (): XrayRegistrationStatusResponse => ({
+  machines: [],
+  status: undefined,
+  expirationDate: undefined,
+  deactivationDate: undefined,
+});
+
 export const XrayRegistrationLookupClient = (
   xrayRegistrationSearchClient: XrayRegistrationSearch,
   logWriter: LogWriterType,
@@ -64,13 +71,8 @@ export const XrayRegistrationLookupClient = (
     } catch (error) {
       const message = (error as Error).message;
       if (message === "NOT_FOUND") {
-        logWriter.LogError(`Xray Registration Lookup - Id:${logId} - Error: No entries found`);
-        return {
-          machines: [],
-          status: undefined,
-          expirationDate: undefined,
-          deactivationDate: undefined,
-        };
+        logWriter.LogInfo(`Xray Registration Lookup - Id:${logId} - No entries found`);
+        return notFoundResponse();
       }
       throw error;
     }
@@ -85,6 +87,13 @@ export const XrayRegistrationLookupClient = (
 
     // find the overlapping entries
     let consolidatedEntriesResults = consolidatedEntries(addressResults, businessNameResults);
+
+    if (consolidatedEntriesResults.length === 0) {
+      logWriter.LogInfo(
+        `Xray Registration Lookup - Id:${logId} - No entries match both business name and address`,
+      );
+      return notFoundResponse();
+    }
 
     let consolidatedMachineDetails = [];
     let status = consolidatedEntriesResults[0].status;

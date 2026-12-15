@@ -11,7 +11,7 @@ const XrayRenewalCalendarEventPreview = (props: PreviewProps): ReactElement => {
 
   return (
     <div className="cms" ref={ref} style={{ margin: 40, pointerEvents: "none" }}>
-      <Xray renewal={renewal} CMS_ONLY_disable_overlay={true} />
+      <Xray renewal={renewal} />
     </div>
   );
 };

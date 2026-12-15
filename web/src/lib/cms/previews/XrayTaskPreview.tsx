@@ -13,7 +13,7 @@ const XrayTaskPreview = (props: PreviewProps): ReactElement => {
 
   return (
     <div className="cms" ref={ref} style={{ margin: 40, pointerEvents: "none" }}>
-      <Xray task={task} CMS_ONLY_disable_overlay={true} />
+      <Xray task={task} />
       <hr className="margin-y-3" />
       <XrayTabOne
         xrayRegistrationData={generateXrayRegistrationData({

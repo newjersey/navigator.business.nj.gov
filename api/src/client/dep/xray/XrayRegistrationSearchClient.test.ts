@@ -20,6 +20,7 @@ describe("xrayRegistrationSearchClient", () => {
   beforeEach(() => {
     jest.resetAllMocks();
     logger = DummyLogWriter;
+    jest.spyOn(logger, "LogError").mockImplementation(() => {});
     client = XrayRegistrationSearchClient(logger, ORG_URL);
   });
 
@@ -396,10 +397,12 @@ describe("xrayRegistrationSearchClient", () => {
   it("throws a NOT_FOUND error when no entries are found from the business name endpoint", async () => {
     mockAxios.get.mockResolvedValue({ data: { data: [] } });
     await expect(client.searchByBusinessName(businessName)).rejects.toThrow("NOT_FOUND");
+    expect(logger.LogError).not.toHaveBeenCalled();
   });
 
   it("throws a NOT_FOUND error when no entries are found from the address endpoint", async () => {
     mockAxios.get.mockResolvedValue({ data: { data: [] } });
     await expect(client.searchByAddress(addressLine1, addressZipCode)).rejects.toThrow("NOT_FOUND");
+    expect(logger.LogError).not.toHaveBeenCalled();
   });
 });

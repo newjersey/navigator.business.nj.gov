@@ -550,7 +550,7 @@ app.use(
   ),
 );
 
-app.use("/api", xrayRegistrationRouterFactory(updateXrayStatus, dynamoDataClient, logger));
+app.use("/api/guest", xrayRegistrationRouterFactory(xrayRegistrationLookup, logger));
 app.use("/api", crtkLookupRouterFactory(updateCrtkStatus, dynamoDataClient, logger));
 
 app.use(
