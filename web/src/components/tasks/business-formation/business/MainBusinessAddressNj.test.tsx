@@ -7,6 +7,7 @@ import {
 import { generateBusiness, generateFormationFormData } from "@businessnjgovnavigator/shared/test";
 import type * as materialUi from "@mui/material";
 import { fireEvent, screen } from "@testing-library/react";
+import { displayContent } from "@/components/tasks/business-formation/contacts/testHelpers";
 import {
   type FormationPageHelpers,
   generateFormationProfileData,
@@ -14,7 +15,6 @@ import {
   useSetupInitialMocks,
 } from "@/test/helpers/helpers-formation";
 import { currentBusiness } from "@/test/mock/withStatefulUserData";
-import { displayContent } from "../contacts/testHelpers";
 
 function mockMaterialUI(): typeof materialUi {
   return {

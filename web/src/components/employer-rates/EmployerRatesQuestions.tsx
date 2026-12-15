@@ -12,6 +12,7 @@ import { Content } from "@/components/Content";
 import { DolEin } from "@/components/data-fields/DolEin";
 import { EmployerRatesQuarterDropdown } from "@/components/employer-rates/EmployerRatesQuarterDropdown";
 import { Alert } from "@/components/njwds-extended/Alert";
+import { Heading } from "@/components/njwds-extended/Heading";
 import { SecondaryButton } from "@/components/njwds-extended/SecondaryButton";
 import { getProfileErrorAlertText } from "@/components/profile/getProfileErrorAlertText";
 import { WithErrorBar } from "@/components/WithErrorBar";
@@ -27,7 +28,6 @@ import {
   getEmployerAccessQuarterlyDropdownOptions,
 } from "@/lib/domain-logic/getEmployerAccessQuarterlyDropdownOptions";
 import { useMountEffect } from "@/lib/utils/helpers";
-import { Heading } from "../njwds-extended/Heading";
 
 interface Props {
   CMS_ONLY_enable_preview?: boolean;

@@ -2,7 +2,7 @@ import { ThemeProvider } from "@mui/material";
 import type { ReactElement } from "react";
 import { CmsUserDataProvider } from "@/lib/cms/helpers/CmsUserDataProvider";
 import type { PreviewProps } from "@/lib/cms/helpers/previewHelpers";
-import muiTheme from "../../muiTheme";
+import muiTheme from "@/lib/muiTheme";
 
 type ReturnType = (props: PreviewProps) => ReactElement;
 

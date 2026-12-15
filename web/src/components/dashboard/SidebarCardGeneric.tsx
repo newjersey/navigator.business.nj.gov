@@ -1,12 +1,12 @@
 import type { SidebarCardContent } from "@businessnjgovnavigator/shared/types";
 import type { ReactElement } from "react";
 import { Content } from "@/components/Content";
+import { ModifiedContent } from "@/components/ModifiedContent";
 import { Icon } from "@/components/njwds/Icon";
 import { Heading } from "@/components/njwds-extended/Heading";
 import { PrimaryButton } from "@/components/njwds-extended/PrimaryButton";
 import { UnStyledButton } from "@/components/njwds-extended/UnStyledButton";
 import { useSidebarCards } from "@/lib/data-hooks/useSidebarCards";
-import { ModifiedContent } from "../ModifiedContent";
 
 type Props = {
   card: SidebarCardContent;

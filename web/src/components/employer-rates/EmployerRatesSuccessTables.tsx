@@ -3,10 +3,10 @@ import type { ReactElement } from "react";
 import { ArrowTooltip } from "@/components/ArrowTooltip";
 import { Content } from "@/components/Content";
 import { Icon } from "@/components/njwds/Icon";
+import { Heading } from "@/components/njwds-extended/Heading";
 import { useConfig } from "@/lib/data-hooks/useConfig";
 import type { EmployerRatesQuarterObject } from "@/lib/domain-logic/getEmployerAccessQuarterlyDropdownOptions";
 import { templateEval } from "@/lib/utils/helpers";
-import { Heading } from "../njwds-extended/Heading";
 
 interface Props {
   response: EmployerRatesResponse;

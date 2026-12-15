@@ -5,7 +5,7 @@ import {
 } from "@businessnjgovnavigator/shared";
 import type { FlowType, Page } from "@businessnjgovnavigator/shared/types";
 import type { OnboardingFlow } from "@/components/onboarding/OnboardingFlows";
-import type { QUERY_PARAMS_VALUES } from "../domain-logic/routes";
+import type { QUERY_PARAMS_VALUES } from "@/lib/domain-logic/routes";
 import { getFlow } from "./helpers";
 
 export const mapFlowQueryToPersona: Record<QUERY_PARAMS_VALUES["flow"], FlowType> = {

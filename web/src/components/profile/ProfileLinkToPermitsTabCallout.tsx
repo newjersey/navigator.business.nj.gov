@@ -1,7 +1,7 @@
 import type { ReactElement, RefObject } from "react";
+import { LargeCallout } from "@/components/njwds-extended/callout/LargeCallout";
 import { UnStyledButton } from "@/components/njwds-extended/UnStyledButton";
 import { useConfig } from "@/lib/data-hooks/useConfig";
-import { LargeCallout } from "../njwds-extended/callout/LargeCallout";
 
 interface Props {
   permitsRef: RefObject<HTMLDivElement | null>;
