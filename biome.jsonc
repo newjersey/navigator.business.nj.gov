@@ -171,6 +171,26 @@
       }
     },
     {
+      "includes": ["web/src/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["../**"],
+                    "message": "Use @/ path-alias imports instead of parent-relative imports."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "includes": ["shared/**", "api/**", "web/**"],
       "linter": {
         "rules": {

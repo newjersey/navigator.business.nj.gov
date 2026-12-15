@@ -16,6 +16,7 @@ import type {
 import { type ReactElement, type ReactNode, useState } from "react";
 import { CalendarEventItem } from "@/components/filings-calendar/CalendarEventItem";
 import { LicenseEvent } from "@/components/filings-calendar/LicenseEvent";
+import { UnStyledButton } from "@/components/njwds-extended/UnStyledButton";
 import { useConfig } from "@/lib/data-hooks/useConfig";
 import {
   isCalendarMonthLessThanCurrentMonth,
@@ -24,7 +25,6 @@ import {
 } from "@/lib/domain-logic/filterCalendarEvents";
 import { getLicenseCalendarEvents } from "@/lib/domain-logic/getLicenseCalendarEvents";
 import { getXrayRenewalEvent } from "@/lib/domain-logic/getXrayRenewalEvent";
-import { UnStyledButton } from "../njwds-extended/UnStyledButton";
 
 interface Props {
   business: Business;

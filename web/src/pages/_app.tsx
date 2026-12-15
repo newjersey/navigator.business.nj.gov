@@ -41,7 +41,7 @@ import Head from "next/head";
 import Script from "next/script";
 import { type ReactElement, useEffect, useReducer, useState } from "react";
 import { type Cache, SWRConfig } from "swr";
-import "../styles/main.scss";
+import "@/styles/main.scss";
 
 const createSWRCache = (): Cache<unknown> => new Map();
 
