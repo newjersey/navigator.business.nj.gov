@@ -127,7 +127,7 @@
     "@aws-sdk/client-cognito-identity-provider": "3.1185.0",
     "@axe-core/playwright": "4.14.1",
     "@babel/core": "7.29.17",
-    "@biomejs/biome": "2.6.7",
+    "@biomejs/biome": "2.6.10",
     "@businessnjgovnavigator/shared": "workspace:*",
     "@cypress-audit/lighthouse": "1.4.2",
     "@cypress-audit/pa11y": "1.4.2",
