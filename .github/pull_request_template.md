@@ -26,15 +26,12 @@ This pull request resolves [#0000](https://dev.azure.com/NJInnovation/BizX/_work
 
 ## Code author checklist
 
-- [ ] I have rebased this branch from the latest main branch
-- [ ] I have performed a self-review of my code
-- [ ] My code follows the style guide
-- [ ] I have created and/or updated relevant documentation on the engineering documentation website
-- [ ] I have not used any relative imports
-- [ ] I have pruned any instances of unused code
-- [ ] I have not added any markdown to labels, titles and button text in config
-- [ ] If I added/updated any values in `userData` (including `profileData`, `formationData` etc), then I added a new migration file
-- [ ] I have checked for and removed instances of unused config from CMS
-- [ ] If I added any new collections to the CMS config, then I updated the search tool and `cmsCollections.ts` (see CMS Additions in Engineering Reference/FAQ on the engineering documentation site)
-- [ ] I have updated relevant `.env` values in `.env-template`, in Bitwarden, and in our workspaces
+- [ ] I have self-reviewed this PR and removed any code, content, or CMS config it makes unused
 - [ ] I have added the `pr-show` or `pr-review` label on GitHub to show or request reviews
+
+### Tick once done, or immediately if it doesn't apply
+
+- [ ] **UI accessibility:** I completed the affected flows with a screen reader and checked them with [WAVE](https://wave.webaim.org/extension/), or there are no UI changes
+- [ ] **`userData` shape (including optional fields):** I added a migration, or the shape is unchanged
+- [ ] **Environment variables:** I updated `.env-template`, Bitwarden, and our workspaces, or none changed
+- [ ] **Engineering docs:** I updated any affected pages on the documentation site, or none are affected

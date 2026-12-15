@@ -1,3 +1,5 @@
+// Listing a collection here only groups its results in CMS search.
+// To make its content searchable, also search it in web/src/pages/mgmt/search.tsx.
 export const cmsCollections = [
   {
     label: "🟥 BUSINESS FORMATION",

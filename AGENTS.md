@@ -66,6 +66,9 @@ need its compiler API. `next build` also type checks with TypeScript 6.
   visible labels, and no meaning conveyed by color alone.
 - Comments should explain non-obvious external constraints or edge cases.
   Prefer better names or extracted functions over comments that narrate code.
+- When opening a PR, fill out `.github/pull_request_template.md`. Tick a
+  checklist item only if you did it or the diff clearly shows it doesn't apply.
+  Leave the rest blank for the author.
 
 ## Commands
 
