@@ -77,7 +77,7 @@
     "@types/jest": "30.0.0",
     "@types/jsonwebtoken": "9.0.10",
     "@types/lodash": "4.17.28",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@types/simple-oauth2": "5.0.8",
     "@types/supertest": "7.2.1",
     "@types/xml2js": "0.4.14",
