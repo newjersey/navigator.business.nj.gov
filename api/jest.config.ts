@@ -11,10 +11,6 @@ process.env = Object.assign(process.env, {
 export default {
   ...sharedConfig,
   transformIgnorePatterns: ["/node_modules/(?!(uuid))"],
-  transform: {
-    "^.+\\.tsx?$": "ts-jest",
-    "^.+\\.m?jsx?$": "@swc/jest",
-  },
   displayName: "api",
   testEnvironment: "<rootDir>/test/customNodeEnvironment.ts",
   setupFiles: ["<rootDir>/test/setupFile.ts"],

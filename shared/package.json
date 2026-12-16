@@ -42,7 +42,6 @@
     "jest-junit": "17.0.0",
     "rimraf": "6.1.5",
     "seedrandom": "3.0.5",
-    "ts-jest": "29.4.15",
     "ts-node": "10.9.2",
     "tsconfig-paths": "4.2.0",
     "typescript": "5.9.3"

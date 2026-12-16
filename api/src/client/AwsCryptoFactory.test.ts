@@ -25,6 +25,7 @@ type MockAWSCryptoClient = {
 };
 
 type MockAWSCryptoType = {
+  __esModule: true;
   encryptValueCalledWith: string;
   decryptValueCalledWith: string;
   encryptKeyringCalledWith: unknown;
@@ -307,6 +308,8 @@ describe("AWSCryptoFactory", () => {
 
 jest.mock("@aws-crypto/client-node", (): MockAWSCryptoType => {
   const mockModule: MockAWSCryptoType = {
+    // swc copies a namespace import's values unless the module is flagged as ESM, hiding later writes
+    __esModule: true,
     encryptValueCalledWith: "",
     decryptValueCalledWith: "",
     encryptKeyringCalledWith: undefined,
