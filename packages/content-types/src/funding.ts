@@ -14,20 +14,11 @@ export type FundingPublishStatus = "Do Not Publish";
 
 /** The current application acceptance status of a funding opportunity. */
 export type FundingStatus =
-  | "rolling application"
-  | "deadline"
-  | "first come, first serve"
-  | "closed"
-  | "opening soon";
+  "rolling application" | "deadline" | "first come, first serve" | "closed" | "opening soon";
 
 /** How often the funding program accepts applications. */
 export type FundingProgramFrequency =
-  | "annual"
-  | "ongoing"
-  | "recurring"
-  | "one-time"
-  | "pilot"
-  | "other";
+  "annual" | "ongoing" | "recurring" | "one-time" | "pilot" | "other";
 
 /** The business maturity stage targeted by the funding. */
 export type FundingBusinessStage = "early-stage" | "operating" | "both";

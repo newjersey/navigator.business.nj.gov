@@ -1,9 +1,6 @@
 /** How a tax filing can be submitted. */
 export type TaxFilingMethod =
-  | "online"
-  | "paper-or-by-mail-only"
-  | "online-required"
-  | "online-or-phone";
+  "online" | "paper-or-by-mail-only" | "online-required" | "online-or-phone";
 
 /** The government agency responsible for the filing. */
 export type TaxAgency =

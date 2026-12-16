@@ -1,6 +1,5 @@
 export type PaginationSlot =
-  | { readonly type: "page"; readonly page: number }
-  | { readonly type: "ellipsis" };
+  { readonly type: "page"; readonly page: number } | { readonly type: "ellipsis" };
 
 interface PaginationSlotsParams {
   readonly current: number;
