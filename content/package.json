@@ -24,12 +24,13 @@
     "@businessnjgovnavigator/content-types": "workspace:*",
     "@businessnjgovnavigator/shared": "workspace:*",
     "@types/node": "26.6.12",
+    "@typescript/native": "npm:typescript@7.0.2",
     "@vitest/coverage-v8": "5.1.2",
     "cspell": "9.8.0",
     "rimraf": "6.1.5",
     "tsconfig-paths": "4.2.0",
     "tsx": "4.23.15",
-    "typescript": "5.9.3",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
     "vitest": "5.1.2"
   }
 }

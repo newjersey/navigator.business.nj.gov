@@ -17,13 +17,14 @@
     "@jest/globals": "30.5.2",
     "@types/jest": "30.0.0",
     "@types/node": "26.6.12",
+    "@typescript/native": "npm:typescript@7.0.2",
     "aws-cdk": "2.1151.0",
     "aws-cdk-lib": "2.279.0",
     "esbuild": "0.28.2",
     "jest": "30.5.2",
     "ts-node": "10.9.2",
     "tsx": "4.23.15",
-    "typescript": "5.9.3"
+    "typescript": "npm:@typescript/typescript6@6.0.2"
   },
   "dependencies": {
     "constructs": "10.8.1"

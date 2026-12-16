@@ -16,8 +16,9 @@
     "typecheck": "tsc --noemit"
   },
   "devDependencies": {
+    "@typescript/native": "npm:typescript@7.0.2",
     "cspell": "9.8.0",
     "rimraf": "6.1.5",
-    "typescript": "5.9.3"
+    "typescript": "npm:@typescript/typescript6@6.0.2"
   }
 }

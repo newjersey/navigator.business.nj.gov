@@ -7,6 +7,20 @@
     "types": ["cypress", "node"],
     "isolatedModules": false,
     "allowJs": true,
-    "noEmit": true
+    "noEmit": true,
+    // Cypress resolves inherited paths from this folder, not from web/, so the aliases
+    // in ../tsconfig.json are repeated here. Add new ones to both files.
+    "paths": {
+      "@/components/*": ["../src/components/*"],
+      "@/contexts/*": ["../src/contexts/*"],
+      "@/lib/*": ["../src/lib/*"],
+      "@/test/*": ["../test/*"],
+      "@/styles/*": ["../src/styles/*"],
+      "@/pages/*": ["../src/pages/*"],
+      "@businessnjgovnavigator/shared/*": ["../../shared/lib/shared/src/*"],
+      "@businessnjgovnavigator/content/*": ["../../content/src/*"],
+      "@businessnjgovnavigator/cypress/*": ["./*"],
+      "*": ["../*"]
+    }
   }
 }
