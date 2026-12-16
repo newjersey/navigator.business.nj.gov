@@ -14,10 +14,7 @@ import analytics, { type DimensionQueueFactory, type Questions } from "@/lib/uti
 import { camelCaseToSnakeCase } from "@/lib/utils/cases-helpers";
 
 type RegistrationProgress =
-  | "Not Started"
-  | "Began Onboarding"
-  | "Onboarded Guest"
-  | "Fully Registered";
+  "Not Started" | "Began Onboarding" | "Onboarded Guest" | "Fully Registered";
 
 export const setOnLoadDimensions = (userData: UserData): void => {
   setAnalyticsDimensions(userData, true);

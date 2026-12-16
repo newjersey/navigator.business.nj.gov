@@ -5,10 +5,7 @@ export interface UrlRedirect {
 }
 
 export type UrlFailureReason =
-  | "http-error"
-  | "rate-limit-exhausted"
-  | "wait-budget-exceeded"
-  | "connection-failed";
+  "http-error" | "rate-limit-exhausted" | "wait-budget-exceeded" | "connection-failed";
 
 export interface UrlCheckResult {
   readonly alive: boolean;

@@ -3,9 +3,7 @@ import type { FormationLegalType } from "@businessnjgovnavigator/shared/formatio
 import { getLegalTypeOverride } from "@/components/tasks/business-formation/formationFieldContent";
 
 type FormationDocumentField =
-  | "officialFormationDocument"
-  | "certifiedCopyOfFormationDocument"
-  | "certificateOfStanding";
+  "officialFormationDocument" | "certifiedCopyOfFormationDocument" | "certificateOfStanding";
 
 export const getCost = (field: FormationDocumentField, legalType: FormationLegalType): number => {
   const Config = getMergedConfig();
