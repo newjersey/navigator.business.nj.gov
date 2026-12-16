@@ -56,7 +56,7 @@
     "dedent": "1.7.2",
     "express": "5.3.0",
     "gray-matter": "4.0.3",
-    "helmet": "8.3.0",
+    "helmet": "8.3.1",
     "http-status-codes": "2.3.0",
     "jsonwebtoken": "9.0.3",
     "lodash": "4.18.1",
