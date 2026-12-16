@@ -38,6 +38,10 @@ export const generateMunicipality = (overrides: Partial<Municipality>): Municipa
   };
 };
 
+export const generateUsZipCode = (): string => {
+  return randomIntFromInterval("10000", "99950").toString();
+};
+
 export const generateFormationUSAddress = (
   overrides: Partial<FormationAddress>,
 ): FormationAddress => {
@@ -58,7 +62,7 @@ export const generateFormationUSAddress = (
     ),
     addressCountry: "US",
     businessLocationType: "US",
-    addressZipCode: randomInt(5).toString(),
+    addressZipCode: generateUsZipCode(),
     addressMunicipality: undefined,
     addressProvince: undefined,
     ...overrides,
