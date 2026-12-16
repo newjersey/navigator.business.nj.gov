@@ -13,7 +13,6 @@
     "isolatedModules": true,
     "noEmit": true,
     "types": ["node"],
-    "baseUrl": ".",
     "paths": {
       "@businessnjgovnavigator/shared/*": ["../shared/src/*"]
     }

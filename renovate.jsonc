@@ -116,7 +116,7 @@
 
     // Jest core + its transformers/types.
     {
-      "matchPackageNames": ["@jest/*", "@types/jest", "ts-jest", "babel-jest", "jest*"],
+      "matchPackageNames": ["@jest/*", "@types/jest", "babel-jest", "jest*"],
       "groupName": "jest"
     },
 
@@ -184,7 +184,7 @@
       "groupName": "playwright"
     },
 
-    // Babel compiler + loaders. babel-jest/ts-jest stay in the jest group;
+    // Babel compiler + loaders. babel-jest stays in the jest group;
     // babel-plugin-react-compiler follows the React compiler, not Babel core.
     {
       "matchPackageNames": ["@babel/*", "babel-loader", "babel-plugin-react-compiler"],

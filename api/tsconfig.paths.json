@@ -1,18 +1,18 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
-      "@functions/*": ["src/functions/*"],
-      "@libs/*": ["src/libs/*"],
+      "@functions/*": ["./src/functions/*"],
+      "@libs/*": ["./src/libs/*"],
       "@shared/*": ["../shared/src/*"],
-      "@domain/*": ["src/domain/*"],
-      "@db/*": ["src/db/*"],
-      "@client/*": ["src/client/*"],
-      "@api/*": ["src/api/*"],
-      "@test/*": ["test/*"],
-      "@wiremock/*": ["wiremock/*"],
+      "@domain/*": ["./src/domain/*"],
+      "@db/*": ["./src/db/*"],
+      "@client/*": ["./src/client/*"],
+      "@api/*": ["./src/api/*"],
+      "@test/*": ["./test/*"],
+      "@wiremock/*": ["./wiremock/*"],
       "@businessnjgovnavigator/api/*": ["./*"],
-      "@businessnjgovnavigator/react-email": ["src/functions/messagingService/reactEmail"]
+      "@businessnjgovnavigator/react-email": ["./src/functions/messagingService/reactEmail"],
+      "*": ["./*"]
     }
   }
 }

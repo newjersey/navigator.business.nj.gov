@@ -22,6 +22,11 @@ workspaces. See `.nvmrc` for the required Node version.
 Build order is `content-types` -> `content` -> `shared` -> `api` / `api-cdk` /
 `react-email` / `web`.
 
+Two TypeScript versions are installed outside `packages/static-site`. `tsc` is
+TypeScript 7 (`@typescript/native`). `import "typescript"` is TypeScript 6,
+because `ts-node`, dependency-cruiser, and `api/scripts/userSchemaCompiler.ts`
+need its compiler API. `next build` also type checks with TypeScript 6.
+
 ## Working Rules
 
 - Read nearby code first and follow existing patterns before introducing a new
