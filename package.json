@@ -221,7 +221,6 @@
     "storybook": "10.6.10",
     "style-loader": "4.0.0",
     "supertest": "7.3.2",
-    "ts-jest": "29.4.15",
     "ts-loader": "9.6.2",
     "ts-node": "10.9.2",
     "tsconfig-paths": "4.2.0",
