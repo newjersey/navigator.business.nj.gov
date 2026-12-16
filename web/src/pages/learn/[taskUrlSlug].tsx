@@ -3,7 +3,7 @@ import type { GetStaticPaths, GetStaticProps } from "next";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import type { ReactElement } from "react";
-import { LearnTaskSidebarPageLayout } from "@/components/LearnTaskSidebarPageLayout";
+import { DualTrackRoadmapSidebarPageLayout } from "@/components/DualTrackRoadmapSidebarPageLayout";
 import { BusinessStructure } from "@/components/learn/BusinessStructure";
 import { FindNaics } from "@/components/learn/FindNaics";
 import { FormBusiness } from "@/components/learn/FormBusiness";
@@ -21,12 +21,12 @@ interface Props {
   learnStep: LearnStep;
 }
 
-type LearnStep = ConfigType["learnPages"]["steps"][number];
+type LearnStep = ConfigType["dualTrackRoadmap"]["learnPages"]["steps"][number];
 
 const LearnTaskPage = (props: Props): ReactElement => {
   const router = useRouter();
   const { Config } = useConfig();
-  const learnSteps = Config.learnPages.steps;
+  const learnSteps = Config.dualTrackRoadmap.learnPages.steps;
   const pageComponents: Record<LearnStep["id"], ReactElement> = {
     "business-structure": <BusinessStructure heading={props.learnStep.name} />,
     "find-naics": <FindNaics heading={props.learnStep.name} />,
@@ -61,7 +61,7 @@ const LearnTaskPage = (props: Props): ReactElement => {
           >
             <span className="display-flex flex-row flex-justify-center flex-align-center">
               <Icon className="usa-icon--size-4" iconName="navigate_before" />
-              <span className="margin-left-2">{Config.learnPages.previousStepText}</span>
+              <span className="margin-left-2">{Config.dualTrackRoadmap.previousStepText}</span>
             </span>
           </Link>
         )}
@@ -78,7 +78,7 @@ const LearnTaskPage = (props: Props): ReactElement => {
             }}
           >
             <span className="display-flex flex-row flex-justify-center flex-align-center">
-              <span className="margin-right-2">{Config.learnPages.nextStepText}</span>
+              <span className="margin-right-2">{Config.dualTrackRoadmap.nextStepText}</span>
               <Icon className="usa-icon--size-4" iconName="navigate_next" />
             </span>
           </Link>
@@ -90,12 +90,12 @@ const LearnTaskPage = (props: Props): ReactElement => {
     <>
       <PageSeo title={getNextSeoTitle(props.learnStep.name || "")} />
       <PageSkeleton showNavBar showSidebar hideMiniRoadmap>
-        <LearnTaskSidebarPageLayout
+        <DualTrackRoadmapSidebarPageLayout
           taskId={props.learnStep.id}
           belowBoxComponent={getNextAndPreviousButtons()}
         >
           <h1>
-            {`${Config.learnPages.stepText} ${learnSteps.findIndex((step) => step.id === props.learnStep.id) + 1}`}
+            {`${Config.dualTrackRoadmap.stepText} ${learnSteps.findIndex((step) => step.id === props.learnStep.id) + 1}`}
           </h1>
           <div className="margin-right-1">{pageComponents[props.learnStep.id]}</div>
           <div className="display-flex flex-justify-end margin-top-2">
@@ -106,28 +106,30 @@ const LearnTaskPage = (props: Props): ReactElement => {
               onClick={(): void => {
                 analytics.event.learn_page.click.account_setup(
                   learnSteps.find((step) => step.id === props.learnStep.id)?.name || "",
-                  Config.learnPages.accountButtonHeading,
+                  Config.dualTrackRoadmap.learnPages.accountButtonHeading,
                 );
                 router?.push("/account-setup/");
               }}
             >
               <span>
                 <span className="display-block text-bold padding-bottom-1">
-                  {Config.learnPages.accountButtonHeading}
+                  {Config.dualTrackRoadmap.learnPages.accountButtonHeading}
                 </span>
-                <span className="display-block">{Config.learnPages.accountButtonText}</span>
+                <span className="display-block">
+                  {Config.dualTrackRoadmap.learnPages.accountButtonText}
+                </span>
               </span>
               <Icon className="usa-icon--size-4 margin-left-3" iconName="navigate_next" />
             </button>
           </div>
-        </LearnTaskSidebarPageLayout>
+        </DualTrackRoadmapSidebarPageLayout>
       </PageSkeleton>
     </>
   );
 };
 
 export const getStaticPaths: GetStaticPaths = () => {
-  const learnSteps = getMergedConfig().learnPages.steps;
+  const learnSteps = getMergedConfig().dualTrackRoadmap.learnPages.steps;
 
   return {
     paths: learnSteps.map((task) => ({
@@ -144,7 +146,9 @@ export const getStaticProps: GetStaticProps<Props> = ({ params }) => {
     return { notFound: true };
   }
 
-  const learnStep = getMergedConfig().learnPages.steps.find((task) => task.id === taskUrlSlug);
+  const learnStep = getMergedConfig().dualTrackRoadmap.learnPages.steps.find(
+    (task) => task.id === taskUrlSlug,
+  );
 
   if (!learnStep) {
     return { notFound: true };
