@@ -59,7 +59,11 @@ import {
 import type { TaxFilingData, TaxFilingLookUpRequest } from "../taxFiling";
 import { type Business, CURRENT_VERSION, type Preferences, type UserData } from "../userData";
 import type { XrayData, XrayRegistrationStatus } from "../xray";
-import { generateFormationFormData, generateMunicipality } from "./formationFactories";
+import {
+  generateFormationFormData,
+  generateMunicipality,
+  generateUsZipCode,
+} from "./formationFactories";
 
 export const generateFormationSubmitResponse = (
   overrides: Partial<FormationSubmitResponse>,
@@ -425,7 +429,7 @@ export const generateTaxClearanceCertificateData = (
     addressLine2: `some-address-2-${randomInt()}`,
     addressCity: `some-city-${randomInt()}`,
     addressState,
-    addressZipCode: addressState.shortCode === "NJ" ? generateNjZipCode() : randomInt(5).toString(),
+    addressZipCode: addressState.shortCode === "NJ" ? generateNjZipCode() : generateUsZipCode(),
     taxId: maskingCharacter.repeat(7) + taxId.slice(-5),
     encryptedTaxId: `encrypted-${taxId}`,
     taxPin: maskingCharacter.repeat(4),
@@ -451,7 +455,7 @@ export const generateCigaretteLicenseData = (
     addressLine2: `some-address-2-${randomInt()}`,
     addressCity: `some-city-${randomInt()}`,
     addressState,
-    addressZipCode: addressState.shortCode === "NJ" ? generateNjZipCode() : randomInt(5).toString(),
+    addressZipCode: addressState.shortCode === "NJ" ? generateNjZipCode() : generateUsZipCode(),
     mailingAddressIsTheSame: false,
     mailingAddressLine1: "",
     mailingAddressLine2: "",
