@@ -16,6 +16,19 @@ saveExact: true
 # Temporary Renovate batch: enforce the one-day cooldown for pnpm resolutions.
 minimumReleaseAge: 1440
 minimumReleaseAgeStrict: true
+# One-time Next.js security exception; remove after 2026-12-16 18:55:02 UTC
+# once all listed releases have matured and a strict re-resolution succeeds.
+minimumReleaseAgeExclude:
+  - "next@16.5.2"
+  - "@next/env@16.5.2"
+  - "@next/swc-darwin-arm64@16.5.2"
+  - "@next/swc-darwin-x64@16.5.2"
+  - "@next/swc-linux-arm64-gnu@16.5.2"
+  - "@next/swc-linux-arm64-musl@16.5.2"
+  - "@next/swc-linux-x64-gnu@16.5.2"
+  - "@next/swc-linux-x64-musl@16.5.2"
+  - "@next/swc-win32-arm64-msvc@16.5.2"
+  - "@next/swc-win32-x64-msvc@16.5.2"
 verifyDepsBeforeRun: false
 enablePrePostScripts: true
 autoDedupe: false
