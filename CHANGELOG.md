@@ -1,3 +1,21 @@
+# [2026.31.0](https://github.com/newjersey/navigator.business.nj.gov/compare/v2026.30.0...v2026.31.0) (2026-12-16)
+
+
+### Bug Fixes
+
+* [BUSGOV-50] redirect ready guests to account setup instead of dashboard ([b7d20fe](https://github.com/newjersey/navigator.business.nj.gov/commit/b7d20fee51abde4f2a2ae732e95c73f7ba6c3e38))
+* **deps:** update dependency decap-cms-app to v3.19.0 ([51164bc](https://github.com/newjersey/navigator.business.nj.gov/commit/51164bc13bf4b628da6e384ce5221818ce3a8999))
+* **deps:** update dependency next to v16.5.1 ([9d89723](https://github.com/newjersey/navigator.business.nj.gov/commit/9d8972350f268f7a297771442daf3a149e2de614))
+* **deps:** update dependency next to v16.5.2 ([#13308](https://github.com/newjersey/navigator.business.nj.gov/issues/13308)) ([bd78bd8](https://github.com/newjersey/navigator.business.nj.gov/commit/bd78bd8ff2a52095e0d99dfe08bd14e80e78029e))
+* **deps:** update dependency next-intl to v4.17.3 ([5be0a54](https://github.com/newjersey/navigator.business.nj.gov/commit/5be0a5433673bd40d2157206df6db1beb9c02e70))
+
+
+### Features
+
+* [AB#18107](https://dev.azure.com/NJInnovation/BizX/_workitems/edit/18107) update API connection setup ([631a646](https://github.com/newjersey/navigator.business.nj.gov/commit/631a646e64ce5b60d1b16c24469b0cd923f6813e))
+* [AB#18107](https://dev.azure.com/NJInnovation/BizX/_workitems/edit/18107) upgrades and new tests around S3 transport ([#13237](https://github.com/newjersey/navigator.business.nj.gov/issues/13237)) ([1bb8033](https://github.com/newjersey/navigator.business.nj.gov/commit/1bb803337b71b6e2314760ed67dbf66d9bdf4de6))
+* [BUSGOV-32][BUSGOV-35] un-gate the x-ray registration task ([405fa68](https://github.com/newjersey/navigator.business.nj.gov/commit/405fa68641a84ce736539916aca4ccdcecad85af))
+
 # [2026.30.0](https://github.com/newjersey/navigator.business.nj.gov/compare/v2026.29.0...v2026.30.0) (2026-12-08)
 
 
