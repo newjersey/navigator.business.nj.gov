@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import { Heading } from "@/components/njwds-extended/Heading";
-import { LearnMiniRoadmapTask } from "@/components/roadmap/LearnMiniRoadmapTask";
+import { DualTrackMiniRoadmapTask } from "@/components/roadmap/DualTrackMiniRoadmapTask";
 import { useConfig } from "@/lib/data-hooks/useConfig";
 import analytics from "@/lib/utils/analytics";
 
@@ -10,25 +10,26 @@ interface Props {
   hideHeader?: boolean;
 }
 
-export const LearnMiniRoadmap = (props: Props): ReactElement => {
+export const DualTrackMiniRoadmap = (props: Props): ReactElement => {
   const { Config } = useConfig();
-  const learnSteps = Config.learnPages.steps;
+  const learnSteps = Config.dualTrackRoadmap.learnPages.steps;
 
   return (
     <>
       {!props.hideHeader && (
         <Heading level={3} className="flex flex-align-center margin-0-override padding-bottom-1">
-          {Config.learnPages.stepsHeader}
+          {Config.dualTrackRoadmap.stepsHeader}
         </Heading>
       )}
 
       <div className="learn-mini-roadmap-steps">
-        {Config.learnPages.steps.map((task, index) => {
+        {Config.dualTrackRoadmap.learnPages.steps.map((task, index) => {
           return (
             <div key={task.id} className="learn-mini-roadmap-step padding-y-05">
-              <LearnMiniRoadmapTask
+              <DualTrackMiniRoadmapTask
                 task={task}
                 active={task.id === props.activeTaskId}
+                isLearnTask={true}
                 onTaskClick={() => {
                   props.onTaskClick?.();
                   analytics.event.learn_page.click.side_nav_click(

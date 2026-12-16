@@ -3,8 +3,9 @@ import { getMergedConfig } from "@businessnjgovnavigator/shared/contexts";
 import type * as materialUi from "@mui/material";
 import { useMediaQuery } from "@mui/material";
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { LearnTaskSidebarPageLayout } from "@/components/LearnTaskSidebarPageLayout";
+import { DualTrackRoadmapSidebarPageLayout } from "@/components/DualTrackRoadmapSidebarPageLayout";
 import { templateEval } from "@/lib/utils/helpers";
+import { WithStatefulUserData } from "@/test/mock/withStatefulUserData";
 
 function mockMaterialUI(): typeof materialUi {
   return {
@@ -16,22 +17,38 @@ function mockMaterialUI(): typeof materialUi {
 jest.mock("@mui/material", () => mockMaterialUI());
 
 const Config = getMergedConfig();
-const activeStep = Config.learnPages.steps[0];
+const activeStep = Config.dualTrackRoadmap.learnPages.steps[0];
 const getStepCounterText = (currentStep: number): string =>
-  templateEval(Config.learnPages.stepCounterText, {
+  templateEval(Config.dualTrackRoadmap.stepCounterText, {
     currentStep: String(currentStep),
-    totalSteps: String(Config.learnPages.steps.length),
+    totalSteps: String(Config.dualTrackRoadmap.learnPages.steps.length),
   });
 
-describe("<LearnTaskSidebarPageLayout />", () => {
+describe("<DualTrackRoadmapSidebarPageLayout />", () => {
   beforeEach(() => {
     (useMediaQuery as jest.Mock).mockReturnValue(false);
   });
 
-  it("shows the active step and expands the mobile step navigation", () => {
+  type RenderProps = {
+    hideMiniRoadmap?: boolean;
+  };
+
+  const renderDualTrackRoadmapSidebarPageLayout = (props: RenderProps) => {
     render(
-      <LearnTaskSidebarPageLayout taskId={activeStep.id}>Page content</LearnTaskSidebarPageLayout>,
+      <WithStatefulUserData initialUserData={undefined}>
+        <DualTrackRoadmapSidebarPageLayout
+          taskId={activeStep.id}
+          hideMiniRoadmap={props.hideMiniRoadmap}
+        >
+          Page content
+        </DualTrackRoadmapSidebarPageLayout>
+        ,
+      </WithStatefulUserData>,
     );
+  };
+
+  it("shows the active step and expands the mobile step navigation", () => {
+    renderDualTrackRoadmapSidebarPageLayout({});
     const accordion = screen.getByRole("group");
     const summaryTitle = screen.getByText(activeStep.name, { selector: "summary span" });
 
@@ -43,8 +60,12 @@ describe("<LearnTaskSidebarPageLayout />", () => {
     fireEvent.click(summaryTitle);
 
     expect(accordion).toHaveAttribute("open");
-    const navigation = screen.getByRole("navigation", { name: Config.learnPages.stepsHeader });
-    expect(within(navigation).getAllByRole("link")).toHaveLength(Config.learnPages.steps.length);
+    const navigation = screen.getByRole("navigation", {
+      name: Config.dualTrackRoadmap.stepsHeader,
+    });
+    expect(within(navigation).getAllByRole("link")).toHaveLength(
+      Config.dualTrackRoadmap.learnPages.steps.length,
+    );
     const activeTask = within(navigation).getByTestId(`mini-roadmap-task-${activeStep.id}`);
     expect(within(navigation).getAllByRole("link")[0]).toHaveAttribute(
       "href",
@@ -58,13 +79,13 @@ describe("<LearnTaskSidebarPageLayout />", () => {
 
   it("keeps the existing desktop sidebar", () => {
     (useMediaQuery as jest.Mock).mockReturnValue(true);
-    render(
-      <LearnTaskSidebarPageLayout taskId={activeStep.id}>Page content</LearnTaskSidebarPageLayout>,
-    );
+    renderDualTrackRoadmapSidebarPageLayout({});
 
     const navigation = screen.getByRole("navigation", { name: "Secondary" });
-    expect(within(navigation).getByText(Config.learnPages.stepsHeader)).toBeInTheDocument();
-    expect(within(navigation).getAllByRole("link")).toHaveLength(Config.learnPages.steps.length);
+    expect(within(navigation).getByText(Config.dualTrackRoadmap.stepsHeader)).toBeInTheDocument();
+    expect(within(navigation).getAllByRole("link")).toHaveLength(
+      Config.dualTrackRoadmap.learnPages.steps.length,
+    );
   });
 
   it("uses the configured counter wording", () => {
@@ -74,27 +95,41 @@ describe("<LearnTaskSidebarPageLayout />", () => {
         value={{
           config: {
             ...Config,
-            learnPages: { ...Config.learnPages, stepCounterText },
+            dualTrackRoadmap: { ...Config.dualTrackRoadmap, stepCounterText },
           },
           setOverrides: jest.fn(),
         }}
       >
-        <LearnTaskSidebarPageLayout taskId={activeStep.id}>Page content</LearnTaskSidebarPageLayout>
+        <WithStatefulUserData initialUserData={undefined}>
+          <DualTrackRoadmapSidebarPageLayout taskId={activeStep.id}>
+            Page content
+          </DualTrackRoadmapSidebarPageLayout>
+        </WithStatefulUserData>
       </ConfigContext.Provider>,
     );
 
-    expect(screen.getByText(`1/${Config.learnPages.steps.length}`)).toBeInTheDocument();
+    expect(
+      screen.getByText(`1/${Config.dualTrackRoadmap.learnPages.steps.length}`),
+    ).toBeInTheDocument();
   });
 
   it("updates the active step while keeping the accordion open", () => {
     const { rerender } = render(
-      <LearnTaskSidebarPageLayout taskId={activeStep.id}>Page content</LearnTaskSidebarPageLayout>,
+      <WithStatefulUserData initialUserData={undefined}>
+        <DualTrackRoadmapSidebarPageLayout taskId={activeStep.id}>
+          Page content
+        </DualTrackRoadmapSidebarPageLayout>
+      </WithStatefulUserData>,
     );
     fireEvent.click(screen.getByText(activeStep.name, { selector: "summary span" }));
 
-    const nextStep = Config.learnPages.steps[1];
+    const nextStep = Config.dualTrackRoadmap.learnPages.steps[1];
     rerender(
-      <LearnTaskSidebarPageLayout taskId={nextStep.id}>Page content</LearnTaskSidebarPageLayout>,
+      <WithStatefulUserData initialUserData={undefined}>
+        <DualTrackRoadmapSidebarPageLayout taskId={nextStep.id}>
+          Page content
+        </DualTrackRoadmapSidebarPageLayout>
+      </WithStatefulUserData>,
     );
 
     expect(screen.getByRole("group")).toHaveAttribute("open");
@@ -103,11 +138,7 @@ describe("<LearnTaskSidebarPageLayout />", () => {
   });
 
   it("hides the mobile navigation when the roadmap is disabled", () => {
-    render(
-      <LearnTaskSidebarPageLayout taskId={activeStep.id} hideMiniRoadmap>
-        Page content
-      </LearnTaskSidebarPageLayout>,
-    );
+    renderDualTrackRoadmapSidebarPageLayout({ hideMiniRoadmap: true });
 
     expect(screen.queryByRole("group")).not.toBeInTheDocument();
   });
