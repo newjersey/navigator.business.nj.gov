@@ -140,7 +140,7 @@
     "style-loader": "4.0.0",
     "ts-node": "10.9.2",
     "tsx": "4.23.15",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "vite": "8.4.2",
     "webpack": "5.113.0"
   }
