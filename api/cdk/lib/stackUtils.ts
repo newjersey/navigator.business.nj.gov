@@ -87,11 +87,16 @@ export function createLambda(stack: Stack, props: LambdaFunctionProps): NodejsFu
   });
 }
 
+export interface AttachLambdaToResourceOptions {
+  readonly httpMethod?: "ANY" | "GET";
+  readonly integrationOptions?: apigateway.LambdaIntegrationOptions;
+}
+
 export const attachLambdaToResource = (
   resource: apigateway.IResource,
   lambda?: IFunction,
   authorizer?: apigateway.CognitoUserPoolsAuthorizer,
-  integrationOptions?: apigateway.LambdaIntegrationOptions,
+  options: AttachLambdaToResourceOptions = {},
 ) => {
   const methodOptions: apigateway.MethodOptions = authorizer
     ? { authorizationType: apigateway.AuthorizationType.COGNITO, authorizer }
@@ -102,8 +107,8 @@ export const attachLambdaToResource = (
     console.warn(`No lambda attached for resource: ${resource.path}`);
   } else {
     resource.addMethod(
-      "ANY",
-      new apigateway.LambdaIntegration(lambda, integrationOptions),
+      options.httpMethod ?? "ANY",
+      new apigateway.LambdaIntegration(lambda, options.integrationOptions),
       methodOptions,
     );
   }
