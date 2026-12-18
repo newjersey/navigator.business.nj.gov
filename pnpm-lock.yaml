@@ -324,8 +324,8 @@ importers:
         specifier: 1.11.23
         version: 1.11.23
       decap-cms-app:
-        specifier: 3.19.0
-        version: 3.19.0(@types/hoist-non-react-statics@3.3.7(@types/react@19.2.17))(@types/lodash@4.17.28)(@types/node@26.6.12)(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(common-tags@1.8.2)(graphql@15.11.0)(immer@11.2.14)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(scheduler@0.27.0)(supports-color@11.0.0)(use-sync-external-store@1.7.0(react@19.2.8))
+        specifier: 3.20.0
+        version: 3.20.0(@types/hoist-non-react-statics@3.3.7(@types/react@19.2.17))(@types/lodash@4.17.28)(@types/node@26.6.12)(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(common-tags@1.8.2)(graphql@15.11.0)(immer@11.2.14)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(scheduler@0.27.0)(supports-color@11.0.0)(use-sync-external-store@1.7.0(react@19.2.8))
       dedent:
         specifier: 1.7.2
         version: 1.7.2(babel-plugin-macros@3.1.0)
@@ -1317,8 +1317,8 @@ importers:
         specifier: 1.11.23
         version: 1.11.23
       decap-cms-app:
-        specifier: 3.19.0
-        version: 3.19.0(@types/hoist-non-react-statics@3.3.7(@types/react@19.2.17))(@types/lodash@4.17.28)(@types/node@26.6.12)(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(common-tags@1.8.2)(graphql@15.11.0)(immer@11.2.14)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(scheduler@0.27.0)(supports-color@11.0.0)(use-sync-external-store@1.7.0(react@19.2.8))
+        specifier: 3.20.0
+        version: 3.20.0(@types/hoist-non-react-statics@3.3.7(@types/react@19.2.17))(@types/lodash@4.17.28)(@types/node@26.6.12)(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(common-tags@1.8.2)(graphql@15.11.0)(immer@11.2.14)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(scheduler@0.27.0)(supports-color@11.0.0)(use-sync-external-store@1.7.0(react@19.2.8))
       fast-deep-equal:
         specifier: 3.1.3
         version: 3.1.3
@@ -7776,8 +7776,8 @@ packages:
     resolution: {integrity: sha512-z2S+W9X73hAUUki+N+9Za2lBlun89zigOyGrsax+KUQ6wKW4ZoWpEYBkGhQjwAjjDCkWxhY0VKEhk8wzY7F5cA==}
     engines: {node: '>=0.10.0'}
 
-  decap-cms-app@3.19.0:
-    resolution: {integrity: sha512-KJbX0aZSgL1L3ZvWULC/TljhUScheTtcQr5jDz2mObrfNkLT8UQABINmH853e8uB406hCNSOr9i7Nq/YO0Z+Ag==}
+  decap-cms-app@3.20.0:
+    resolution: {integrity: sha512-1BtIlrOwcrjDwch6FfXJelzcI4jCva9JtHHGue41hGOp77EB8+JCcC/cr+SjIhBlyBVp7418H9Op9L/z4hm55A==}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
@@ -7787,70 +7787,70 @@ packages:
       react-dom:
         optional: true
 
-  decap-cms-backend-aws-cognito-github-proxy@3.9.0:
-    resolution: {integrity: sha512-/dL/stGd/gmTvzDoCW99iCXAyB0J5Ng1yy9l1MLJOMTHfcmsJA1WJ2Dj3DX1Vn8SYqVf2MsQWQ1/xDnHZIOMAA==}
+  decap-cms-backend-aws-cognito-github-proxy@3.9.1:
+    resolution: {integrity: sha512-MVQXI0JcIFaoLSWJF0LKMGTmrKFbLFDWFqPEroLZ33L49jP3Ld00tQw4g8Gg/r7fjRIoGpHo+MqB0f63ONXiSw==}
     peerDependencies:
       '@emotion/react': ^11.11.1
       '@emotion/styled': ^11.11.0
-      decap-cms-backend-github: 3.11.0
-      decap-cms-lib-auth: 3.5.0
-      decap-cms-lib-util: 3.10.0
-      decap-cms-ui-auth: 3.5.0
+      decap-cms-backend-github: 3.11.1
+      decap-cms-lib-auth: 3.5.1
+      decap-cms-lib-util: 3.10.1
+      decap-cms-ui-auth: 3.5.1
       decap-cms-ui-default: 3.11.0
       lodash: ^4.17.11
       prop-types: ^15.7.2
       react: ^18.0.0 || ^19.0.0
 
-  decap-cms-backend-azure@3.7.0:
-    resolution: {integrity: sha512-vuTA+AbF1UEAiMNIEt1rLuY2JBMzGDvIjwEBU+N4FJ9a+bAZKYqh3LrRXLDYelsLLe9vLTpJmSPHQDyUQWKz1w==}
+  decap-cms-backend-azure@3.7.1:
+    resolution: {integrity: sha512-LQmE0CMPPcLsGCYsC3ys5uKg5df8lKf2b2BejuAXdYLlQ+1CWRwLv7sIc5MUso/Kq0Gm52B+h4iXSIZRVgAPbg==}
     peerDependencies:
       '@emotion/react': ^11.11.1
       '@emotion/styled': ^11.11.0
-      decap-cms-lib-auth: 3.5.0
-      decap-cms-lib-util: 3.10.0
-      decap-cms-ui-default: 3.11.0
-      immutable: ^4.3.9
-      lodash: ^4.17.11
-      prop-types: ^15.7.2
-      react: ^18.0.0 || ^19.0.0
-
-  decap-cms-backend-bitbucket@3.7.0:
-    resolution: {integrity: sha512-hI72WcsOIqFEbsNXmLb1cCwACvdfxrwyFZi9nXXx+O8d0ar5MJnhC+AmxONwBFVF5bq/poJJUJcZKyw7GZjDqQ==}
-    peerDependencies:
-      '@emotion/react': ^11.11.1
-      '@emotion/styled': ^11.11.0
-      decap-cms-lib-auth: 3.5.0
-      decap-cms-lib-util: 3.10.0
+      decap-cms-lib-auth: 3.5.1
+      decap-cms-lib-util: 3.10.1
       decap-cms-ui-default: 3.11.0
       immutable: ^4.3.9
       lodash: ^4.17.11
       prop-types: ^15.7.2
       react: ^18.0.0 || ^19.0.0
 
-  decap-cms-backend-forgejo@3.6.0:
-    resolution: {integrity: sha512-QOyshhHO0mkgvipCH3N5nqBBNKathoW2d3oiD4KKeG6B0mE8z5B0PcjjlRkLvrqfhx0wMVEzyWv2+BZPJHodlw==}
+  decap-cms-backend-bitbucket@3.7.1:
+    resolution: {integrity: sha512-dOE1n4YIRyVMSDgwfLgrjMHQxrQhQw8dsSS8lPVDk+LCKZRJrWeYhHYRXV2DGWYk/TGfZCrIgw+/4yV/k7pA5Q==}
     peerDependencies:
       '@emotion/react': ^11.11.1
       '@emotion/styled': ^11.11.0
-      decap-cms-lib-auth: 3.5.0
-      decap-cms-lib-util: 3.10.0
+      decap-cms-lib-auth: 3.5.1
+      decap-cms-lib-util: 3.10.1
       decap-cms-ui-default: 3.11.0
       immutable: ^4.3.9
       lodash: ^4.17.11
       prop-types: ^15.7.2
       react: ^18.0.0 || ^19.0.0
 
-  decap-cms-backend-git-gateway@3.9.0:
-    resolution: {integrity: sha512-TeESYorDdtuvqiELzD1qf8o6r27/BbVFVY+MG/Yl0wNhAOZQ0DB1eHWUPmmuuf6s4pxpDehkeMdhydCVrQ4BYQ==}
+  decap-cms-backend-forgejo@3.6.1:
+    resolution: {integrity: sha512-MCJTelbtoOHHhNfyDWpMmbzIaKWidaOLLz82nRGmEhlcWXD0sf4Wv4x0odJ1JYtGGrbe2Ut0dCuhVaG+f436fA==}
     peerDependencies:
       '@emotion/react': ^11.11.1
       '@emotion/styled': ^11.11.0
-      decap-cms-backend-bitbucket: 3.7.0
-      decap-cms-backend-github: 3.11.0
-      decap-cms-backend-gitlab: 3.9.0
-      decap-cms-lib-auth: 3.5.0
-      decap-cms-lib-util: 3.10.0
-      decap-cms-ui-auth: 3.5.0
+      decap-cms-lib-auth: 3.5.1
+      decap-cms-lib-util: 3.10.1
+      decap-cms-ui-default: 3.11.0
+      immutable: ^4.3.9
+      lodash: ^4.17.11
+      prop-types: ^15.7.2
+      react: ^18.0.0 || ^19.0.0
+
+  decap-cms-backend-git-gateway@3.9.1:
+    resolution: {integrity: sha512-zo9h7Gsv2B0tyQqVF9prqTApYiiP9LYvkC1ANCnAINsk6ToPNV6b9DWBkQ30cngVwEyLOS29sMq5RvRC9Cm0Xw==}
+    peerDependencies:
+      '@emotion/react': ^11.11.1
+      '@emotion/styled': ^11.11.0
+      decap-cms-backend-bitbucket: 3.7.1
+      decap-cms-backend-github: 3.11.1
+      decap-cms-backend-gitlab: 3.9.1
+      decap-cms-lib-auth: 3.5.1
+      decap-cms-lib-util: 3.10.1
+      decap-cms-ui-auth: 3.5.1
       decap-cms-ui-default: 3.11.0
       lodash: ^4.17.11
       prop-types: ^15.7.2
@@ -7859,100 +7859,100 @@ packages:
       decap-cms-ui-auth:
         optional: true
 
-  decap-cms-backend-gitea@3.7.0:
-    resolution: {integrity: sha512-/t2T722IZQx1Vi8PS++Ffv1LlHCrL/2ZrZ82qFaKMSE2k0vDsQFh59SELpWEr0FAcRQ/EOEz7iaVqUIZPxKsfg==}
+  decap-cms-backend-gitea@3.7.1:
+    resolution: {integrity: sha512-8eR8lOcHFX9Rmkj4dayk4ov7m8t0tzcZ0g+03Se5O7Ts6s8Ed9VK98SJOlp4+DX+UXOL8prryFGyWitY+3Wk3Q==}
     peerDependencies:
       '@emotion/react': ^11.11.1
       '@emotion/styled': ^11.11.0
-      decap-cms-lib-auth: 3.5.0
-      decap-cms-lib-util: 3.10.0
+      decap-cms-lib-auth: 3.5.1
+      decap-cms-lib-util: 3.10.1
       decap-cms-ui-default: 3.11.0
       immutable: ^4.3.9
       lodash: ^4.17.11
       prop-types: ^15.7.2
       react: ^18.0.0 || ^19.0.0
 
-  decap-cms-backend-github@3.11.0:
-    resolution: {integrity: sha512-UguROZSNFL+ZktRJZaqZLTqhkS7emXInhaIDYCJtHdZ1+UpD5/0nS/iGsS9gE4tY8BZ+MxMgYy+IIn7TtIRAYA==}
+  decap-cms-backend-github@3.11.1:
+    resolution: {integrity: sha512-X1rmtKnJgzsQDRZbp1zpxJTbduQ+j40Z4x+vPd2tg0+ccqX229w5fBmFbdeklXNsGdcmUThkr3qCay8+dDQ0hQ==}
     peerDependencies:
       '@emotion/react': ^11.11.1
       '@emotion/styled': ^11.11.0
-      decap-cms-lib-auth: 3.5.0
-      decap-cms-lib-util: 3.10.0
+      decap-cms-lib-auth: 3.5.1
+      decap-cms-lib-util: 3.10.1
       decap-cms-ui-default: 3.11.0
       lodash: ^4.17.11
       prop-types: ^15.7.2
       react: ^18.0.0 || ^19.0.0
 
-  decap-cms-backend-gitlab@3.9.0:
-    resolution: {integrity: sha512-sxBGDKwLttNQDonZC5lsK5EoS1fPFH5ymGpYjMzeuYvMl2iubS76YaiMX34K/qMgZ4ejXn643VjU4RZ2zCoDBA==}
+  decap-cms-backend-gitlab@3.9.1:
+    resolution: {integrity: sha512-bVdGPuwCyxW7vR94KzqQ4rhgReIsRwb3/y1f+MZ+X64hS5dnEpTAkckuDpSfTtWJjGmgwhJtaTcExKOqO9Yy4A==}
     peerDependencies:
       '@emotion/react': ^11.11.1
       '@emotion/styled': ^11.11.0
-      decap-cms-lib-auth: 3.5.0
-      decap-cms-lib-util: 3.10.0
+      decap-cms-lib-auth: 3.5.1
+      decap-cms-lib-util: 3.10.1
       decap-cms-ui-default: 3.11.0
       immutable: ^4.3.9
       lodash: ^4.17.11
       prop-types: ^15.7.2
       react: ^18.0.0 || ^19.0.0
 
-  decap-cms-backend-proxy@3.7.0:
-    resolution: {integrity: sha512-JUjv3zurkPMOfwZasgCzqgZ5aIavNXUSiP21EK3bNa0Kg/n5jGGiBYYHbksv0bNKUpUzbKM96dWOeT8AJxXSIA==}
+  decap-cms-backend-proxy@3.7.1:
+    resolution: {integrity: sha512-jPmdFb+x68BaK/JrVVC2UWiL7KVYo5s1Ua6qjpOJXrlphTHEeSDErDAzh5po1WNJnj/ky2uIwM3YgMI8W6jPoA==}
     peerDependencies:
       '@emotion/react': ^11.11.1
       '@emotion/styled': ^11.11.0
-      decap-cms-lib-util: 3.10.0
+      decap-cms-lib-util: 3.10.1
       decap-cms-ui-default: 3.11.0
       prop-types: ^15.7.2
       react: ^18.0.0 || ^19.0.0
 
-  decap-cms-backend-test@3.7.0:
-    resolution: {integrity: sha512-NnnHjtq+GycSSZ4suXmlflwlp5cIghHeEoRwF6Q4MTPqPpfqNmUinx4jwVKNIbriyxGdaIw4VvmoTIeiAbwtUg==}
+  decap-cms-backend-test@3.7.1:
+    resolution: {integrity: sha512-fp1vxQ1p4NkpzKIn9SDhul+XDjJgJEXJ4r1u5uU6+6soph09Mfq7sG2rBL9tfur8yABUmqp7NuhgYReYdfLUzg==}
     peerDependencies:
       '@emotion/react': ^11.11.1
       '@emotion/styled': ^11.11.0
-      decap-cms-lib-util: 3.10.0
-      decap-cms-ui-default: 3.11.0
-      lodash: ^4.17.11
-      prop-types: ^15.7.2
-      react: ^18.0.0 || ^19.0.0
-
-  decap-cms-backend-turbo-github@3.7.0:
-    resolution: {integrity: sha512-/d8xhjx1kGUYOcluUROejyYC7V9Y4SB8/x6bNnnkxC2Pebf+303+0S7O8zb2IZu46OZsDMxdhB0wgIbuqjDKag==}
-    peerDependencies:
-      '@emotion/react': ^11.11.1
-      '@emotion/styled': ^11.11.0
-      decap-cms-backend-github: 3.11.0
-      decap-cms-lib-turbo: 3.7.0
-      decap-cms-lib-util: 3.10.0
+      decap-cms-lib-util: 3.10.1
       decap-cms-ui-default: 3.11.0
       lodash: ^4.17.11
       prop-types: ^15.7.2
       react: ^18.0.0 || ^19.0.0
 
-  decap-cms-backend-turbo-gitlab@3.7.0:
-    resolution: {integrity: sha512-rgQquPK+7it3AORPCH9dUgLrOVKWXZwvBsjtfbIjaoOyXT4wyfMx2u+DqwIZ6n9sDXqmCs3RUYilyHbvAUAiXA==}
+  decap-cms-backend-turbo-github@3.7.1:
+    resolution: {integrity: sha512-aX70LbnaJE9NpiJWg5NWQOBIp9UgvSUoKnCwVwtPZSSNfXTA4tyowWXKYfiV5yr3BeXicGB0IkidgMsOSrjNPw==}
     peerDependencies:
       '@emotion/react': ^11.11.1
       '@emotion/styled': ^11.11.0
-      decap-cms-backend-gitlab: 3.9.0
-      decap-cms-lib-turbo: 3.7.0
-      decap-cms-lib-util: 3.10.0
+      decap-cms-backend-github: 3.11.1
+      decap-cms-lib-turbo: 3.7.1
+      decap-cms-lib-util: 3.10.1
       decap-cms-ui-default: 3.11.0
       lodash: ^4.17.11
       prop-types: ^15.7.2
       react: ^18.0.0 || ^19.0.0
 
-  decap-cms-core@3.22.0:
-    resolution: {integrity: sha512-oKb5jM01QUQ4YN/fA+BcnZaELIXi//+XRPShrmFOcM9WHLA5i0GbhbnkxbF5jMP2GYmX+/lQwfQBFIWHvkntRA==}
+  decap-cms-backend-turbo-gitlab@3.7.1:
+    resolution: {integrity: sha512-yuBaC40Tx3ZFbqF9ESMOVOLDbI2fy34lXD6vzajGodfkOr5LAj6yfqlyNnUtMogkyErxDYQ3173c/tNU7RSbrA==}
+    peerDependencies:
+      '@emotion/react': ^11.11.1
+      '@emotion/styled': ^11.11.0
+      decap-cms-backend-gitlab: 3.9.1
+      decap-cms-lib-turbo: 3.7.1
+      decap-cms-lib-util: 3.10.1
+      decap-cms-ui-default: 3.11.0
+      lodash: ^4.17.11
+      prop-types: ^15.7.2
+      react: ^18.0.0 || ^19.0.0
+
+  decap-cms-core@3.23.0:
+    resolution: {integrity: sha512-GgGV5UNdzl7CRD4DpDLU+fDPe0I75v2LUdPqQ5zFNJUXfW7TZ4u2Y/JkAliXf47HtU5B3SZwbhHZedqpv/z33g==}
     peerDependencies:
       '@emotion/react': ^11.11.1
       '@emotion/styled': ^11.11.0
       decap-cms-editor-component-image: 3.5.0
-      decap-cms-lib-auth: 3.5.0
-      decap-cms-lib-util: 3.10.0
-      decap-cms-lib-widgets: 3.5.0
+      decap-cms-lib-auth: 3.5.1
+      decap-cms-lib-util: 3.10.1
+      decap-cms-lib-widgets: 3.6.0
       decap-cms-ui-default: 3.11.0
       immutable: ^4.3.9
       lodash: ^4.17.11
@@ -7967,44 +7967,44 @@ packages:
       '@emotion/react': ^11.11.1
       react: ^18.0.0 || ^19.0.0
 
-  decap-cms-lib-auth@3.5.0:
-    resolution: {integrity: sha512-BGR542wDxGeG7wzx7X3VxJKe3q1muvFwMh7+KFMs/jFlSIf0SmbMLs7mruNqc//HtmTc6WTTDg5j+UdJ4OrtFg==}
+  decap-cms-lib-auth@3.5.1:
+    resolution: {integrity: sha512-HWV/LwMAEyeHK0XGHBMkI6BtvcvnIhbzsMrQhIIE34PT+ZgHebk/fpy7YG6ooBj9Sk9923bImAgaa/nKCpnCcw==}
     peerDependencies:
       immutable: ^4.3.9
       lodash: ^4.17.11
 
-  decap-cms-lib-turbo@3.7.0:
-    resolution: {integrity: sha512-gFwfSmMue1jNxa+k45BoOhsTmGoigNY855EdEin6n4bO6eQyUb6CThfOM0lDBMyAkCGbrGXDpjAwAq4FIH3/eQ==}
+  decap-cms-lib-turbo@3.7.1:
+    resolution: {integrity: sha512-Uhmm9WK+wf7K3UKWtreLXH+yepAGvrq107ZgVNJ4g7/qbg1IQ280rfGkouoaXpJlN1HtBXA+am2pgeONC6jaWQ==}
     peerDependencies:
       '@emotion/react': ^11.11.1
       '@emotion/styled': ^11.11.0
-      decap-cms-lib-util: 3.10.0
+      decap-cms-lib-util: 3.10.1
       decap-cms-ui-default: 3.11.0
       prop-types: ^15.7.2
       react: ^18.0.0 || ^19.0.0
 
-  decap-cms-lib-util@3.10.0:
-    resolution: {integrity: sha512-g8Ig+QQZrBy/h7jNjuRwBHTvW0wMIVbZIqa9sPhKNPNQzjJwneKZxJAPrIfjh+j0RdL3jwvRdxL9Hz4kZQPoKg==}
+  decap-cms-lib-util@3.10.1:
+    resolution: {integrity: sha512-9pgd4WDSFBIyuZ5JhpE5iuJM8+63+puV7RN8LIJWjddIjZoNSzXqL/xShwGNbzq411OxtSsXe59F5oVHiIYLkw==}
     peerDependencies:
       common-tags: 1.8.2
       immutable: ^4.3.9
       lodash: ^4.17.11
 
-  decap-cms-lib-widgets@3.5.0:
-    resolution: {integrity: sha512-YIsuA6WIlgxIR9QVZG3kp4C3hhXqSk2t/W/zdMhvMujtRui51PrD0J4s/Bu3egQX9RDEDIYFBzrZdn3OFN2pMg==}
+  decap-cms-lib-widgets@3.6.0:
+    resolution: {integrity: sha512-sZqLyNvC8Mh+1k6tjCPcNdoxX2W3WgYSSdn7emkjCHRiLDcg/zqAmrZunjLO7QymnGaQ7bvToZEvR28I6SVFsQ==}
     peerDependencies:
       immutable: ^4.3.9
       lodash: ^4.17.11
 
-  decap-cms-locales@3.10.0:
-    resolution: {integrity: sha512-d5v8RMVI/fRXm8CdgFKnQPc82ccyucAvhUdxa1GqgKIY0qF09jj8ayyCNnwzqAd+ZSJgjTz0SfmfOeNOdy+CVA==}
+  decap-cms-locales@3.11.0:
+    resolution: {integrity: sha512-QUtX9gGlcepgynFt6SlfNVlzBo1b31si0qQ5YP2pWsPjEfvex1l/Econ378PPKjwZjpEnr7KHShsel27rD4G2w==}
 
-  decap-cms-ui-auth@3.5.0:
-    resolution: {integrity: sha512-ZdA7f5YlEFeB+zKoKqgCZQruedZeDCEdOhS/PjXqzRIfts72Iz9FHR8nkHAuq2fUMXIrPeahJxgE3eNCycxg8w==}
+  decap-cms-ui-auth@3.5.1:
+    resolution: {integrity: sha512-Lvf7DTbOhasZtHE1X72pLgGxVcvamT04YkZm1usCaLoDa57bJikoUSZrHxujaRgyqCxkQC6/8u5B2BolsgqD2Q==}
     peerDependencies:
       '@emotion/react': ^11.11.1
       '@emotion/styled': ^11.11.0
-      decap-cms-lib-auth: 3.5.0
+      decap-cms-lib-auth: 3.5.1
       decap-cms-ui-default: 3.11.0
       lodash: ^4.17.11
       prop-types: ^15.7.2
@@ -8021,8 +8021,8 @@ packages:
       react: ^18.0.0 || ^19.0.0
       react-immutable-proptypes: ^2.1.0
 
-  decap-cms-widget-boolean@3.4.0:
-    resolution: {integrity: sha512-MzOPFSfebVSMnQKFV2d3WB5sd1bT2u7NFjpsChi3JwPTf50JkwIB2VpNo/OaBREjgLqe5D1kmDY1PelQ0SuQwQ==}
+  decap-cms-widget-boolean@3.5.0:
+    resolution: {integrity: sha512-Zhdkb+LsAOHOwARDdrrjcTtr+rSiUWJeOo6J5X99y8E1FWc7+4022rfYBepphMhLw3PR75yCl9MvNSDXolGnZw==}
     peerDependencies:
       '@emotion/react': ^11.11.1
       decap-cms-ui-default: 3.11.0
@@ -8061,12 +8061,12 @@ packages:
       prop-types: ^15.7.2
       react: ^18.0.0 || ^19.0.0
 
-  decap-cms-widget-file@3.7.0:
-    resolution: {integrity: sha512-buZ2Nor+ef05n1PwluVIQgxVNRiWq0TQyoof6Nhf59tq5bGNp0bYh9ORP8UgHC4VZvW8ryQrmU5s6i3DI8EIog==}
+  decap-cms-widget-file@3.7.1:
+    resolution: {integrity: sha512-hYZ/zfErMXRTTgpZ94QU2aTfues4qIZs34Xsn2m33ETH9WKhGP3HVE+xy+UywCM/to2tiLFH6/10YJjRx6R87Q==}
     peerDependencies:
       '@emotion/react': ^11.11.1
       '@emotion/styled': ^11.11.0
-      decap-cms-lib-util: 3.10.0
+      decap-cms-lib-util: 3.10.1
       decap-cms-ui-default: 3.11.0
       immutable: ^4.3.9
       lodash: ^4.17.11
@@ -8074,25 +8074,25 @@ packages:
       react: ^18.0.0 || ^19.0.0
       react-immutable-proptypes: ^2.1.0
 
-  decap-cms-widget-image@3.6.0:
-    resolution: {integrity: sha512-PObYvnTVtrmX4g3+muvqkt+ov66JE8DUiK1xJ7xMK55fXp16Gb5o5kyOU8w5W2Bup6rHujJCh4p39zIAENWPZA==}
+  decap-cms-widget-image@3.6.1:
+    resolution: {integrity: sha512-QNlktTOG/Pfn5+W81UFt9RUNrpc9Ap8Kv5OfFM2nenMeOpwv+xUU13TFiVPj9PCoOSZ9jpmGY7hHlrIWVEqefA==}
     peerDependencies:
       '@emotion/react': ^11.11.1
       '@emotion/styled': ^11.11.0
       decap-cms-ui-default: 3.11.0
-      decap-cms-widget-file: 3.7.0
+      decap-cms-widget-file: 3.7.1
       immutable: ^4.3.9
       prop-types: ^15.7.2
       react: ^18.0.0 || ^19.0.0
 
-  decap-cms-widget-list@3.8.0:
-    resolution: {integrity: sha512-TpMVGIh/V/7keBtI2o9BDLXKJUpCT9947J35KLNrAfFmufQxrH7xIfMxgixyBqZZD4BjS7DZW4zF3VlZKbjdRQ==}
+  decap-cms-widget-list@3.8.1:
+    resolution: {integrity: sha512-tSRez/QnF2YQzD/Z69qv8BAnhFReZm4C/eNLtYzc7GJZ9By4piuANslC8xucvZQaN0I48IVelqxYAUFFxJD3EQ==}
     peerDependencies:
       '@emotion/react': ^11.11.1
       '@emotion/styled': ^11.11.0
-      decap-cms-lib-widgets: 3.5.0
+      decap-cms-lib-widgets: 3.6.0
       decap-cms-ui-default: 3.11.0
-      decap-cms-widget-object: 3.9.0
+      decap-cms-widget-object: 3.9.1
       immutable: ^4.3.9
       lodash: ^4.17.11
       prop-types: ^15.7.2
@@ -8133,12 +8133,12 @@ packages:
       react: ^18.0.0 || ^19.0.0
       react-immutable-proptypes: ^2.1.0
 
-  decap-cms-widget-object@3.9.0:
-    resolution: {integrity: sha512-LZ0FuxMHZlYDSdqYUVWegUR4BqEgYOgvyNWNjIFctWP2Kq8VeswdiwmTqP7j6vRPDdMRTRSHEAY7Kk5O4Bh9vw==}
+  decap-cms-widget-object@3.9.1:
+    resolution: {integrity: sha512-ZuY0VnIgpFTsBD7xqeXvsmAxz25iB2IT/gXlvI0qmeSR1n7d1CyyJ6oTk3hVrb9xRlt9jJIZgrAct13SNM3pfg==}
     peerDependencies:
       '@emotion/react': ^11.11.1
       '@emotion/styled': ^11.11.0
-      decap-cms-lib-widgets: 3.5.0
+      decap-cms-lib-widgets: 3.6.0
       decap-cms-ui-default: 3.11.0
       immutable: ^4.3.9
       lodash: ^4.17.11
@@ -8146,12 +8146,12 @@ packages:
       react: ^18.0.0 || ^19.0.0
       react-immutable-proptypes: ^2.1.0
 
-  decap-cms-widget-relation@3.9.0:
-    resolution: {integrity: sha512-b6Uu+/lrgtnVwP+NWXWwyIhnX5HjrJSG9ui8FvVbqaBQtvwsDwIKP9+hG30480OicDrxr01eEBZh1ymRBc9CLw==}
+  decap-cms-widget-relation@3.9.1:
+    resolution: {integrity: sha512-lJHXpGIYMiSGbouv/YiRLJz3z3dxERdB3uILhQMf9odIgq2MMj2Zq43z2VNXVSW3w1nV0fB4/+Jj9bZIv7+vmg==}
     peerDependencies:
       '@emotion/react': ^11.11.1
       '@emotion/styled': ^11.11.0
-      decap-cms-lib-widgets: 3.5.0
+      decap-cms-lib-widgets: 3.6.0
       decap-cms-ui-default: 3.11.0
       immutable: ^4.3.9
       lodash: ^4.17.11
@@ -8159,8 +8159,8 @@ packages:
       react: ^18.0.0 || ^19.0.0
       react-immutable-proptypes: ^2.1.0
 
-  decap-cms-widget-richtext@3.9.0:
-    resolution: {integrity: sha512-1yes3WjUbPCuIwPb1s4El9Uz+zM5YA6o2BjekEhbdQwYTX5yU1/mWVYlFKWchPmjLFp6EN4VLTQezyFkrLL3Ug==}
+  decap-cms-widget-richtext@3.9.1:
+    resolution: {integrity: sha512-8Go0EWDJyBMTms16Ca2IkZ5i2qfWygy0h4BpJNlxfDDRXRt6BsE36uGLVy0VHYeWvghwg//ukPtGgrkFIYCDmw==}
     peerDependencies:
       '@emotion/react': ^11.11.1
       '@emotion/styled': ^11.11.0
@@ -8172,11 +8172,11 @@ packages:
       react-dom: ^18.0.0 || ^19.0.0
       react-immutable-proptypes: ^2.1.0
 
-  decap-cms-widget-select@3.6.0:
-    resolution: {integrity: sha512-lMpUf+7N8brPbvheaSVNyvF4N/OECKLQhEVfnrS4HsjJI9wf3L+YHQhjjL0omkrxk1T9IxXiWkqbwXqxwxQm3g==}
+  decap-cms-widget-select@3.6.1:
+    resolution: {integrity: sha512-/xDShZt8ghd56ycsiXn319UhzTAnmyWYdv+jwx5WEdsgqkQiHkIPf/hXnKv7tWHbcScXKNJL1EwKz+ZfqUZumQ==}
     peerDependencies:
       '@emotion/react': ^11.11.1
-      decap-cms-lib-widgets: 3.5.0
+      decap-cms-lib-widgets: 3.6.0
       decap-cms-ui-default: 3.11.0
       immutable: ^4.3.9
       lodash: ^4.17.11
@@ -21478,7 +21478,7 @@ snapshots:
 
   decamelize@1.2.0: {}
 
-  decap-cms-app@3.19.0(@types/hoist-non-react-statics@3.3.7(@types/react@19.2.17))(@types/lodash@4.17.28)(@types/node@26.6.12)(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(common-tags@1.8.2)(graphql@15.11.0)(immer@11.2.14)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(scheduler@0.27.0)(supports-color@11.0.0)(use-sync-external-store@1.7.0(react@19.2.8)):
+  decap-cms-app@3.20.0(@types/hoist-non-react-statics@3.3.7(@types/react@19.2.17))(@types/lodash@4.17.28)(@types/node@26.6.12)(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(common-tags@1.8.2)(graphql@15.11.0)(immer@11.2.14)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(scheduler@0.27.0)(supports-color@11.0.0)(use-sync-external-store@1.7.0(react@19.2.8)):
     dependencies:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
@@ -21487,41 +21487,41 @@ snapshots:
       ajv-keywords: 5.1.0(ajv@8.20.0)
       codemirror: 5.65.21
       dayjs: 1.11.23
-      decap-cms-backend-aws-cognito-github-proxy: 3.9.0(a6c29830213baaad1ee85161acc46259)
-      decap-cms-backend-azure: 3.7.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
-      decap-cms-backend-bitbucket: 3.7.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
-      decap-cms-backend-forgejo: 3.6.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
-      decap-cms-backend-git-gateway: 3.9.0(9e8ca6eb7255da62daae7d682238ed35)
-      decap-cms-backend-gitea: 3.7.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
-      decap-cms-backend-github: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
-      decap-cms-backend-gitlab: 3.9.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(graphql@15.11.0)(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
-      decap-cms-backend-proxy: 3.7.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(prop-types@15.8.1)(react@19.2.8)
-      decap-cms-backend-test: 3.7.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
-      decap-cms-backend-turbo-github: 3.7.0(8058f257c15a32f17f55f21347d620e9)
-      decap-cms-backend-turbo-gitlab: 3.7.0(def99a315daab678639f1b285daf5b0f)
-      decap-cms-core: 3.22.0(719df08346d553cfa274b46614e6f130)
+      decap-cms-backend-aws-cognito-github-proxy: 3.9.1(ad36b48b6eddc2f5d01e4e0107a8ccaa)
+      decap-cms-backend-azure: 3.7.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
+      decap-cms-backend-bitbucket: 3.7.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
+      decap-cms-backend-forgejo: 3.6.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
+      decap-cms-backend-git-gateway: 3.9.1(0e30fb1e473ec63ff2ef8236c053f3eb)
+      decap-cms-backend-gitea: 3.7.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
+      decap-cms-backend-github: 3.11.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
+      decap-cms-backend-gitlab: 3.9.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(graphql@15.11.0)(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
+      decap-cms-backend-proxy: 3.7.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(prop-types@15.8.1)(react@19.2.8)
+      decap-cms-backend-test: 3.7.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
+      decap-cms-backend-turbo-github: 3.7.1(467c1ad3dd9a35f595d5ebbc082e867d)
+      decap-cms-backend-turbo-gitlab: 3.7.1(e7aeea11ac7e22b62b7440eeaca2cb25)
+      decap-cms-core: 3.23.0(682f7627088bf8ec4029bb6f5edf82bc)
       decap-cms-editor-component-image: 3.5.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(react@19.2.8)
-      decap-cms-lib-auth: 3.5.0(immutable@4.3.9)(lodash@4.18.1)
-      decap-cms-lib-turbo: 3.7.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(prop-types@15.8.1)(react@19.2.8)
-      decap-cms-lib-util: 3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
-      decap-cms-lib-widgets: 3.5.0(immutable@4.3.9)(lodash@4.18.1)
-      decap-cms-locales: 3.10.0
-      decap-cms-ui-auth: 3.5.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
+      decap-cms-lib-auth: 3.5.1(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-turbo: 3.7.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(prop-types@15.8.1)(react@19.2.8)
+      decap-cms-lib-util: 3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-widgets: 3.6.0(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-locales: 3.11.0
+      decap-cms-ui-auth: 3.5.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      decap-cms-widget-boolean: 3.4.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8)
+      decap-cms-widget-boolean: 3.5.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8)
       decap-cms-widget-code: 3.9.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(codemirror@5.65.21)(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(supports-color@11.0.0)
       decap-cms-widget-colorstring: 3.5.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(prop-types@15.8.1)(react@19.2.8)
       decap-cms-widget-datetime: 3.8.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(prop-types@15.8.1)(react@19.2.8)
-      decap-cms-widget-file: 3.7.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8)
-      decap-cms-widget-image: 3.6.0(03af5c354e0fcf5af8134824369ffb23)
-      decap-cms-widget-list: 3.8.0(261db2dd12590427e77e8a61324e4235)
+      decap-cms-widget-file: 3.7.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8)
+      decap-cms-widget-image: 3.6.1(9349cb163eabb3c5c5db49798f6af8aa)
+      decap-cms-widget-list: 3.8.1(d2fe4d57e1121cb9819a086c83be6780)
       decap-cms-widget-map: 3.5.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8)
       decap-cms-widget-markdown: 3.15.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8)
       decap-cms-widget-number: 3.6.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(prop-types@15.8.1)(react@19.2.8)
-      decap-cms-widget-object: 3.9.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-widgets@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8)
-      decap-cms-widget-relation: 3.9.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(decap-cms-lib-widgets@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(supports-color@11.0.0)
-      decap-cms-widget-richtext: 3.9.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/lodash@4.17.28)(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immer@11.2.14)(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8)(scheduler@0.27.0)(use-sync-external-store@1.7.0(react@19.2.8))
-      decap-cms-widget-select: 3.6.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(decap-cms-lib-widgets@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8)(supports-color@11.0.0)
+      decap-cms-widget-object: 3.9.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-widgets@3.6.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8)
+      decap-cms-widget-relation: 3.9.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(decap-cms-lib-widgets@3.6.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(supports-color@11.0.0)
+      decap-cms-widget-richtext: 3.9.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/lodash@4.17.28)(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immer@11.2.14)(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8)(scheduler@0.27.0)(use-sync-external-store@1.7.0(react@19.2.8))
+      decap-cms-widget-select: 3.6.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(decap-cms-lib-widgets@3.6.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8)(supports-color@11.0.0)
       decap-cms-widget-string: 3.5.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(prop-types@15.8.1)(react@19.2.8)
       decap-cms-widget-text: 3.5.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(prop-types@15.8.1)(react@19.2.8)
       decap-cms-widget-uuid: 3.3.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(prop-types@15.8.1)(react@19.2.8)
@@ -21546,7 +21546,7 @@ snapshots:
       - supports-color
       - use-sync-external-store
 
-  decap-cms-backend-aws-cognito-github-proxy@3.9.0(a6c29830213baaad1ee85161acc46259):
+  decap-cms-backend-aws-cognito-github-proxy@3.9.1(ad36b48b6eddc2f5d01e4e0107a8ccaa):
     dependencies:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
@@ -21555,10 +21555,10 @@ snapshots:
       apollo-link-context: 1.0.20(graphql@15.11.0)
       apollo-link-http: 1.5.17(graphql@15.11.0)
       common-tags: 1.8.2
-      decap-cms-backend-github: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
-      decap-cms-lib-auth: 3.5.0(immutable@4.3.9)(lodash@4.18.1)
-      decap-cms-lib-util: 3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
-      decap-cms-ui-auth: 3.5.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
+      decap-cms-backend-github: 3.11.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
+      decap-cms-lib-auth: 3.5.1(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-util: 3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-ui-auth: 3.5.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       graphql: 15.11.0
       graphql-tag: 2.13.0(graphql@15.11.0)
@@ -21568,12 +21568,12 @@ snapshots:
       react: 19.2.8
       semaphore: 1.1.0
 
-  decap-cms-backend-azure@3.7.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8):
+  decap-cms-backend-azure@3.7.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8):
     dependencies:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
-      decap-cms-lib-auth: 3.5.0(immutable@4.3.9)(lodash@4.18.1)
-      decap-cms-lib-util: 3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-auth: 3.5.1(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-util: 3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       immutable: 4.3.9
       js-base64: 3.9.10
@@ -21583,13 +21583,13 @@ snapshots:
       react: 19.2.8
       semaphore: 1.1.0
 
-  decap-cms-backend-bitbucket@3.7.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8):
+  decap-cms-backend-bitbucket@3.7.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8):
     dependencies:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       common-tags: 1.8.2
-      decap-cms-lib-auth: 3.5.0(immutable@4.3.9)(lodash@4.18.1)
-      decap-cms-lib-util: 3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-auth: 3.5.1(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-util: 3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       immutable: 4.3.9
       js-base64: 3.9.10
@@ -21601,13 +21601,13 @@ snapshots:
       semaphore: 1.1.0
       what-the-diff: 0.6.0
 
-  decap-cms-backend-forgejo@3.6.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8):
+  decap-cms-backend-forgejo@3.6.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8):
     dependencies:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       common-tags: 1.8.2
-      decap-cms-lib-auth: 3.5.0(immutable@4.3.9)(lodash@4.18.1)
-      decap-cms-lib-util: 3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-auth: 3.5.1(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-util: 3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       immutable: 4.3.9
       js-base64: 3.9.10
@@ -21616,15 +21616,15 @@ snapshots:
       react: 19.2.8
       semaphore: 1.1.0
 
-  decap-cms-backend-git-gateway@3.9.0(9e8ca6eb7255da62daae7d682238ed35):
+  decap-cms-backend-git-gateway@3.9.1(0e30fb1e473ec63ff2ef8236c053f3eb):
     dependencies:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
-      decap-cms-backend-bitbucket: 3.7.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
-      decap-cms-backend-github: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
-      decap-cms-backend-gitlab: 3.9.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(graphql@15.11.0)(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
-      decap-cms-lib-auth: 3.5.0(immutable@4.3.9)(lodash@4.18.1)
-      decap-cms-lib-util: 3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-backend-bitbucket: 3.7.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
+      decap-cms-backend-github: 3.11.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
+      decap-cms-backend-gitlab: 3.9.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(graphql@15.11.0)(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
+      decap-cms-lib-auth: 3.5.1(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-util: 3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       gotrue-js: 0.9.29
       ini: 2.0.0
@@ -21634,15 +21634,15 @@ snapshots:
       prop-types: 15.8.1
       react: 19.2.8
     optionalDependencies:
-      decap-cms-ui-auth: 3.5.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
+      decap-cms-ui-auth: 3.5.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
 
-  decap-cms-backend-gitea@3.7.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8):
+  decap-cms-backend-gitea@3.7.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8):
     dependencies:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       common-tags: 1.8.2
-      decap-cms-lib-auth: 3.5.0(immutable@4.3.9)(lodash@4.18.1)
-      decap-cms-lib-util: 3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-auth: 3.5.1(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-util: 3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       immutable: 4.3.9
       js-base64: 3.9.10
@@ -21651,7 +21651,7 @@ snapshots:
       react: 19.2.8
       semaphore: 1.1.0
 
-  decap-cms-backend-github@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8):
+  decap-cms-backend-github@3.11.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8):
     dependencies:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
@@ -21660,8 +21660,8 @@ snapshots:
       apollo-link-context: 1.0.20(graphql@15.11.0)
       apollo-link-http: 1.5.17(graphql@15.11.0)
       common-tags: 1.8.2
-      decap-cms-lib-auth: 3.5.0(immutable@4.3.9)(lodash@4.18.1)
-      decap-cms-lib-util: 3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-auth: 3.5.1(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-util: 3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       graphql: 15.11.0
       graphql-tag: 2.13.0(graphql@15.11.0)
@@ -21672,7 +21672,7 @@ snapshots:
       react: 19.2.8
       semaphore: 1.1.0
 
-  decap-cms-backend-gitlab@3.9.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(graphql@15.11.0)(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8):
+  decap-cms-backend-gitlab@3.9.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(graphql@15.11.0)(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8):
     dependencies:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
@@ -21681,8 +21681,8 @@ snapshots:
       apollo-link-context: 1.0.20(graphql@15.11.0)
       apollo-link-http: 1.5.17(graphql@15.11.0)
       common-tags: 1.8.2
-      decap-cms-lib-auth: 3.5.0(immutable@4.3.9)(lodash@4.18.1)
-      decap-cms-lib-util: 3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-auth: 3.5.1(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-util: 3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       graphql-tag: 2.13.0(graphql@15.11.0)
       immutable: 4.3.9
@@ -21695,34 +21695,34 @@ snapshots:
     transitivePeerDependencies:
       - graphql
 
-  decap-cms-backend-proxy@3.7.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(prop-types@15.8.1)(react@19.2.8):
+  decap-cms-backend-proxy@3.7.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(prop-types@15.8.1)(react@19.2.8):
     dependencies:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
-      decap-cms-lib-util: 3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-util: 3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       prop-types: 15.8.1
       react: 19.2.8
 
-  decap-cms-backend-test@3.7.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8):
+  decap-cms-backend-test@3.7.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8):
     dependencies:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
-      decap-cms-lib-util: 3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-util: 3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       lodash: 4.18.1
       path-browserify: 1.0.1
       prop-types: 15.8.1
       react: 19.2.8
 
-  decap-cms-backend-turbo-github@3.7.0(8058f257c15a32f17f55f21347d620e9):
+  decap-cms-backend-turbo-github@3.7.1(467c1ad3dd9a35f595d5ebbc082e867d):
     dependencies:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       common-tags: 1.8.2
-      decap-cms-backend-github: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
-      decap-cms-lib-turbo: 3.7.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(prop-types@15.8.1)(react@19.2.8)
-      decap-cms-lib-util: 3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-backend-github: 3.11.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
+      decap-cms-lib-turbo: 3.7.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(prop-types@15.8.1)(react@19.2.8)
+      decap-cms-lib-util: 3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       js-base64: 3.9.10
       lodash: 4.18.1
@@ -21730,14 +21730,14 @@ snapshots:
       react: 19.2.8
       semaphore: 1.1.0
 
-  decap-cms-backend-turbo-gitlab@3.7.0(def99a315daab678639f1b285daf5b0f):
+  decap-cms-backend-turbo-gitlab@3.7.1(e7aeea11ac7e22b62b7440eeaca2cb25):
     dependencies:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       common-tags: 1.8.2
-      decap-cms-backend-gitlab: 3.9.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(graphql@15.11.0)(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
-      decap-cms-lib-turbo: 3.7.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(prop-types@15.8.1)(react@19.2.8)
-      decap-cms-lib-util: 3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-backend-gitlab: 3.9.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(graphql@15.11.0)(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8)
+      decap-cms-lib-turbo: 3.7.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(prop-types@15.8.1)(react@19.2.8)
+      decap-cms-lib-util: 3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       js-base64: 3.9.10
       lodash: 4.18.1
@@ -21745,7 +21745,7 @@ snapshots:
       react: 19.2.8
       semaphore: 1.1.0
 
-  decap-cms-core@3.22.0(719df08346d553cfa274b46614e6f130):
+  decap-cms-core@3.23.0(682f7627088bf8ec4029bb6f5edf82bc):
     dependencies:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
@@ -21761,9 +21761,9 @@ snapshots:
       copy-text-to-clipboard: 3.2.2
       dayjs: 1.11.23
       decap-cms-editor-component-image: 3.5.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(react@19.2.8)
-      decap-cms-lib-auth: 3.5.0(immutable@4.3.9)(lodash@4.18.1)
-      decap-cms-lib-util: 3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
-      decap-cms-lib-widgets: 3.5.0(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-auth: 3.5.1(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-util: 3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-widgets: 3.6.0(immutable@4.3.9)(lodash@4.18.1)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       deepmerge: 4.3.1
       diacritics: 1.3.0
@@ -21820,21 +21820,21 @@ snapshots:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       react: 19.2.8
 
-  decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1):
+  decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1):
     dependencies:
       immutable: 4.3.9
       lodash: 4.18.1
 
-  decap-cms-lib-turbo@3.7.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(prop-types@15.8.1)(react@19.2.8):
+  decap-cms-lib-turbo@3.7.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(prop-types@15.8.1)(react@19.2.8):
     dependencies:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
-      decap-cms-lib-util: 3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-util: 3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       prop-types: 15.8.1
       react: 19.2.8
 
-  decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1):
+  decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1):
     dependencies:
       common-tags: 1.8.2
       immutable: 4.3.9
@@ -21843,20 +21843,20 @@ snapshots:
       lodash: 4.18.1
       semaphore: 1.1.0
 
-  decap-cms-lib-widgets@3.5.0(immutable@4.3.9)(lodash@4.18.1):
+  decap-cms-lib-widgets@3.6.0(immutable@4.3.9)(lodash@4.18.1):
     dependencies:
       dayjs: 1.11.23
       immutable: 4.3.9
       lodash: 4.18.1
       path-browserify: 1.0.1
 
-  decap-cms-locales@3.10.0: {}
+  decap-cms-locales@3.11.0: {}
 
-  decap-cms-ui-auth@3.5.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8):
+  decap-cms-ui-auth@3.5.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-auth@3.5.1(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(lodash@4.18.1)(prop-types@15.8.1)(react@19.2.8):
     dependencies:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
-      decap-cms-lib-auth: 3.5.0(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-auth: 3.5.1(immutable@4.3.9)(lodash@4.18.1)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       jwt-decode: 3.1.2
       lodash: 4.18.1
@@ -21877,7 +21877,7 @@ snapshots:
     transitivePeerDependencies:
       - react-dom
 
-  decap-cms-widget-boolean@3.4.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8):
+  decap-cms-widget-boolean@3.5.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8):
     dependencies:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -21924,7 +21924,7 @@ snapshots:
       prop-types: 15.8.1
       react: 19.2.8
 
-  decap-cms-widget-file@3.7.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8):
+  decap-cms-widget-file@3.7.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8):
     dependencies:
       '@dnd-kit/core': 6.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@dnd-kit/modifiers': 6.0.1(@dnd-kit/core@6.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)
@@ -21934,7 +21934,7 @@ snapshots:
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       array-move: 4.0.0
       common-tags: 1.8.2
-      decap-cms-lib-util: 3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-util: 3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       immutable: 4.3.9
       lodash: 4.18.1
@@ -21944,17 +21944,17 @@ snapshots:
     transitivePeerDependencies:
       - react-dom
 
-  decap-cms-widget-image@3.6.0(03af5c354e0fcf5af8134824369ffb23):
+  decap-cms-widget-image@3.6.1(9349cb163eabb3c5c5db49798f6af8aa):
     dependencies:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      decap-cms-widget-file: 3.7.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.0(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8)
+      decap-cms-widget-file: 3.7.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-util@3.10.1(common-tags@1.8.2)(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8)
       immutable: 4.3.9
       prop-types: 15.8.1
       react: 19.2.8
 
-  decap-cms-widget-list@3.8.0(261db2dd12590427e77e8a61324e4235):
+  decap-cms-widget-list@3.8.1(d2fe4d57e1121cb9819a086c83be6780):
     dependencies:
       '@dnd-kit/core': 6.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@dnd-kit/modifiers': 6.0.1(@dnd-kit/core@6.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)
@@ -21962,9 +21962,9 @@ snapshots:
       '@dnd-kit/utilities': 3.2.2(react@19.2.8)
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
-      decap-cms-lib-widgets: 3.5.0(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-widgets: 3.6.0(immutable@4.3.9)(lodash@4.18.1)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      decap-cms-widget-object: 3.9.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-widgets@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8)
+      decap-cms-widget-object: 3.9.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-widgets@3.6.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8)
       immutable: 4.3.9
       lodash: 4.18.1
       prop-types: 15.8.1
@@ -22029,11 +22029,11 @@ snapshots:
       react: 19.2.8
       react-immutable-proptypes: 2.2.0(immutable@4.3.9)
 
-  decap-cms-widget-object@3.9.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-widgets@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8):
+  decap-cms-widget-object@3.9.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(decap-cms-lib-widgets@3.6.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8):
     dependencies:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
-      decap-cms-lib-widgets: 3.5.0(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-widgets: 3.6.0(immutable@4.3.9)(lodash@4.18.1)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       immutable: 4.3.9
       lodash: 4.18.1
@@ -22041,7 +22041,7 @@ snapshots:
       react: 19.2.8
       react-immutable-proptypes: 2.2.0(immutable@4.3.9)
 
-  decap-cms-widget-relation@3.9.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(decap-cms-lib-widgets@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(supports-color@11.0.0):
+  decap-cms-widget-relation@3.9.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(decap-cms-lib-widgets@3.6.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(supports-color@11.0.0):
     dependencies:
       '@dnd-kit/core': 6.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@dnd-kit/modifiers': 6.0.1(@dnd-kit/core@6.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)
@@ -22049,7 +22049,7 @@ snapshots:
       '@dnd-kit/utilities': 3.2.2(react@19.2.8)
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
-      decap-cms-lib-widgets: 3.5.0(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-widgets: 3.6.0(immutable@4.3.9)(lodash@4.18.1)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       immutable: 4.3.9
       lodash: 4.18.1
@@ -22063,7 +22063,7 @@ snapshots:
       - react-dom
       - supports-color
 
-  decap-cms-widget-richtext@3.9.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/lodash@4.17.28)(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immer@11.2.14)(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8)(scheduler@0.27.0)(use-sync-external-store@1.7.0(react@19.2.8)):
+  decap-cms-widget-richtext@3.9.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/lodash@4.17.28)(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immer@11.2.14)(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8)(scheduler@0.27.0)(use-sync-external-store@1.7.0(react@19.2.8)):
     dependencies:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
@@ -22101,10 +22101,10 @@ snapshots:
       - scheduler
       - use-sync-external-store
 
-  decap-cms-widget-select@3.6.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(decap-cms-lib-widgets@3.5.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8)(supports-color@11.0.0):
+  decap-cms-widget-select@3.6.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(decap-cms-lib-widgets@3.6.0(immutable@4.3.9)(lodash@4.18.1))(decap-cms-ui-default@3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react-immutable-proptypes@2.2.0(immutable@4.3.9))(react@19.2.8)(supports-color@11.0.0):
     dependencies:
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0)
-      decap-cms-lib-widgets: 3.5.0(immutable@4.3.9)(lodash@4.18.1)
+      decap-cms-lib-widgets: 3.6.0(immutable@4.3.9)(lodash@4.18.1)
       decap-cms-ui-default: 3.11.0(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(@types/react@19.2.17)(react@19.2.8)(supports-color@11.0.0))(immutable@4.3.9)(lodash@4.18.1)(prop-types@15.8.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       immutable: 4.3.9
       lodash: 4.18.1
