@@ -12,7 +12,7 @@ const LearnGetEinPreview = (props: PreviewProps): ReactElement => {
   return (
     <ConfigContext.Provider value={{ config, setOverrides: setConfig }}>
       <div className="cms" ref={ref} style={{ margin: 40, pointerEvents: "none" }}>
-        <GetEin heading={config.learnPages.steps[3].name} />
+        <GetEin heading={config.dualTrackRoadmap.learnPages.steps[3].name} />
       </div>
     </ConfigContext.Provider>
   );

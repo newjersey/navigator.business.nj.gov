@@ -1,19 +1,21 @@
-import { getMergedConfig } from "@businessnjgovnavigator/shared";
+import { getMergedConfig } from "@businessnjgovnavigator/shared/index";
 import { screen } from "@testing-library/react";
-import { LearnMiniRoadmap } from "@/components/roadmap/LearnMiniRoadmap";
+import { DualTrackMiniRoadmap } from "@/components/roadmap/DualTrackMiniRoadmap";
 import { renderWithUserData } from "@/test/render/renderWithUserData";
 
 const Config = getMergedConfig();
 
-describe("LearnMiniRoadmap", () => {
+describe("DualTrackMiniRoadmap", () => {
   it("renders the CMS heading and steps", () => {
-    renderWithUserData(<LearnMiniRoadmap activeTaskId={Config.learnPages.steps[1].id} />);
+    renderWithUserData(
+      <DualTrackMiniRoadmap activeTaskId={Config.dualTrackRoadmap.learnPages.steps[1].id} />,
+    );
 
     expect(
-      screen.getByRole("heading", { level: 3, name: Config.learnPages.stepsHeader }),
+      screen.getByRole("heading", { level: 3, name: Config.dualTrackRoadmap.stepsHeader }),
     ).toBeInTheDocument();
 
-    for (const [index, step] of Config.learnPages.steps.entries()) {
+    for (const [index, step] of Config.dualTrackRoadmap.learnPages.steps.entries()) {
       expect(screen.getByRole("link", { name: `Step ${index + 1} ${step.name}` })).toHaveAttribute(
         "href",
         `/learn/${step.id}`,
@@ -22,10 +24,10 @@ describe("LearnMiniRoadmap", () => {
   });
 
   it("marks the active CMS step", () => {
-    const activeStep = Config.learnPages.steps[1];
-    const inactiveStep = Config.learnPages.steps[0];
+    const activeStep = Config.dualTrackRoadmap.learnPages.steps[1];
+    const inactiveStep = Config.dualTrackRoadmap.learnPages.steps[0];
 
-    renderWithUserData(<LearnMiniRoadmap activeTaskId={activeStep.id} />);
+    renderWithUserData(<DualTrackMiniRoadmap activeTaskId={activeStep.id} />);
 
     expect(screen.getByTestId(`mini-roadmap-task-${activeStep.id}`)).toHaveClass(
       "learn-mini-roadmap-task--active",

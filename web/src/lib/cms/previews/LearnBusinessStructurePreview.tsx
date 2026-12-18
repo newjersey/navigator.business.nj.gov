@@ -12,7 +12,7 @@ const LearnBusinessStructurePreview = (props: PreviewProps): ReactElement => {
   return (
     <ConfigContext.Provider value={{ config, setOverrides: setConfig }}>
       <div className="cms" ref={ref} style={{ margin: 40, pointerEvents: "none" }}>
-        <BusinessStructure heading={config.learnPages.steps[0].name} />
+        <BusinessStructure heading={config.dualTrackRoadmap.learnPages.steps[0].name} />
       </div>
     </ConfigContext.Provider>
   );

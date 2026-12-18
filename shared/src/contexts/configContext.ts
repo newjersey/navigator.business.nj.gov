@@ -29,6 +29,7 @@ import DashboardModals from "../../../content/src/fieldConfig/dashboard-modals.j
 import DashboardSnackbars from "../../../content/src/fieldConfig/dashboard-snackbars.json";
 import DashboardTabs from "../../../content/src/fieldConfig/dashboard-tabs.json";
 import DeferredLocation from "../../../content/src/fieldConfig/deferred-location.json";
+import DualTrackRoadmap from "../../../content/src/fieldConfig/dual-track-roadmap.json";
 import Ein from "../../../content/src/fieldConfig/ein.json";
 import ElevatorRegistration from "../../../content/src/fieldConfig/elevator-registration.json";
 import EmployerRates from "../../../content/src/fieldConfig/employer-rates.json";
@@ -51,7 +52,6 @@ import learnPageFormBusiness from "../../../content/src/fieldConfig/learn-page-f
 import learnPageGetEin from "../../../content/src/fieldConfig/learn-page-get-ein.json";
 import learnPageOpenAccount from "../../../content/src/fieldConfig/learn-page-open-account.json";
 import learnPageRegisterTaxes from "../../../content/src/fieldConfig/learn-page-register-taxes.json";
-import LearnPages from "../../../content/src/fieldConfig/learn-pages.json";
 import LegalMessageDefaults from "../../../content/src/fieldConfig/legal-message-defaults.json";
 import LicenseSearchTask from "../../../content/src/fieldConfig/license-search-task.json";
 import LockedTasksPrompt from "../../../content/src/fieldConfig/locked-tasks-prompt.json";
@@ -163,7 +163,7 @@ const merged = JSON.parse(
       CheckAccountEmailPage,
       LicenseSearchTask,
       LandingPage,
-      LearnPages,
+      DualTrackRoadmap,
       learnPageBusinessStructure,
       learnPageFindNaics,
       learnPageFormBusiness,
@@ -258,7 +258,7 @@ export type ConfigType = typeof LegalMessageDefaults &
   typeof EnvironmentQuestionnaire &
   typeof LicenseSearchTask &
   typeof LandingPage &
-  typeof LearnPages &
+  typeof DualTrackRoadmap &
   typeof learnPageBusinessStructure &
   typeof learnPageFindNaics &
   typeof learnPageFormBusiness &
@@ -353,7 +353,7 @@ export const getMergedConfig = (): ConfigType => {
     CheckAccountEmailPage,
     LicenseSearchTask,
     LandingPage,
-    LearnPages,
+    DualTrackRoadmap,
     learnPageBusinessStructure,
     learnPageFindNaics,
     learnPageFormBusiness,

@@ -5,7 +5,7 @@ interface Props {
   active: boolean;
 }
 
-export const LearnStepIndicator = (props: Props): ReactElement => {
+export const DualTrackRoadmapStepIndicator = (props: Props): ReactElement => {
   return (
     <div
       className={`learn-step-indicator ${props.active ? "learn-step-indicator--active" : ""}`}

@@ -4,8 +4,9 @@ import {
   SidebarPageLayout,
   type SidebarPageLayoutProps,
 } from "@/components/njwds-layout/SidebarPageLayout";
-import { LearnMiniRoadmap } from "@/components/roadmap/LearnMiniRoadmap";
+import { DualTrackMiniRoadmap } from "@/components/roadmap/DualTrackMiniRoadmap";
 import { useConfig } from "@/lib/data-hooks/useConfig";
+import { useUserData } from "@/lib/data-hooks/useUserData";
 import { templateEval } from "@/lib/utils/helpers";
 
 interface Props extends Omit<SidebarPageLayoutProps, "navChildren"> {
@@ -13,12 +14,19 @@ interface Props extends Omit<SidebarPageLayoutProps, "navChildren"> {
   hideMiniRoadmap?: boolean;
 }
 
-export const LearnTaskSidebarPageLayout = ({ children, taskId, ...props }: Props): ReactElement => {
+export const DualTrackRoadmapSidebarPageLayout = ({
+  children,
+  taskId,
+  ...props
+}: Props): ReactElement => {
   const { Config } = useConfig();
-  const activeStepIndex = Config.learnPages.steps.findIndex((step) => step.id === taskId);
-  const stepCounterText = templateEval(Config.learnPages.stepCounterText, {
+  const { userData } = useUserData();
+  const isUserLoggedIn = !!userData?.user.myNJUserKey;
+  const steps = isUserLoggedIn ? [] : Config.dualTrackRoadmap.learnPages.steps;
+  const activeStepIndex = steps.findIndex((step) => step.id === taskId);
+  const stepCounterText = templateEval(Config.dualTrackRoadmap.stepCounterText, {
     currentStep: String(activeStepIndex + 1),
-    totalSteps: String(Config.learnPages.steps.length),
+    totalSteps: String(steps.length),
   });
 
   return (
@@ -29,7 +37,7 @@ export const LearnTaskSidebarPageLayout = ({ children, taskId, ...props }: Props
             <span>
               <span className="display-block font-body-2xs text-bold">{stepCounterText}</span>
               <span className="display-block text-bold learn-mobile-roadmap__title">
-                {Config.learnPages.steps[activeStepIndex].name}
+                {steps[activeStepIndex].name}
               </span>
             </span>
             <Icon
@@ -37,13 +45,16 @@ export const LearnTaskSidebarPageLayout = ({ children, taskId, ...props }: Props
               iconName="expand_more"
             />
           </summary>
-          <nav aria-label={Config.learnPages.stepsHeader} className="learn-mobile-roadmap__nav">
-            <LearnMiniRoadmap activeTaskId={taskId} hideHeader />
+          <nav
+            aria-label={Config.dualTrackRoadmap.stepsHeader}
+            className="learn-mobile-roadmap__nav"
+          >
+            <DualTrackMiniRoadmap activeTaskId={taskId} hideHeader />
           </nav>
         </details>
       )}
       <SidebarPageLayout
-        navChildren={props.hideMiniRoadmap ? null : <LearnMiniRoadmap activeTaskId={taskId} />}
+        navChildren={props.hideMiniRoadmap ? null : <DualTrackMiniRoadmap activeTaskId={taskId} />}
         belowBoxComponent={props.belowBoxComponent}
         outlineBox={false}
         showBackButton={false}
