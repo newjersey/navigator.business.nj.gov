@@ -566,7 +566,7 @@ importers:
         version: 2.8.19
       '@types/cypress-dotenv':
         specifier: 3.0.0
-        version: 3.0.0(dotenv@17.4.2)
+        version: 3.0.0(dotenv@18.0.10)
       '@types/express':
         specifier: 5.0.6
         version: 5.0.6
@@ -653,7 +653,7 @@ importers:
         version: 16.6.0
       cypress-dotenv:
         specifier: 3.0.1
-        version: 3.0.1(cypress@16.6.0)(dotenv@17.4.2)(supports-color@11.0.0)
+        version: 3.0.1(cypress@16.6.0)(dotenv@18.0.10)(supports-color@11.0.0)
       cypress-wait-until:
         specifier: 3.0.2
         version: 3.0.2
@@ -661,8 +661,8 @@ importers:
         specifier: 17.4.3
         version: 17.4.3
       dotenv:
-        specifier: 17.4.2
-        version: 17.4.2
+        specifier: 18.0.10
+        version: 18.0.10
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
@@ -914,8 +914,8 @@ importers:
         specifier: 17.4.3
         version: 17.4.3
       dotenv:
-        specifier: 17.4.2
-        version: 17.4.2
+        specifier: 18.0.10
+        version: 18.0.10
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
@@ -1469,7 +1469,7 @@ importers:
         version: 14.6.15(@testing-library/dom@10.4.2)
       '@types/cypress-dotenv':
         specifier: 3.0.0
-        version: 3.0.0(dotenv@17.4.2)
+        version: 3.0.0(dotenv@18.0.10)
       '@types/hast':
         specifier: 3.0.5
         version: 3.0.5
@@ -1523,7 +1523,7 @@ importers:
         version: 16.6.0
       cypress-dotenv:
         specifier: 3.0.1
-        version: 3.0.1(cypress@16.6.0)(dotenv@17.4.2)(supports-color@11.0.0)
+        version: 3.0.1(cypress@16.6.0)(dotenv@18.0.10)(supports-color@11.0.0)
       cypress-wait-until:
         specifier: 3.0.2
         version: 3.0.2
@@ -1531,8 +1531,8 @@ importers:
         specifier: 17.4.3
         version: 17.4.3
       dotenv:
-        specifier: 17.4.2
-        version: 17.4.2
+        specifier: 18.0.10
+        version: 18.0.10
       identity-obj-proxy:
         specifier: 3.0.0
         version: 3.0.0
@@ -8435,9 +8435,10 @@ packages:
     resolution: {integrity: sha512-/Tezlx6xpDqR6zKg1V4vLCeQtHWiELhWoBz5A/E0+A1lXN9iIkNbbfc4THSymS0LQUo8F1PMiIwVG8ai/HrnSA==}
     engines: {node: '>= 8.3.0'}
 
-  dotenv@17.4.2:
-    resolution: {integrity: sha512-nI4U3TottKAcAD9LLud4Cb7b2QztQMUEfHbvhTH09bqXTxnSie8WnjPALV/WMCrJZ6UV/qHJ6L03OqO3LcdYZw==}
+  dotenv@18.0.10:
+    resolution: {integrity: sha512-89FAA1xchzK2mxVWdr5F/0rldwiueXs6zJM86rO66EzekR1iBdiXRthyG+m5GvkJaFH3C2LESzamTkgndmLT2A==}
     engines: {node: '>=12'}
+    hasBin: true
 
   dunder-proto@1.0.1:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
@@ -19136,10 +19137,10 @@ snapshots:
     dependencies:
       '@types/node': 26.6.12
 
-  '@types/cypress-dotenv@3.0.0(dotenv@17.4.2)':
+  '@types/cypress-dotenv@3.0.0(dotenv@18.0.10)':
     dependencies:
       '@types/node': 26.6.12
-      dotenv: 17.4.2
+      dotenv: 18.0.10
 
   '@types/debug@4.1.13':
     dependencies:
@@ -21142,11 +21143,11 @@ snapshots:
       axe-core: 4.14.1
       cypress: 16.6.0
 
-  cypress-dotenv@3.0.1(cypress@16.6.0)(dotenv@17.4.2)(supports-color@11.0.0):
+  cypress-dotenv@3.0.1(cypress@16.6.0)(dotenv@18.0.10)(supports-color@11.0.0):
     dependencies:
       camelcase: 6.3.0
       cypress: 16.6.0
-      dotenv: 17.4.2
+      dotenv: 18.0.10
       dotenv-parse-variables: 2.0.0(supports-color@11.0.0)
       lodash.clonedeep: 4.5.0
     transitivePeerDependencies:
@@ -22146,7 +22147,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  dotenv@17.4.2: {}
+  dotenv@18.0.10: {}
 
   dunder-proto@1.0.1:
     dependencies:
