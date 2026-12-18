@@ -116,6 +116,30 @@ describe("IamStack", () => {
     }).not.toThrow();
   });
 
+  test("inline policy: invoke the employerRates Lambda for the same stage only", () => {
+    expect(() => {
+      template.hasResourceProperties("AWS::IAM::Policy", {
+        PolicyDocument: {
+          Statement: Match.arrayWith([
+            Match.objectLike({
+              Action: "lambda:InvokeFunction",
+              Effect: "Allow",
+              Resource: {
+                "Fn::Join": [
+                  "",
+                  Match.arrayWith([
+                    Match.stringLikeRegexp(`:function:${API_SERVICE_NAME}-local-employerRates$`),
+                  ]),
+                ],
+              },
+              Sid: "InvokeEmployerRatesLambda",
+            }),
+          ]),
+        },
+      });
+    }).not.toThrow();
+  });
+
   test("inline policy: S3 write access to documents bucket", () => {
     expect(() => {
       template.hasResourceProperties("AWS::IAM::Policy", {
