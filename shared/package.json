@@ -37,7 +37,7 @@
     "@types/node": "26.6.12",
     "@types/react": "19.2.17",
     "@types/seedrandom": "3.0.8",
-    "@typescript/native": "npm:typescript@7.0.2",
+    "@typescript/native": "npm:typescript@7.1.2",
     "cspell": "9.8.0",
     "jest": "30.5.2",
     "jest-junit": "17.0.0",
