@@ -13,7 +13,7 @@ import {
 } from "@businessnjgovnavigator/shared";
 import { getMergedConfig } from "@businessnjgovnavigator/shared/contexts";
 import { createTheme, ThemeProvider } from "@mui/material";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { TaskProgressCheckbox } from "@/components/TaskProgressCheckbox";
 import { MunicipalitiesContext } from "@/contexts/municipalitiesContext";
 import { ROUTES } from "@/lib/domain-logic/routes";
@@ -70,6 +70,18 @@ describe("<TaskProgressCheckbox />", () => {
     };
     renderTaskCheckbox(taskId, generateBusiness({ taskProgress }));
     expect(screen.getByText(Config.taskProgress.TO_DO)).toBeInTheDocument();
+  });
+
+  it("shows no icon in the checkbox while the task is To Do", () => {
+    renderTaskCheckbox("123", generateBusiness({ taskProgress: { "123": "TO_DO" } }));
+    const checkbox = screen.getByTestId("change-task-progress-checkbox");
+    expect(within(checkbox).queryByRole("img", { hidden: true })).not.toBeInTheDocument();
+  });
+
+  it("shows a check icon in the checkbox when the task is Completed", () => {
+    renderTaskCheckbox("123", generateBusiness({ taskProgress: { "123": "COMPLETED" } }));
+    const checkbox = screen.getByTestId("change-task-progress-checkbox");
+    expect(within(checkbox).getByRole("img", { hidden: true }).innerHTML).toContain("#check");
   });
 
   it("updates task status when progress checkbox is clicked", async () => {

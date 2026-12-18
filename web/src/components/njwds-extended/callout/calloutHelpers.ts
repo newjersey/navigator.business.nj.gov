@@ -1,3 +1,5 @@
+import type { IconName } from "@/components/njwds/iconNames";
+
 export type CalloutTypes = "informational" | "conditional" | "warning" | "quickReference";
 
 export interface CalloutStyling {
@@ -54,7 +56,7 @@ export interface IconProps {
 }
 
 export interface IconTextProps {
-  iconName: string;
+  iconName: IconName;
   text: string;
   type: IconType;
   label: string;
@@ -63,7 +65,7 @@ export interface IconTextProps {
 
 interface IconItem {
   propName: keyof IconProps;
-  iconName: string;
+  iconName: IconName;
   type: IconType;
   ariaLabelKey: string;
 }
