@@ -760,8 +760,8 @@ importers:
         specifier: 5.113.0
         version: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(uglify-js@3.19.3)
       wiremock:
-        specifier: 3.13.2
-        version: 3.13.2
+        specifier: 3.13.3
+        version: 3.13.3
 
   api:
     dependencies:
@@ -953,8 +953,8 @@ importers:
         specifier: 5.113.0
         version: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(uglify-js@3.19.3)
       wiremock:
-        specifier: 3.13.2
-        version: 3.13.2
+        specifier: 3.13.3
+        version: 3.13.3
 
   api/cdk:
     dependencies:
@@ -14024,8 +14024,8 @@ packages:
     resolution: {integrity: sha512-LZNJgPzfKR+/J3cHkxcpHKpKKvGfDZVPS4hfJCc4cCG0CgYzvlD6yE/S3CIL/Yt91ak327YCpiF/0MyeZHEHKA==}
     engines: {node: '>= 12.0.0'}
 
-  wiremock@3.13.2:
-    resolution: {integrity: sha512-YkqP6qQhVS45/SjG1sz5rQXQp19NCWkEKygb2OJ5zGKsS5DYZTLYodkH6x5IFG43QtVyeSv1C5oes4Whg31flg==}
+  wiremock@3.13.3:
+    resolution: {integrity: sha512-DnbzXatz2a9k6Neryas7K0SsDMkBEdB7Woz3sDlPUzWN6L4oNvvGsHQ8kiXj5BR+5z2geu326e57ZV5Z3F+Z/Q==}
     hasBin: true
 
   wordwrap@1.0.0:
@@ -28727,7 +28727,7 @@ snapshots:
       triple-beam: 1.4.1
       winston-transport: 4.9.0
 
-  wiremock@3.13.2:
+  wiremock@3.13.3:
     dependencies:
       npm-java-runner: 2.0.0
 
