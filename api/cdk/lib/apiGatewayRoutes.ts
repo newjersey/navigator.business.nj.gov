@@ -30,12 +30,13 @@ const addRootRoutes = ({
   authorizer,
   integrationOptions,
 }: RouteDependencies): void => {
-  attachLambdaToResource(api.root, lambda, undefined, integrationOptions);
-  attachLambdaToResource(api.root.addResource("{proxy+}"), lambda, authorizer, integrationOptions);
+  const options = { integrationOptions };
+  attachLambdaToResource(api.root, lambda, undefined, options);
+  attachLambdaToResource(api.root.addResource("{proxy+}"), lambda, authorizer, options);
 
   const health = api.root.addResource("health");
-  attachLambdaToResource(health, lambda, undefined, integrationOptions);
-  attachLambdaToResource(health.addResource("{proxy+}"), lambda, undefined, integrationOptions);
+  attachLambdaToResource(health, lambda, undefined, options);
+  attachLambdaToResource(health.addResource("{proxy+}"), lambda, undefined, options);
 };
 
 const addApiRoutes = ({
@@ -45,33 +46,35 @@ const addApiRoutes = ({
   githubLambda,
   integrationOptions,
 }: RouteDependencies): void => {
+  const options = { integrationOptions };
   const root = api.root.addResource("api");
-  attachLambdaToResource(root, lambda, undefined, integrationOptions);
+  attachLambdaToResource(root, lambda, undefined, options);
 
   for (const name of ["external", "guest", "mgmt"]) {
     const route = root.addResource(name);
-    attachLambdaToResource(route, lambda, undefined, integrationOptions);
-    attachLambdaToResource(route.addResource("{proxy+}"), lambda, undefined, integrationOptions);
+    attachLambdaToResource(route, lambda, undefined, options);
+    attachLambdaToResource(route.addResource("{proxy+}"), lambda, undefined, options);
   }
-  attachLambdaToResource(root.addResource("self-reg"), lambda, undefined, integrationOptions);
+  attachLambdaToResource(root.addResource("self-reg"), lambda, undefined, options);
 
   if (process.env.FEATURE_USERDATA_ENDPOINT === "true") {
-    attachLambdaToResource(root.addResource("user-schema"), lambda, undefined, integrationOptions);
+    attachLambdaToResource(root.addResource("user-schema"), lambda, undefined, options);
   }
 
   const users = root.addResource("users");
-  attachLambdaToResource(users, lambda, authorizer, integrationOptions);
-  attachLambdaToResource(users.addResource("emailCheck"), lambda, undefined, integrationOptions);
+  attachLambdaToResource(users, lambda, authorizer, options);
+  attachLambdaToResource(users.addResource("emailCheck"), lambda, undefined, options);
 
   if (githubLambda) {
     const cms = root.addResource("cms");
-    attachLambdaToResource(cms, githubLambda, undefined, integrationOptions);
-    attachLambdaToResource(
-      cms.addResource("{proxy+}"),
-      githubLambda,
-      undefined,
+    attachLambdaToResource(cms, githubLambda, undefined, {
       integrationOptions,
-    );
+      httpMethod: "GET",
+    });
+    attachLambdaToResource(cms.addResource("{proxy+}"), githubLambda, undefined, {
+      integrationOptions,
+      httpMethod: "GET",
+    });
   }
 };
 

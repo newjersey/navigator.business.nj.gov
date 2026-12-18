@@ -64,8 +64,8 @@ export class PrivateApiStack extends Stack {
         stageName: props.stage,
         methodOptions: props.lambdas.githubOauth2?.lambda
           ? {
-              "/api/cms/ANY": CMS_METHOD_THROTTLING,
-              "/api/cms/{proxy+}/ANY": CMS_METHOD_THROTTLING,
+              "/api/cms/GET": CMS_METHOD_THROTTLING,
+              "/api/cms/{proxy+}/GET": CMS_METHOD_THROTTLING,
             }
           : undefined,
       },

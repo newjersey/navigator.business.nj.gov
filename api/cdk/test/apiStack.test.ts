@@ -39,8 +39,6 @@ interface ApiGatewayMethodProperties {
 const PUBLIC_ROUTES = [
   "/",
   "/api",
-  "/api/cms",
-  "/api/cms/{proxy+}",
   "/api/external",
   "/api/external/{proxy+}",
   "/api/guest",
@@ -52,6 +50,8 @@ const PUBLIC_ROUTES = [
   "/health",
   "/health/{proxy+}",
 ];
+
+const CMS_ROUTES = ["/api/cms", "/api/cms/{proxy+}"];
 
 const COGNITO_ROUTES = ["/{proxy+}", "/api/users"];
 
@@ -261,19 +261,41 @@ describe("ApiStack", () => {
     );
   });
 
-  test("throttles CMS Lambda methods without changing application or preflight limits", () => {
+  test("exposes CMS Lambda routes as public GET methods without ANY integrations", () => {
+    const { template } = createPrivateGateway();
+
+    expect(getAuthorizationTypesByRoute(template, "GET")).toEqual({
+      "/api/cms": "NONE",
+      "/api/cms/{proxy+}": "NONE",
+    });
+    const anyRoutes = getAuthorizationTypesByRoute(template, "ANY");
+    for (const route of CMS_ROUTES) {
+      expect(anyRoutes).not.toHaveProperty(route);
+    }
+    const getMethods = Object.values(
+      template.findResources("AWS::ApiGateway::Method", {
+        Properties: { HttpMethod: "GET" },
+      }),
+    );
+    expect(getMethods.map((method) => method.Properties.Integration.Type)).toEqual([
+      "AWS_PROXY",
+      "AWS_PROXY",
+    ]);
+  });
+
+  test("throttles CMS GET methods without changing application or preflight limits", () => {
     const { template } = createPrivateGateway();
     const [stage] = Object.values(template.findResources("AWS::ApiGateway::Stage"));
 
     expect(stage.Properties.MethodSettings).toEqual([
       expect.objectContaining({
-        HttpMethod: "ANY",
+        HttpMethod: "GET",
         ResourcePath: "/~1api~1cms",
         ThrottlingRateLimit: 5,
         ThrottlingBurstLimit: 10,
       }),
       expect.objectContaining({
-        HttpMethod: "ANY",
+        HttpMethod: "GET",
         ResourcePath: "/~1api~1cms~1{proxy+}",
         ThrottlingRateLimit: 5,
         ThrottlingBurstLimit: 10,
@@ -294,6 +316,11 @@ describe("ApiStack", () => {
     const [stage] = Object.values(template.findResources("AWS::ApiGateway::Stage"));
 
     expect(stage.Properties.MethodSettings).toBeUndefined();
+    expect(getAuthorizationTypesByRoute(template, "GET")).toEqual({});
+    const anyRoutes = getAuthorizationTypesByRoute(template, "ANY");
+    for (const route of CMS_ROUTES) {
+      expect(anyRoutes).not.toHaveProperty(route);
+    }
   });
 
   test("requires Cognito authorization on every route not explicitly listed as public", () => {
@@ -318,7 +345,7 @@ describe("ApiStack", () => {
 
     const optionsAuthorizationTypes = getAuthorizationTypesByRoute(template, "OPTIONS");
     expect(Object.keys(optionsAuthorizationTypes).sort()).toEqual(
-      [...PUBLIC_ROUTES, ...COGNITO_ROUTES].sort(),
+      [...PUBLIC_ROUTES, ...CMS_ROUTES, ...COGNITO_ROUTES].sort(),
     );
     expect(new Set(Object.values(optionsAuthorizationTypes))).toEqual(new Set(["NONE"]));
   });
