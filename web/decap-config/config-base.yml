@@ -2,8 +2,8 @@ backend:
   name: github
   repo: newjersey/navigator.business.nj.gov
   branch: content-repo
-  base_url: https://o5snnsoroh.execute-api.us-east-1.amazonaws.com
-  auth_endpoint: /dev/api/cms/auth
+  base_url: https://api.dev.account.business.nj.gov
+  auth_endpoint: /api/cms/auth
   use_graphql: true
   squash_merges: true
   commit_messages:

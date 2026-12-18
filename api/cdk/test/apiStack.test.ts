@@ -124,18 +124,16 @@ const createApiProps = (app: App, stage: string) => {
 
 const createApiStackTemplate = (stage: string): TestApiStackTemplate => {
   const app = new App();
-  const stack = new ApiStack(app, "Public", createApiProps(app, stage));
+  const stack = new ApiStack(app, "Public", { stage, env: TEST_API_STACK_ENVIRONMENT });
   return { template: Template.fromStack(stack) };
 };
 
-const createGateways = () => {
+const createPrivateGateway = (stage = "dev") => {
   const app = new App();
-  const props = createApiProps(app, "dev");
+  const props = createApiProps(app, stage);
   const { endpoint } = new ApiPrivateEndpointStack(app, "Endpoint", { env: props.env });
-  const publicStack = new ApiStack(app, "Public", props);
   const privateStack = new PrivateApiStack(app, "Private", { ...props, endpoint });
   return {
-    publicTemplate: Template.fromStack(publicStack),
     template: Template.fromStack(privateStack),
     endpointId: privateStack.resolve(endpoint.vpcEndpointId),
     apiArn: privateStack.resolve(privateStack.restApi.arnForExecuteApi("*", "/*", "*")),
@@ -161,29 +159,27 @@ describe("ApiStack", () => {
     process.env = { ...originalEnvironment };
   });
 
-  test("creates a REST API without HTTP API resources", () => {
-    const { template } = createApiStackTemplate("dev");
+  test.each(["dev", "content", "testing", "staging", "prod"])(
+    "retires the public gateway and its invocation grants in %s without losing shared resources",
+    (stage) => {
+      const { template } = createApiStackTemplate(stage);
+      const resources = Object.values(template.toJSON().Resources);
+      expect(resources).not.toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ Type: expect.stringMatching(/^AWS::ApiGateway/) }),
+        ]),
+      );
+      template.resourceCountIs("AWS::Lambda::Permission", 0);
+      template.resourceCountIs("AWS::SES::ConfigurationSet", 2);
+      template.resourceCountIs("AWS::EC2::SecurityGroupIngress", 1);
+      template.resourceCountIs("AWS::Logs::LogGroup", 1);
+      expect(template.toJSON().Outputs).toBeUndefined();
+    },
+  );
 
-    expect(template.toJSON()).toBeDefined();
-    template.hasResourceProperties("AWS::ApiGateway::RestApi", {
-      Name: `${API_SERVICE_NAME}-dev`,
-      SecurityPolicy: "SecurityPolicy_TLS12_2018_EDGE",
-      EndpointAccessMode: "BASIC",
-      DisableExecuteApiEndpoint: false,
-    });
-    template.resourceCountIs("AWS::ApiGatewayV2::Api", 0);
-    template.resourceCountIs("AWS::ApiGatewayV2::Stage", 0);
-  });
-
-  test("restricts the private gateway to its endpoint without changing route authorization", () => {
-    const { template, publicTemplate, endpointId } = createGateways();
-
-    expect(getAuthorizationTypesByRoute(template, "ANY")).toEqual(
-      getAuthorizationTypesByRoute(publicTemplate, "ANY"),
-    );
-    expect(getAuthorizationTypesByRoute(template, "OPTIONS")).toEqual(
-      getAuthorizationTypesByRoute(publicTemplate, "OPTIONS"),
-    );
+  test("restricts the private gateway to its endpoint", () => {
+    const { template, endpointId } = createPrivateGateway();
+    expect(Object.keys(template.findResources("AWS::ApiGateway::RestApi"))).toHaveLength(1);
     template.hasResourceProperties("AWS::ApiGateway::RestApi", {
       EndpointConfiguration: {
         Types: ["PRIVATE"],
@@ -213,7 +209,7 @@ describe("ApiStack", () => {
   });
 
   test("maps each private domain to the intended API, stage and endpoint", () => {
-    const { template, endpointId } = createGateways();
+    const { template, endpointId } = createPrivateGateway();
     const api = template.getResourceId("AWS::ApiGateway::RestApi");
     const stage = template.getResourceId("AWS::ApiGateway::Stage", {
       Properties: { StageName: "dev" },
@@ -251,8 +247,8 @@ describe("ApiStack", () => {
     }
   });
 
-  test("grants one private permission per handler and keeps public permissions per route", () => {
-    const { template, publicTemplate, apiArn } = createGateways();
+  test("grants one private permission per handler scoped to the private API", () => {
+    const { template, apiArn } = createPrivateGateway();
     template.resourceCountIs("AWS::Lambda::Permission", 2);
     template.allResourcesProperties("AWS::Lambda::Permission", {
       Action: "lambda:InvokeFunction",
@@ -263,14 +259,45 @@ describe("ApiStack", () => {
     expect(permissions[0].Properties.FunctionName).not.toEqual(
       permissions[1].Properties.FunctionName,
     );
-    publicTemplate.resourceCountIs(
-      "AWS::Lambda::Permission",
-      Object.keys(getAuthorizationTypesByRoute(publicTemplate, "ANY")).length * 2,
-    );
+  });
+
+  test("throttles CMS Lambda methods without changing application or preflight limits", () => {
+    const { template } = createPrivateGateway();
+    const [stage] = Object.values(template.findResources("AWS::ApiGateway::Stage"));
+
+    expect(stage.Properties.MethodSettings).toEqual([
+      expect.objectContaining({
+        HttpMethod: "ANY",
+        ResourcePath: "/~1api~1cms",
+        ThrottlingRateLimit: 5,
+        ThrottlingBurstLimit: 10,
+      }),
+      expect.objectContaining({
+        HttpMethod: "ANY",
+        ResourcePath: "/~1api~1cms~1{proxy+}",
+        ThrottlingRateLimit: 5,
+        ThrottlingBurstLimit: 10,
+      }),
+    ]);
+  });
+
+  test("does not configure CMS throttling when the stage has no CMS handler", () => {
+    const app = new App();
+    const props = createApiProps(app, "prod");
+    const { endpoint } = new ApiPrivateEndpointStack(app, "Endpoint", { env: props.env });
+    const stack = new PrivateApiStack(app, "Private", {
+      ...props,
+      endpoint,
+      lambdas: { express: props.lambdas.express },
+    });
+    const template = Template.fromStack(stack);
+    const [stage] = Object.values(template.findResources("AWS::ApiGateway::Stage"));
+
+    expect(stage.Properties.MethodSettings).toBeUndefined();
   });
 
   test("requires Cognito authorization on every route not explicitly listed as public", () => {
-    const { template } = createApiStackTemplate("dev");
+    const { template } = createPrivateGateway();
 
     expect(getAuthorizationTypesByRoute(template, "ANY")).toEqual(
       getExpectedAuthorizationTypes(PUBLIC_ROUTES),
@@ -279,7 +306,7 @@ describe("ApiStack", () => {
 
   test("leaves the user schema route public when the user data endpoint is enabled", () => {
     process.env.FEATURE_USERDATA_ENDPOINT = "true";
-    const { template } = createApiStackTemplate("dev");
+    const { template } = createPrivateGateway();
 
     expect(getAuthorizationTypesByRoute(template, "ANY")).toEqual(
       getExpectedAuthorizationTypes([...PUBLIC_ROUTES, USER_SCHEMA_ROUTE]),
@@ -287,7 +314,7 @@ describe("ApiStack", () => {
   });
 
   test("leaves CORS preflight unauthenticated on every route", () => {
-    const { template } = createApiStackTemplate("dev");
+    const { template } = createPrivateGateway();
 
     const optionsAuthorizationTypes = getAuthorizationTypesByRoute(template, "OPTIONS");
     expect(Object.keys(optionsAuthorizationTypes).sort()).toEqual(
@@ -299,6 +326,9 @@ describe("ApiStack", () => {
   test("retires only the API proxy resources while preserving shared access and historical logs", () => {
     const { template } = createApiStackTemplate("dev");
 
+    expect(template.toJSON().Resources).toHaveProperty(
+      "ApiLoadBalancerSecurityGroupfrom0000044337B2EA79",
+    );
     template.resourceCountIs("AWS::ElasticLoadBalancingV2::LoadBalancer", 0);
     template.resourceCountIs("AWS::ElasticLoadBalancingV2::Listener", 0);
     template.resourceCountIs("AWS::ElasticLoadBalancingV2::TargetGroup", 0);
@@ -326,13 +356,6 @@ describe("ApiStack", () => {
         LogGroupName: `/aws/lambda/${proxy}`,
       },
     });
-    for (const output of [
-      "ApiLoadBalancerDnsName",
-      "ApiLoadBalancerTargetGroupArn",
-      "ApiLoadBalancerListenerArn",
-    ]) {
-      expect(template.toJSON().Outputs).not.toHaveProperty(output);
-    }
   });
 
   test.each([
@@ -341,41 +364,34 @@ describe("ApiStack", () => {
     ["testing", "testing.api.account.business.nj.gov", "api.testing.account.business.nj.gov"],
     ["staging", "staging.api.account.business.nj.gov", "api.staging.account.business.nj.gov"],
   ])(
-    "serves both the old and new custom API domains on the %s stage with one certificate",
+    "preserves both private custom API domains on the %s stage with one certificate",
     (stage, existingDomainName, upcomingDomainName) => {
-      const { template } = createApiStackTemplate(stage);
+      const { template } = createPrivateGateway(stage);
 
       expect(template.toJSON()).toBeDefined();
-      template.resourceCountIs("AWS::ApiGateway::DomainName", 2);
-      template.resourceCountIs("AWS::ApiGateway::BasePathMapping", 2);
-      template.hasResourceProperties("AWS::ApiGateway::DomainName", {
+      template.resourceCountIs("AWS::ApiGateway::DomainNameV2", 2);
+      template.resourceCountIs("AWS::ApiGateway::BasePathMappingV2", 2);
+      template.hasResourceProperties("AWS::ApiGateway::DomainNameV2", {
         DomainName: existingDomainName,
         CertificateArn: TEST_API_GATEWAY_CERT_ARN,
+        EndpointConfiguration: { Types: ["PRIVATE"], IpAddressType: "dualstack" },
       });
-      template.hasResourceProperties("AWS::ApiGateway::DomainName", {
+      template.hasResourceProperties("AWS::ApiGateway::DomainNameV2", {
         DomainName: upcomingDomainName,
         CertificateArn: TEST_API_GATEWAY_CERT_ARN,
-        EndpointConfiguration: { Types: ["EDGE"] },
-      });
-      template.resourceCountIs("AWS::ElasticLoadBalancingV2::ListenerCertificate", 0);
-      template.hasOutput("ApiUpcomingCustomDomainName", {
-        Value: upcomingDomainName,
-        Export: { Name: `${API_SERVICE_NAME}-${stage}-ApiUpcomingCustomDomainName` },
-      });
-      template.hasOutput("ApiUpcomingCustomDomainAliasTarget", {
-        Value: Match.anyValue(),
-        Export: { Name: `${API_SERVICE_NAME}-${stage}-ApiUpcomingCustomDomainAliasTarget` },
+        EndpointConfiguration: { Types: ["PRIVATE"], IpAddressType: "dualstack" },
       });
     },
   );
 
-  test("keeps a single custom API domain on the prod stage", () => {
-    const { template } = createApiStackTemplate("prod");
+  test("keeps a single private custom API domain on the prod stage", () => {
+    const { template } = createPrivateGateway("prod");
 
-    expect(template.toJSON().Outputs).not.toHaveProperty("ApiUpcomingCustomDomainName");
-    template.resourceCountIs("AWS::ApiGateway::DomainName", 1);
-    template.hasResourceProperties("AWS::ApiGateway::DomainName", {
+    expect(Object.keys(template.findResources("AWS::ApiGateway::DomainNameV2"))).toHaveLength(1);
+    template.hasResourceProperties("AWS::ApiGateway::DomainNameV2", {
       DomainName: "api.account.business.nj.gov",
+      CertificateArn: TEST_API_GATEWAY_CERT_ARN,
+      EndpointConfiguration: { Types: ["PRIVATE"], IpAddressType: "dualstack" },
     });
     template.resourceCountIs("AWS::ElasticLoadBalancingV2::ListenerCertificate", 0);
   });
