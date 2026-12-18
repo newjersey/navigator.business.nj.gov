@@ -35,8 +35,8 @@
   },
   "dependencies": {
     "@aws-crypto/sha256-browser": "5.2.0",
-    "@aws-sdk/s3-request-presigner": "3.1185.0",
-    "@aws-sdk/util-format-url": "3.972.63",
+    "@aws-sdk/s3-request-presigner": "3.1193.0",
+    "@aws-sdk/util-format-url": "3.972.67",
     "@businessnjgovnavigator/shared": "workspace:*",
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
