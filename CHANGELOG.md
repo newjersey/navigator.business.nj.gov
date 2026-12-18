@@ -1,3 +1,14 @@
+## [2026.31.1](https://github.com/newjersey/navigator.business.nj.gov/compare/v2026.31.0...v2026.31.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* [AB#17509](https://dev.azure.com/NJInnovation/BizX/_workitems/edit/17509) use explicit GET methods for CMS throttling ([4fc69ee](https://github.com/newjersey/navigator.business.nj.gov/commit/4fc69ee48b60ccecf708af088dfc8ac28be2013c))
+* **deps:** update dependency decap-cms-app to v3.20.0 ([ea33339](https://github.com/newjersey/navigator.business.nj.gov/commit/ea33339350a5089cfbc8c5a4f7f970f1632c0f79))
+* **deps:** update dependency helmet to v8.3.1 ([3d81389](https://github.com/newjersey/navigator.business.nj.gov/commit/3d81389efb9675b4d22711b8e7bcf0788b134d37))
+* **deps:** update dependency next to v16.5.3 ([7a34b03](https://github.com/newjersey/navigator.business.nj.gov/commit/7a34b0319ea7d2853087064cc1769e878584c54e))
+* **deps:** update dependency next-intl to v4.17.4 ([c91a95e](https://github.com/newjersey/navigator.business.nj.gov/commit/c91a95ea95c46d90453b185cc13c06f3bb866b5e))
+
 # [2026.31.0](https://github.com/newjersey/navigator.business.nj.gov/compare/v2026.30.0...v2026.31.0) (2026-12-16)
 
 
