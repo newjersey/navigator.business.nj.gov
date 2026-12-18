@@ -1,6 +1,6 @@
 import path from "node:path";
 import { API_SERVICE_NAME } from "@businessnjgovnavigator/api/src/libs/constants";
-import { Duration, Size, Stack, type StackProps } from "aws-cdk-lib";
+import { BundlingOutput, DockerImage, Duration, Size, Stack, type StackProps } from "aws-cdk-lib";
 import {
   type ISecurityGroup,
   type ISubnet,
@@ -12,7 +12,7 @@ import {
 import * as events from "aws-cdk-lib/aws-events";
 import * as targets from "aws-cdk-lib/aws-events-targets";
 import type * as iam from "aws-cdk-lib/aws-iam";
-import { type IFunction, Runtime } from "aws-cdk-lib/aws-lambda";
+import { Architecture, Code, type IFunction, LayerVersion, Runtime } from "aws-cdk-lib/aws-lambda";
 import type { IBucket } from "aws-cdk-lib/aws-s3";
 import type * as sns from "aws-cdk-lib/aws-sns";
 import * as subs from "aws-cdk-lib/aws-sns-subscriptions";
@@ -124,6 +124,18 @@ export class LambdaStack extends Stack {
     const apiBaseUrl = process.env.API_BASE_URL || "";
 
     const licenseStatusBaseUrl = process.env.LICENSE_STATUS_BASE_URL || "";
+
+    const dolEmployerRatesSecretId = process.env.DOL_EMPLOYER_RATES_SECRET_ID || "";
+    const isDolEmployerRatesEnabled = dolEmployerRatesSecretId !== "";
+    const employerRatesFunctionName = `${this.serviceName}-${props.stage}-employerRates`;
+
+    // License status has no UI feature flag, so deploying the Lambda and routing users to it are
+    // separate switches: the DB login can be proven by invoking the Lambda while users stay on Boomi.
+    const dcaLicenseStatusSecretId = process.env.DCA_LICENSE_STATUS_SECRET_ID || "";
+    const isDcaLicenseStatusLambdaDeployed = dcaLicenseStatusSecretId !== "";
+    const isDcaLicenseStatusLambdaUsed =
+      isDcaLicenseStatusLambdaDeployed && process.env.USE_DCA_LICENSE_STATUS_LAMBDA === "true";
+    const dcaLicenseStatusFunctionName = `${this.serviceName}-${props.stage}-dcaLicenseStatus`;
     const xrayRegistrationStatusBaseUrl = process.env.XRAY_REGISTRATION_STATUS_BASE_URL || "";
     const businessNameBaseUrl = process.env.BUSINESS_NAME_BASE_URL || "";
     const useWireMockForFormationAndBusinessSearch =
@@ -236,6 +248,12 @@ export class LambdaStack extends Stack {
         FORMATION_API_BASE_URL: formationApiBaseUrl,
         FORMATION_API_KEY: formationApiKey,
         LICENSE_STATUS_BASE_URL: licenseStatusBaseUrl,
+        DOL_EMPLOYER_RATES_FUNCTION_NAME: isDolEmployerRatesEnabled
+          ? employerRatesFunctionName
+          : "",
+        DCA_LICENSE_STATUS_FUNCTION_NAME: isDcaLicenseStatusLambdaUsed
+          ? dcaLicenseStatusFunctionName
+          : "",
         XRAY_REGISTRATION_STATUS_BASE_URL: xrayRegistrationStatusBaseUrl,
         USE_WIREMOCK_FOR_FORMATION_AND_BUSINESS_SEARCH: useWireMockForFormationAndBusinessSearch,
         USE_WIREMOCK_FOR_GET_TAX_CALENDAR_SEARCH: useWireMockForGetTaxCalendarSearch,
@@ -452,6 +470,55 @@ export class LambdaStack extends Stack {
     });
     props.messagesBucket.grantWrite(this.lambdas.messagingService);
 
+    const oracleClientLayer =
+      isDolEmployerRatesEnabled || isDcaLicenseStatusLambdaDeployed
+        ? createOracleClientLayer(this, `${this.serviceName}-${props.stage}-oracleClientLayer`)
+        : undefined;
+
+    if (isDolEmployerRatesEnabled && oracleClientLayer) {
+      this.lambdas.employerRates = createLambda(this, {
+        role: props.lambdaRole,
+        id: employerRatesFunctionName,
+        stage: props.stage,
+        functionName: employerRatesFunctionName,
+        entry: path.join(__dirname, "../../src/functions/employerRates/app.ts"),
+        handler: "handler",
+        runtime: Runtime.NODEJS_26_X,
+        timeout: Duration.seconds(15),
+        memorySize: 256,
+        layers: [oracleClientLayer],
+        bundling: {
+          externalModules: ["oracledb"],
+        },
+        ...vpcProps,
+        environment: {
+          DOL_EMPLOYER_RATES_SECRET_ID: dolEmployerRatesSecretId,
+        },
+      });
+    }
+
+    if (isDcaLicenseStatusLambdaDeployed && oracleClientLayer) {
+      this.lambdas.dcaLicenseStatus = createLambda(this, {
+        role: props.lambdaRole,
+        id: dcaLicenseStatusFunctionName,
+        stage: props.stage,
+        functionName: dcaLicenseStatusFunctionName,
+        entry: path.join(__dirname, "../../src/functions/dcaLicenseStatus/app.ts"),
+        handler: "handler",
+        runtime: Runtime.NODEJS_26_X,
+        timeout: Duration.seconds(15),
+        memorySize: 256,
+        layers: [oracleClientLayer],
+        bundling: {
+          externalModules: ["oracledb"],
+        },
+        ...vpcProps,
+        environment: {
+          DCA_LICENSE_STATUS_SECRET_ID: dcaLicenseStatusSecretId,
+        },
+      });
+    }
+
     props.migrationLambdaTopic.addSubscription(
       new subs.LambdaSubscription(this.lambdas.updateKillSwitchParameter),
     );
@@ -469,4 +536,23 @@ export class LambdaStack extends Stack {
       exportLambdaArn(this, this.lambdas.githubOauth2, "GithubOauth2", props.stage);
     }
   }
+}
+
+function createOracleClientLayer(stack: Stack, id: string): LayerVersion {
+  const oracleClientLayerPath = path.join(__dirname, "../assets/oracle-client-layer");
+  return new LayerVersion(stack, id, {
+    code: Code.fromAsset(oracleClientLayerPath, {
+      bundling: {
+        image: DockerImage.fromBuild(oracleClientLayerPath, { platform: "linux/amd64" }),
+        platform: "linux/amd64",
+        // Zipped in the container with -y so the libclntsh.so symlink is kept; CDK would
+        // otherwise follow it and ship a second 80 MB copy of the library.
+        command: ["bash", "-c", "cd /opt/layer && zip -qry /asset-output/layer.zip ."],
+        outputType: BundlingOutput.ARCHIVED,
+      },
+    }),
+    compatibleRuntimes: [Runtime.NODEJS_26_X],
+    compatibleArchitectures: [Architecture.X86_64],
+    description: "Oracle Instant Client 19 and node-oracledb for Lambdas that query Oracle",
+  });
 }
