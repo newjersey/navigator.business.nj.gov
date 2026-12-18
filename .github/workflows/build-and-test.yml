@@ -14,6 +14,11 @@ on:
     - cron: "30 13 * * 1-5"
   workflow_dispatch:
 
+# A new push to a PR cancels that PR's previous run. Every other event gets its own group.
+concurrency:
+  group: build-and-test-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 env: &integration-env
   CHECKOUT_REF: >-
     ${{
@@ -135,19 +140,20 @@ jobs:
       - name: Run Code Quality Checks
         uses: ./.github/actions/code-quality
 
-      - name: Upload Build Outputs
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: build-outputs
-          path: |
-            api/src/domain/userSchema.generated.ts
-            api/src/functions/messagingService/email-templates/
-            content/lib/
-            packages/content-types/lib/
-            shared/lib/
-            web/public/mgmt/config.yml
-            web/src/lib/cms/CollectionMap.json
-          retention-days: 3
+  # Test jobs run alongside `build`, so stop them when it fails. Limited to PRs because cancelling
+  # can mark the whole run as cancelled, and a broken main should show as failed.
+  cancel-on-build-failure:
+    name: Cancel run if build fails
+    needs: build
+    if: failure() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Cancel this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run cancel ${{ github.run_id }} --repo ${{ github.repository }}
 
   cms-slug-check:
     name: CMS Slug Collision Check
@@ -197,7 +203,6 @@ jobs:
         !startsWith(github.event.pull_request.head.ref, 'release-') &&
         github.event.pull_request.head.ref != 'content-repo'
       )
-    needs: build
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -208,11 +213,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.CHECKOUT_REF }}
-      - name: Download build outputs
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: build-outputs
-          path: .
 
       - name: Set up pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -226,6 +226,9 @@ jobs:
 
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Build Unit Test Dependencies
+        run: pnpm run build:unit-test-deps
 
       - name: Run Unit Tests (Shard ${{ matrix.shard }}/8)
         run: |
@@ -250,7 +253,6 @@ jobs:
 
   integration-group-1:
     name: Integration Tests - Group 1
-    needs: build
     runs-on: ubuntu-latest
     if: *tests_allowed
     env: *integration-env
@@ -266,7 +268,6 @@ jobs:
 
   integration-group-2:
     name: Integration Tests - Group 2
-    needs: build
     runs-on: ubuntu-latest
     if: *tests_allowed
     env: *integration-env
@@ -282,7 +283,6 @@ jobs:
 
   integration-group-3:
     name: Integration Tests - Group 3
-    needs: build
     runs-on: ubuntu-latest
     if: *tests_allowed
     env: *integration-env
@@ -298,7 +298,6 @@ jobs:
 
   integration-group-4:
     name: Integration Tests - Group 4
-    needs: build
     runs-on: ubuntu-latest
     if: *tests_allowed
     env: *integration-env
@@ -314,7 +313,6 @@ jobs:
 
   integration-group-5:
     name: Integration Tests - Group 5
-    needs: build
     runs-on: ubuntu-latest
     if: *tests_allowed
     env: *integration-env
@@ -335,6 +333,7 @@ jobs:
       contents: read
       id-token: write
     needs:
+      - build
       - unit-tests
     if: github.ref_name == 'main'
 
