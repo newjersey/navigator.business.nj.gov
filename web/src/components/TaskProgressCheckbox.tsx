@@ -9,6 +9,8 @@ import { Content } from "@/components/Content";
 import { FormationDateModal } from "@/components/FormationDateModal";
 import { ModalTwoButton } from "@/components/ModalTwoButton";
 import { Icon } from "@/components/njwds/Icon";
+import { IconPlaceholder } from "@/components/njwds/IconPlaceholder";
+import type { IconName } from "@/components/njwds/iconNames";
 import { getTaskProgressTagLookup } from "@/components/TaskProgressTagLookup";
 import { TaskStatusChangeSnackbar } from "@/components/TaskStatusChangeSnackbar";
 import { TaskStatusTaxRegistrationSnackbar } from "@/components/TaskStatusTaxRegistrationSnackbar";
@@ -171,10 +173,10 @@ export const TaskProgressCheckbox = (props: Props): ReactElement => {
     }
   };
 
-  const getIcon = (): string => {
+  const getIcon = (): IconName | undefined => {
     switch (currentTaskProgress) {
       case "TO_DO":
-        return "";
+        return undefined;
       case "COMPLETED":
         return "check";
     }
@@ -194,6 +196,7 @@ export const TaskProgressCheckbox = (props: Props): ReactElement => {
 
   const Checkbox = (): ReactNode => {
     const styles = getStyles();
+    const icon = getIcon();
     return (
       // biome-ignore lint/a11y/useSemanticElements: a native checkbox input cannot hold the styled status icon this control renders
       <button
@@ -214,7 +217,11 @@ export const TaskProgressCheckbox = (props: Props): ReactElement => {
           }
           style={{ width: "22px", height: "22px" }}
         >
-          <Icon iconName={getIcon()} />
+          {icon ? (
+            <Icon iconName={icon} />
+          ) : (
+            <IconPlaceholder data-testid="checkbox-icon-placeholder" />
+          )}
         </span>
       </button>
     );
