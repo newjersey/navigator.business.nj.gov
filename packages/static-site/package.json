@@ -63,7 +63,7 @@
     "babel-plugin-react-compiler": "1.0.0",
     "cspell": "10.7.0",
     "husky": "9.1.7",
-    "jsdom": "29.1.1",
+    "jsdom": "31.3.0",
     "lint-staged": "17.7.0",
     "playwright": "1.65.2",
     "playwright-core": "1.65.2",
