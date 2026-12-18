@@ -279,8 +279,8 @@ importers:
         specifier: 0.0.31
         version: 0.0.31(@types/react@19.2.17)(@typescript/typescript6@6.0.2)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(supports-color@11.0.0)
       '@react-email/render':
-        specifier: 2.3.1
-        version: 2.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: 2.3.2
+        version: 2.3.2(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@smithy/node-http-handler':
         specifier: 4.14.2
         version: 4.14.2
@@ -372,8 +372,8 @@ importers:
         specifier: 19.2.8
         version: 19.2.8(react@19.2.8)
       react-email:
-        specifier: 6.11.19
-        version: 6.11.19(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(supports-color@11.0.0)
+        specifier: 6.11.21
+        version: 6.11.21(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(supports-color@11.0.0)
       rehype-format:
         specifier: 5.0.1
         version: 5.0.1
@@ -481,8 +481,8 @@ importers:
         specifier: 1.65.2
         version: 1.65.2
       '@react-email/ui':
-        specifier: 6.11.19
-        version: 6.11.19(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)
+        specifier: 6.11.21
+        version: 6.11.21(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)
       '@semantic-release/changelog':
         specifier: 6.0.3
         version: 6.0.3(semantic-release@19.0.5(supports-color@11.0.0))
@@ -999,8 +999,8 @@ importers:
   api/src/functions/messagingService/reactEmail:
     dependencies:
       '@react-email/render':
-        specifier: 2.3.1
-        version: 2.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: 2.3.2
+        version: 2.3.2(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react:
         specifier: 19.2.8
         version: 19.2.8
@@ -1008,8 +1008,8 @@ importers:
         specifier: 19.2.8
         version: 19.2.8(react@19.2.8)
       react-email:
-        specifier: 6.11.19
-        version: 6.11.19(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(supports-color@11.0.0)
+        specifier: 6.11.21
+        version: 6.11.21(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(supports-color@11.0.0)
       tsx:
         specifier: 4.23.15
         version: 4.23.15
@@ -4874,8 +4874,8 @@ packages:
   '@react-dnd/shallowequal@2.0.0':
     resolution: {integrity: sha512-Pc/AFTdwZwEKJxFJvlxrSmGe/di+aAOBn60sremrpLo6VI/6cmiUYNNwlI5KNYttg7uypzA3ILPMPgxB2GYZEg==}
 
-  '@react-email/render@2.3.1':
-    resolution: {integrity: sha512-suLxph30AiKy40PPSLQvpZIoQAz5wZ9Vucj+3XlAS1GWWa//TAqysqaa7rorKWNw18I7UxqvjCOj/TFPJeF6nA==}
+  '@react-email/render@2.3.2':
+    resolution: {integrity: sha512-HL2/Ghh3CnCmJrwHldHAikHJpLKEKBcyaTLDxiDgGgawFuPjnvmgSZBnM0kB1BhOgSuVlTsnB5NLYoEC9jw6dA==}
     engines: {node: '>=20.19.0'}
     peerDependencies:
       react: ^18.0 || ^19.0 || ^19.0.0-rc
@@ -4884,8 +4884,8 @@ packages:
       react-dom:
         optional: true
 
-  '@react-email/ui@6.11.19':
-    resolution: {integrity: sha512-aSioQsFTbduBUosd+uYu/KAgqnEI47pDGHU6Oj2p0o/QxjwcdIZFGQDk7V70TXA2O5Zue7YOdSRgEyxHYm0mQA==}
+  '@react-email/ui@6.11.21':
+    resolution: {integrity: sha512-SnUsJZqIdF2uz4t5R/I7psmvdVEP60FHOk5jo+fo6ooUMvJ0rGGFZF+P4K0GQE5EVHSCeebQPPqWroRAV3m6yA==}
 
   '@reduxjs/toolkit@1.9.7':
     resolution: {integrity: sha512-t7v8ZPxhhKgOKtU+uyJT13lu4vL7az5aFi4IdoDs/eS548edn2M8Ik9h8fxgvMjGoAUVFSt6ZC1P5cWmQ014QQ==}
@@ -11949,8 +11949,8 @@ packages:
     peerDependencies:
       react: ^19.2.8
 
-  react-email@6.11.19:
-    resolution: {integrity: sha512-0yvUV6xjVG2YKl7RqZQursjU/dCkefuS1BOIhIywIyJrKeRCKVyoa3NH1efIM1V3PQ9FKw3GfN3l23SOMfylYA==}
+  react-email@6.11.21:
+    resolution: {integrity: sha512-QtBVpSK8HG/vj5oOYpufHGHvO5MEFaarYKxzPWVnaATm/5EzhooeWknWkeW7neyDCdPINilfnNY2VEje+CJO7A==}
     engines: {node: '>=20.19.0'}
     hasBin: true
     peerDependencies:
@@ -17990,7 +17990,7 @@ snapshots:
 
   '@react-dnd/shallowequal@2.0.0': {}
 
-  '@react-email/render@2.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@react-email/render@2.3.2(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
       entities: 4.5.0
       html-to-text: 10.0.1
@@ -18000,7 +18000,7 @@ snapshots:
     optionalDependencies:
       react-dom: 19.2.8(react@19.2.8)
 
-  '@react-email/ui@6.11.19(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)':
+  '@react-email/ui@6.11.21(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)':
     dependencies:
       esbuild: 0.28.2
       jiti: 2.6.1
@@ -26366,11 +26366,11 @@ snapshots:
       react: 19.2.8
       scheduler: 0.27.0
 
-  react-email@6.11.19(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(supports-color@11.0.0):
+  react-email@6.11.21(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(supports-color@11.0.0):
     dependencies:
       '@babel/parser': 7.29.2
       '@babel/traverse': 7.29.0(supports-color@11.0.0)
-      '@react-email/render': 2.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@react-email/render': 2.3.2(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       chokidar: 5.0.0
       commander: 13.1.0
       conf: 15.1.0
