@@ -15,7 +15,7 @@ export default {
       to: { path: "@aws-sdk/client-secrets-manager" },
     },
     {
-      from: { path: "src/functions/employerRates" },
+      from: { path: "src/functions/(employerRates|dcaLicenseStatus)" },
       to: { path: "@types/oracledb" },
     },
     {

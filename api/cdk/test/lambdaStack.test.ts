@@ -145,4 +145,20 @@ describe("LambdaStack", () => {
     ).toHaveLength(0);
     template.resourceCountIs("AWS::Lambda::LayerVersion", 0);
   });
+
+  test("keeps express on Boomi and creates no dcaLicenseStatus Lambda when DCA isn't configured", () => {
+    expect(() => {
+      template.hasResourceProperties("AWS::Lambda::Function", {
+        FunctionName: Match.stringLikeRegexp("businessnjgov-api-v2-local-express"),
+        Environment: {
+          Variables: Match.objectLike({ DCA_LICENSE_STATUS_FUNCTION_NAME: "" }),
+        },
+      });
+    }).not.toThrow();
+    expect(
+      Object.values(template.findResources("AWS::Lambda::Function")).filter((resource) =>
+        String(resource.Properties?.FunctionName).endsWith("-dcaLicenseStatus"),
+      ),
+    ).toHaveLength(0);
+  });
 });

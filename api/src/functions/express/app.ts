@@ -57,6 +57,7 @@ import { FakeSelfRegClientFactory } from "@client/fakeSelfRegClient";
 import { GovDeliveryCommCloudClient } from "@client/GovDeliveryCommCloudClient";
 import { GovDeliveryNewsletterClient } from "@client/GovDeliveryNewsletterClient";
 import { LambdaEmployerRatesClient } from "@client/LambdaEmployerRatesClient";
+import { LambdaLicenseStatusClient } from "@client/LambdaLicenseStatusClient";
 import { MockCryptoClient } from "@client/MockCryptoClient";
 import { MyNJSelfRegClientFactory } from "@client/MyNjSelfRegClient";
 import { WebserviceEmployerRatesClient } from "@client/webservice/WebserviceEmployerRatesClient";
@@ -116,10 +117,13 @@ const XRAY_REGISTRATION_STATUS_BASE_URL =
 
 const LICENSE_STATUS_BASE_URL =
   process.env.LICENSE_STATUS_BASE_URL || `http://${IS_DOCKER ? "wiremock" : "localhost"}:9000`;
-const webServiceLicenseStatusClient = WebserviceLicenseStatusClient(
-  LICENSE_STATUS_BASE_URL,
-  logger,
-);
+const DCA_LICENSE_STATUS_FUNCTION_NAME = process.env.DCA_LICENSE_STATUS_FUNCTION_NAME || "";
+const webServiceLicenseStatusClient = DCA_LICENSE_STATUS_FUNCTION_NAME
+  ? LambdaLicenseStatusClient({
+      logWriter: logger,
+      functionName: DCA_LICENSE_STATUS_FUNCTION_NAME,
+    })
+  : WebserviceLicenseStatusClient(LICENSE_STATUS_BASE_URL, logger);
 const webServiceLicenseStatusHealthCheckClient = webServiceLicenseStatusClient.health;
 const webserviceLicenseStatusProcessorClient = WebserviceLicenseStatusProcessorClient(
   webServiceLicenseStatusClient,
