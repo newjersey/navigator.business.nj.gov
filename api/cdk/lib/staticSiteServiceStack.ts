@@ -137,7 +137,7 @@ export class StaticSiteServiceStack extends Stack {
       port: STATIC_SITE_HTTPS_INGRESS_PORT,
       protocol: elbv2.ApplicationProtocol.HTTPS,
       certificates: [elbv2.ListenerCertificate.fromCertificateManager(certificate)],
-      sslPolicy: elbv2.SslPolicy.RECOMMENDED_TLS,
+      sslPolicy: elbv2.SslPolicy.TLS13_12_PQ,
       open: false,
       defaultTargetGroups: [targetGroup],
     });

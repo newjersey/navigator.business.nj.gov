@@ -266,6 +266,7 @@ export class LambdaStack extends Stack {
         environment: {
           CMS_OAUTH_CLIENT_ID: cmsoAuthClientId,
           CMS_OAUTH_CLIENT_SECRET: cmsoAuthClientSecret,
+          API_BASE_URL: apiBaseUrl,
         },
       });
     }

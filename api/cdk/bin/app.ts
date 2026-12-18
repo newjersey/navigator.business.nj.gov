@@ -143,10 +143,6 @@ if (isMyAccountDeploy) {
 
   new ApiStack(app, `ApiStack-${stage}`, {
     stage,
-    lambdas: {
-      express: { lambda: lambdaStack.expressLambda },
-      githubOauth2: { lambda: lambdaStack.githubOauth2Lambda },
-    },
   });
 
   if (stage !== LOCAL_STAGE) {

@@ -17,6 +17,12 @@ export interface PrivateApiStackProps extends StackProps {
   readonly lambdas: Readonly<Record<string, LambdaConfig>>;
 }
 
+// Gateway throttling applies across Lambda instances rather than per-process counters.
+const CMS_METHOD_THROTTLING: apigateway.MethodDeploymentOptions = {
+  throttlingRateLimit: 5,
+  throttlingBurstLimit: 10,
+};
+
 const createEndpointPolicy = (endpointId: string): iam.PolicyDocument => {
   return new iam.PolicyDocument({
     statements: [
@@ -54,7 +60,15 @@ export class PrivateApiStack extends Stack {
         vpcEndpoints: [props.endpoint],
       },
       policy: createEndpointPolicy(props.endpoint.vpcEndpointId),
-      deployOptions: { stageName: props.stage },
+      deployOptions: {
+        stageName: props.stage,
+        methodOptions: props.lambdas.githubOauth2?.lambda
+          ? {
+              "/api/cms/ANY": CMS_METHOD_THROTTLING,
+              "/api/cms/{proxy+}/ANY": CMS_METHOD_THROTTLING,
+            }
+          : undefined,
+      },
       defaultCorsPreflightOptions: {
         allowOrigins: apigateway.Cors.ALL_ORIGINS,
         allowHeaders: apigateway.Cors.DEFAULT_HEADERS,

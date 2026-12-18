@@ -70,7 +70,6 @@ describe("StaticSiteServiceStack", () => {
       Port: 443,
       Protocol: "HTTPS",
       Certificates: [{ CertificateArn: createStaticSiteCertificateArn("dev") }],
-      SslPolicy: "ELBSecurityPolicy-TLS13-1-2-2021-06",
     });
     template.hasResourceProperties("AWS::EC2::SecurityGroupIngress", {
       GroupId: "sg-1234567890abcdef0",
@@ -176,13 +175,16 @@ describe("StaticSiteServiceStack", () => {
   });
 
   test.each(["dev", "testing", "content", "staging", "prod"])(
-    "uses a single listener certificate with no additional certificates on the %s listener",
+    "uses a PQ-capable HTTPS policy and a single certificate on the %s listener",
     (stage) => {
       const template = createStaticSiteTemplate(stage);
 
       expect(STATIC_SITE_CERTIFICATE_IDS_BY_STAGE[stage]).toBeDefined();
       template.resourceCountIs("AWS::ElasticLoadBalancingV2::Listener", 1);
       template.hasResourceProperties("AWS::ElasticLoadBalancingV2::Listener", {
+        Port: 443,
+        Protocol: "HTTPS",
+        SslPolicy: "ELBSecurityPolicy-TLS13-1-2-PQ-2025-09",
         Certificates: [{ CertificateArn: createStaticSiteCertificateArn(stage) }],
       });
       template.resourceCountIs("AWS::ElasticLoadBalancingV2::ListenerCertificate", 0);

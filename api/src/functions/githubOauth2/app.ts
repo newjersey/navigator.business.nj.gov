@@ -25,15 +25,22 @@ export const oauthConfig: ModuleOptions = Object.freeze({
   }),
 });
 
-const app = setupExpress(true, false);
+export const app = setupExpress(true, false);
 
-app.get("/api/cms/auth", (req, res) => {
-  const { host } = req.headers;
+// Keep the canonical callback independent of gateway stage prefixes and proxy Host headers.
+const getCallbackUrl = (): string => {
+  const apiBaseUrl = new URL(process.env.API_BASE_URL ?? "");
+  if (apiBaseUrl.protocol !== "https:") {
+    throw new Error("CMS API base URL must use HTTPS");
+  }
+  return new URL("/api/cms/callback", apiBaseUrl).href;
+};
 
+app.get("/api/cms/auth", (_req, res) => {
   const authorizationCode = new AuthorizationCode(oauthConfig);
 
   const url = authorizationCode.authorizeURL({
-    redirect_uri: `https://${host}/dev/api/cms/callback`,
+    redirect_uri: getCallbackUrl(),
     scope: `repo,user`,
     state: randomState(),
   });
@@ -45,13 +52,11 @@ app.get("/api/cms/auth", (req, res) => {
 app.get("/api/cms/callback", async (req, res) => {
   try {
     const code = req.query.code as string;
-    const { host } = req.headers;
-
     const authorizationCode = new AuthorizationCode(oauthConfig);
 
     const accessToken = await authorizationCode.getToken({
       code,
-      redirect_uri: `https://${host}/dev/api/cms/callback`,
+      redirect_uri: getCallbackUrl(),
     });
 
     res.setHeader("Content-Type", "text/html");
