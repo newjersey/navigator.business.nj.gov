@@ -556,8 +556,8 @@ importers:
         specifier: 14.6.15
         version: 14.6.15(@testing-library/dom@10.4.2)
       '@types/conventional-changelog-writer':
-        specifier: 4.0.11
-        version: 4.0.11
+        specifier: 9.3.0
+        version: 9.3.0
       '@types/conventional-commits-parser':
         specifier: 5.0.2
         version: 5.0.2
@@ -5809,8 +5809,9 @@ packages:
   '@types/connect@3.4.38':
     resolution: {integrity: sha512-K6uROf1LD88uDQqJCktA4yzL1YYAK6NgfsI0v/mTgyPKWsX1CnJ0XPSDhViejru1GcRkLWb8RlzFYJRqGUbaug==}
 
-  '@types/conventional-changelog-writer@4.0.11':
-    resolution: {integrity: sha512-Zxvn6OM4iYS1bwLKhYwVu7epkw2V5mfPhcUHZh+CIyMsffE4hMrJwAYC+NNp5XeXcDGF7KrsFzt/fEdovbekbg==}
+  '@types/conventional-changelog-writer@9.3.0':
+    resolution: {integrity: sha512-1Xz28w+URQTV0x6sw2mMIunWiRiUu6z+vY9YEk12F9piYgU6OfhjwGJAURjVD/e1C4G2gmpCSR/8bcVtmKY9RQ==}
+    deprecated: This is a stub types definition. conventional-changelog-writer provides its own type definitions, so you do not need this installed.
 
   '@types/conventional-commits-parser@5.0.2':
     resolution: {integrity: sha512-BgT2szDXnVypgpNxOK8aL5SGjUdaQbC++WZNjF1Qge3Og2+zhHj+RWhmehLhYyvQwqAmvezruVfOf8+3m74W+g==}
@@ -19118,10 +19119,9 @@ snapshots:
     dependencies:
       '@types/node': 26.6.12
 
-  '@types/conventional-changelog-writer@4.0.11':
+  '@types/conventional-changelog-writer@9.3.0':
     dependencies:
-      '@types/conventional-commits-parser': 5.0.2
-      '@types/node': 26.6.12
+      conventional-changelog-writer: 5.0.1
 
   '@types/conventional-commits-parser@5.0.2':
     dependencies:
