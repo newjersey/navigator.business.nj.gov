@@ -6,7 +6,9 @@
   "private": true,
   "scripts": {
     "esbuild": "esbuild",
-    "build": "pnpm run verify:node && pnpm run decap:build-config && pnpm run cms:map && pnpm --filter @businessnjgovnavigator/content-types run build && pnpm --filter @businessnjgovnavigator/content run build && pnpm --filter @businessnjgovnavigator/shared run build && pnpm -r --parallel --filter @businessnjgovnavigator/api --filter @businessnjgovnavigator/api-cdk --filter @businessnjgovnavigator/react-email --filter @businessnjgovnavigator/web run build",
+    "build": "pnpm run verify:node && pnpm run build:libs && pnpm -r --parallel --filter @businessnjgovnavigator/api --filter @businessnjgovnavigator/api-cdk --filter @businessnjgovnavigator/react-email --filter @businessnjgovnavigator/web run build",
+    "build:libs": "pnpm run decap:build-config && pnpm run cms:map && pnpm --filter @businessnjgovnavigator/content-types run build && pnpm --filter @businessnjgovnavigator/content run build && pnpm --filter @businessnjgovnavigator/shared run build",
+    "build:unit-test-deps": "pnpm run build:libs && pnpm --filter @businessnjgovnavigator/api run generate:user-schema && pnpm --filter @businessnjgovnavigator/react-email run build",
     "build:clean": "pnpm run clean && pnpm run build",
     "clean": "pnpm -r --no-sort --workspace-concurrency=1 --filter '!@businessnjgovnavigator/static-site' run clean",
     "cms:proxy": "pnpm dlx decap-server",
