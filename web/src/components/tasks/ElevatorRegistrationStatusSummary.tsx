@@ -83,7 +83,7 @@ export const ElevatorRegistrationStatusSummary = (props: Props): ReactElement =>
     index: number,
   ): ReactElement => {
     const details = getDetailsForRegistrationCard(status);
-    const formattedDate = parseDate(date).format("MMMM d, YYYY");
+    const formattedDate = parseDate(date).format("MMMM D, YYYY");
     const informationalMessage = getInformationalMessageText(status);
 
     const getIconForRegistrationCard = (): ReactElement => {

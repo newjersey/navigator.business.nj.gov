@@ -92,8 +92,8 @@ export const HousingRegistrationStatusSummary = (props: Props): ReactElement => 
     renewalDate?: string,
   ): ReactElement => {
     const details = getDetailsForRegistrationCard(status);
-    const formattedDate = parseDate(date).format("MMMM d, YYYY");
-    const formattedRenewalDate = parseDate(renewalDate).format("MMMM d, YYYY");
+    const formattedDate = parseDate(date).format("MMMM D, YYYY");
+    const formattedRenewalDate = parseDate(renewalDate).format("MMMM D, YYYY");
     const informationalMessage = getInformationalMessageText(status);
     const renewalMessage = `${Config.housingRegistrationSearchTask.renewRegistrationMessage} ${formattedRenewalDate}`;
 
