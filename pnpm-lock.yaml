@@ -712,8 +712,8 @@ importers:
         specifier: 4.0.2
         version: 4.0.2(webpack@5.114.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(uglify-js@3.19.3))
       rimraf:
-        specifier: 6.1.5
-        version: 6.1.5
+        specifier: 6.1.6
+        version: 6.1.6
       sass:
         specifier: 1.108.2
         version: 1.108.2
@@ -929,8 +929,8 @@ importers:
         specifier: 17.0.0
         version: 17.0.0
       rimraf:
-        specifier: 6.1.5
-        version: 6.1.5
+        specifier: 6.1.6
+        version: 6.1.6
       supertest:
         specifier: 7.3.2
         version: 7.3.2(supports-color@11.0.0)
@@ -1039,8 +1039,8 @@ importers:
         specifier: 9.8.0
         version: 9.8.0
       rimraf:
-        specifier: 6.1.5
-        version: 6.1.5
+        specifier: 6.1.6
+        version: 6.1.6
       tsconfig-paths:
         specifier: 4.2.0
         version: 4.2.0
@@ -1063,8 +1063,8 @@ importers:
         specifier: 9.8.0
         version: 9.8.0
       rimraf:
-        specifier: 6.1.5
-        version: 6.1.5
+        specifier: 6.1.6
+        version: 6.1.6
       typescript:
         specifier: npm:@typescript/typescript6@6.0.2
         version: '@typescript/typescript6@6.0.2'
@@ -1239,8 +1239,8 @@ importers:
         specifier: 17.0.0
         version: 17.0.0
       rimraf:
-        specifier: 6.1.5
-        version: 6.1.5
+        specifier: 6.1.6
+        version: 6.1.6
       seedrandom:
         specifier: 3.0.5
         version: 3.0.5
@@ -1552,8 +1552,8 @@ importers:
         specifier: 4.0.2
         version: 4.0.2(webpack@5.114.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(uglify-js@3.19.3))
       rimraf:
-        specifier: 6.1.5
-        version: 6.1.5
+        specifier: 6.1.6
+        version: 6.1.6
       sass:
         specifier: 1.108.2
         version: 1.108.2
@@ -12311,6 +12311,11 @@ packages:
 
   rimraf@6.1.5:
     resolution: {integrity: sha512-gcNfGUwu0LdM82sEP6J43BqBEtmPXbUEFRqLx44N5QuWI/juZWh78V6op/0LAO0oEZF11+4niWgJqpzKdmpQVw==}
+    engines: {node: 20 || >=22}
+    hasBin: true
+
+  rimraf@6.1.6:
+    resolution: {integrity: sha512-pM3zwgzD1R0teSBwc/fPtyCmfdrU/xz6eS/3zK0obbTmDV1Pg50ep2qnSiXO4On71AMBgsSSrnET5U12OtYdlw==}
     engines: {node: 20 || >=22}
     hasBin: true
 
@@ -26787,6 +26792,11 @@ snapshots:
       glob: 7.2.3
 
   rimraf@6.1.5:
+    dependencies:
+      glob: 15.0.9
+      package-json-from-dist: 1.0.1
+
+  rimraf@6.1.6:
     dependencies:
       glob: 15.0.9
       package-json-from-dist: 1.0.1
