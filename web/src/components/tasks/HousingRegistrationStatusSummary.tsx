@@ -22,7 +22,6 @@ interface Props {
   task: Task;
   summary: HousingRegistrationRequestLookupResponse;
   address: HousingAddress | undefined;
-  dueDate?: string;
   onEdit: () => void;
 }
 
@@ -92,10 +91,11 @@ export const HousingRegistrationStatusSummary = (props: Props): ReactElement => 
     renewalDate?: string,
   ): ReactElement => {
     const details = getDetailsForRegistrationCard(status);
-    const formattedDate = parseDate(date).format("MMMM d, YYYY");
-    const formattedRenewalDate = parseDate(renewalDate).format("MMMM d, YYYY");
+    const formattedDate = parseDate(date).format("MMMM D, YYYY");
     const informationalMessage = getInformationalMessageText(status);
-    const renewalMessage = `${Config.housingRegistrationSearchTask.renewRegistrationMessage} ${formattedRenewalDate}`;
+    const renewalMessage = renewalDate
+      ? `${Config.housingRegistrationSearchTask.renewRegistrationMessage} ${parseDate(renewalDate).format("MMMM D, YYYY")}`
+      : "";
 
     const getIconForRegistrationCard = (): ReactElement => {
       switch (status) {
@@ -177,7 +177,12 @@ export const HousingRegistrationStatusSummary = (props: Props): ReactElement => 
 
             <div>
               {props.summary.registrations.map((registration, index) => {
-                return housingRegistrationStatusCard(registration.date, registration.status, index);
+                return housingRegistrationStatusCard(
+                  registration.date,
+                  registration.status,
+                  index,
+                  props.summary.renewalDate,
+                );
               })}
             </div>
 
