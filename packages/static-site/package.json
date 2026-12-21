@@ -67,7 +67,7 @@
     "lint-staged": "17.7.1",
     "playwright": "1.65.2",
     "playwright-core": "1.65.2",
-    "rimraf": "6.1.5",
+    "rimraf": "6.1.6",
     "tsx": "4.23.16",
     "typescript": "7.0.2",
     "vite": "8.4.2",

@@ -1172,8 +1172,8 @@ importers:
         specifier: 1.65.2
         version: 1.65.2
       rimraf:
-        specifier: 6.1.5
-        version: 6.1.5
+        specifier: 6.1.6
+        version: 6.1.6
       tsx:
         specifier: 4.23.16
         version: 4.23.16
