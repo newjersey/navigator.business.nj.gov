@@ -12,6 +12,14 @@ export default {
     },
     {
       from: {},
+      to: { path: "@aws-sdk/client-secrets-manager" },
+    },
+    {
+      from: { path: "src/functions/employerRates" },
+      to: { path: "@types/oracledb" },
+    },
+    {
+      from: {},
       to: { path: "@aws-sdk/client-cloudwatch" },
     },
     {
@@ -433,6 +441,8 @@ export default {
       },
       to: {
         dependencyTypes: ["npm-dev"],
+        // oracledb is provided at runtime by the Oracle client Lambda layer, so only its types are installed
+        pathNot: "node_modules/@types/oracledb",
       },
     },
     {

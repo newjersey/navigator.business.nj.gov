@@ -53,10 +53,10 @@ import { RegulatedBusinessDynamicsLicenseApplicationIdsClient } from "@client/dy
 import { RegulatedBusinessDynamicsLicenseHealthCheckClient } from "@client/dynamics/license-status/RegulatedBusinessDynamicsLicenseHealthCheckClient";
 import { RegulatedBusinessDynamicsLicenseStatusClient } from "@client/dynamics/license-status/RegulatedBusinessDynamicsLicenseStatusClient";
 import { EnvironmentRequirementsEmailClient } from "@client/EnvironmentRequirementsEmailClient";
-
 import { FakeSelfRegClientFactory } from "@client/fakeSelfRegClient";
 import { GovDeliveryCommCloudClient } from "@client/GovDeliveryCommCloudClient";
 import { GovDeliveryNewsletterClient } from "@client/GovDeliveryNewsletterClient";
+import { LambdaEmployerRatesClient } from "@client/LambdaEmployerRatesClient";
 import { MockCryptoClient } from "@client/MockCryptoClient";
 import { MyNJSelfRegClientFactory } from "@client/MyNjSelfRegClient";
 import { WebserviceEmployerRatesClient } from "@client/webservice/WebserviceEmployerRatesClient";
@@ -306,7 +306,13 @@ const GOV2GO_REGISTRATION_BASE_URL = isLocal
   ? `http://${IS_DOCKER ? "wiremock" : "localhost"}:9000`
   : process.env.GOV2GO_REGISTRATION_BASE_URL || "";
 
-const EmployerRatesClient = WebserviceEmployerRatesClient(logger);
+const DOL_EMPLOYER_RATES_FUNCTION_NAME = process.env.DOL_EMPLOYER_RATES_FUNCTION_NAME || "";
+const EmployerRatesClient = DOL_EMPLOYER_RATES_FUNCTION_NAME
+  ? LambdaEmployerRatesClient({
+      logWriter: logger,
+      functionName: DOL_EMPLOYER_RATES_FUNCTION_NAME,
+    })
+  : WebserviceEmployerRatesClient(logger);
 
 const ABC_ETP_API_ACCOUNT = process.env.ABC_ETP_API_ACCOUNT || "";
 const ABC_ETP_API_KEY = process.env.ABC_ETP_API_KEY || "";
