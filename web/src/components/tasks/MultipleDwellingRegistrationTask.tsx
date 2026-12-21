@@ -191,7 +191,6 @@ export const MultipleDwellingRegistrationTask = (props: Props): ReactElement => 
                   summary={housingRegistrationLookupSummary}
                   task={props.task}
                   address={housingAddress}
-                  dueDate={housingRegistrationLookupSummary.renewalDate}
                 />
               ) : (
                 <CheckHousingRegistrationStatus

@@ -6,16 +6,17 @@ import { generateTask } from "@/test/factories";
 import { WithStatefulUserData } from "@/test/mock/withStatefulUserData";
 
 const Config = getMergedConfig();
+const renewRegistrationMessage =
+  Config.housingRegistrationSearchTask.renewRegistrationMessage.trim();
 
 describe("<HousingRegistrationStatusSummary />", () => {
-  const renderApprovedSummary = (params: { date: string; renewalDate: string }): void => {
+  const renderApprovedSummary = (params: { date: string; renewalDate?: string }): void => {
     render(
       <WithStatefulUserData initialUserData={generateUserData({})}>
         <HousingRegistrationStatusSummary
           task={generateTask({})}
           address={{ address1: "123 street", municipalityName: "Town Name" }}
           onEdit={jest.fn()}
-          dueDate={params.renewalDate}
           summary={{
             lookupStatus: "SUCCESSFUL",
             renewalDate: params.renewalDate,
@@ -34,10 +35,6 @@ describe("<HousingRegistrationStatusSummary />", () => {
     );
   };
 
-  afterEach(() => {
-    jest.useRealTimers();
-  });
-
   it.each([
     { date: "2026-01-04T12:00:00Z", displayedDate: "January 4, 2026" },
     { date: "2026-12-21T12:00:00Z", displayedDate: "December 21, 2026" },
@@ -47,15 +44,20 @@ describe("<HousingRegistrationStatusSummary />", () => {
     expect(screen.getByTestId("registration-0-date")).toHaveTextContent(displayedDate);
   });
 
-  it("shows the day of the month in the renewal date", () => {
-    const renewalDate = "2026-12-21T12:00:00Z";
-    // The card currently shows today's date instead of the renewal date it is given, so the
-    // clock is set to the renewal date to check the format alone.
-    jest.useFakeTimers().setSystemTime(new Date(renewalDate));
-    renderApprovedSummary({ date: "2026-01-04T12:00:00Z", renewalDate });
+  it("shows the renewal date for an approved registration", () => {
+    renderApprovedSummary({ date: "2026-01-04T12:00:00Z", renewalDate: "2028-06-15T12:00:00Z" });
 
     expect(screen.getByTestId("registration-0")).toHaveTextContent(
-      `${Config.housingRegistrationSearchTask.renewRegistrationMessage.trim()} December 21, 2026`,
+      `${renewRegistrationMessage} June 15, 2028`,
     );
   });
+
+  it.each(["", undefined])(
+    "hides the renewal message when the renewal date is %p",
+    (renewalDate) => {
+      renderApprovedSummary({ date: "2026-01-04T12:00:00Z", renewalDate });
+
+      expect(screen.getByTestId("registration-0")).not.toHaveTextContent(renewRegistrationMessage);
+    },
+  );
 });
