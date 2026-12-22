@@ -65,8 +65,8 @@ extension.
     native Docker CLI installed in a Linux-based WSL2 environment
   - **Linux:** Use the native Docker Engine installation
 - [AWS CLI](https://aws.amazon.com/cli/)
-- [Python 3.12+](https://www.python.org/downloads/) (managed automatically via
-  [uv](https://docs.astral.sh/uv/))
+- [Python](https://www.python.org/downloads/) (version pinned in
+  `.python-version`, managed via [uv](https://docs.astral.sh/uv/))
 - [pnpm](https://pnpm.io/installation)
 - [wget](https://www.gnu.org/software/wget/)
 - [Java JDK](https://www.oracle.com/java/technologies/downloads/)
@@ -107,18 +107,19 @@ Before you can run locally, you will need to:
   `./api/.env-template` file.
 - install [uv](https://docs.astral.sh/uv/) and set up the Python environment if
   working on Python helper scripts.
-  1. **Install uv** (if you haven't already):
+  1. **Install the uv version pinned in `pyproject.toml`** (if you haven't
+     already). The installation script above handles this for new installations.
+     To install it manually:
 
      ```shell
-     # macOS (Homebrew)
-     brew install uv
-
-     # Linux / WSL (curl)
-     curl -LsSf https://astral.sh/uv/install.sh | sh
-
-     # Linux / WSL (wget)
-     wget -qO- https://astral.sh/uv/install.sh | sh
+     # macOS / Linux / WSL (curl; replace with the version in pyproject.toml)
+     curl -LsSf https://astral.sh/uv/0.14.0/install.sh | sh
+     export PATH="$HOME/.local/bin:$PATH"
      ```
+
+     If another version of uv is already installed, including via Homebrew,
+     ensure the pinned version appears first in `PATH`. Check with
+     `command -v uv` and `uv --version`.
 
   2. **(Optional) Enable shell completions for uv:**
 
@@ -144,7 +145,9 @@ Before you can run locally, you will need to:
     run Python helper scripts._
   - After `.python-version` changes, run `uv sync` to recreate an existing
     virtual environment with the pinned Python version.
-  - To **update uv** itself: `uv self update`
+  - When the uv pin changes, install the newly pinned version and check that it
+    is first in `PATH`. Update the pin when upgrading Python so uv's download
+    catalog includes the requested Python version.
   - To **upgrade all locked dependencies** to their latest compatible versions:
     `uv lock --upgrade`
 
