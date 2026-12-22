@@ -13,6 +13,11 @@ fi
 "${_setup_root}/scripts/_install.sh" || { echo "Install failed."; return 1 2>/dev/null || exit 1; }
 
 export PATH="$HOME/.local/bin:$PATH"
+source "${_setup_root}/scripts/setup-uv.sh"
+_setup_uv_version="$(get_pinned_uv_version "$_setup_root")"
+if [ -x "${_setup_root}/.tools/uv/${_setup_uv_version}/uv" ]; then
+  export PATH="${_setup_root}/.tools/uv/${_setup_uv_version}:$PATH"
+fi
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
@@ -24,6 +29,6 @@ export PATH="$PNPM_HOME/bin:$PATH"
 
 [ -d "${_setup_root}/.venv" ] && source "${_setup_root}/.venv/bin/activate"
 
-unset _setup_dir _setup_root
+unset _setup_dir _setup_root _setup_uv_version
 echo ""
 echo "Environment ready."
