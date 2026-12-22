@@ -30,7 +30,6 @@
     "test:ci": "jest --colors --runInBand --ci",
     "test:coverage": "jest --config jest.coverage.ts",
     "test:dependency-policy": "tsx --test scripts/validate-dependency-policy.test.ts scripts/sync-workspace-dependencies.test.ts",
-    "test:node-updater": "tsx --test scripts/update-node.test.ts",
     "test:python": "python -m unittest discover -b -s content/scripts -p \"test_*.py\" && python -m unittest discover -b -s scripts -p \"test_*.py\"",
     "test:watch": "pnpm run test --watch",
     "typecheck": "pnpm -r --no-sort --workspace-concurrency=1 --filter '!@businessnjgovnavigator/static-site' run typecheck",
