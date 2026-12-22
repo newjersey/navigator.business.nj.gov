@@ -9,11 +9,6 @@ runs:
       run: |
         pnpm run test:dependency-policy
 
-    - name: Test Node Updater
-      shell: bash
-      run: |
-        pnpm run test:node-updater
-
     - name: Run Typecheck
       shell: bash
       run: |

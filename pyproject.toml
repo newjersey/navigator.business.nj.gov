@@ -56,3 +56,6 @@ dependencies = [
     "urllib3",
     "wcwidth",
 ]
+
+[tool.uv]
+required-version = "==0.14.0"

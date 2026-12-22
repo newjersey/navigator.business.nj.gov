@@ -1,4 +1,4 @@
-FROM cimg/node:26.14.0-browsers
+FROM cimg/node:26.15.1-browsers
 
 USER root
 
@@ -24,7 +24,7 @@ RUN apt-get install -y libgtk2.0-0 libgtk-3-0 libgbm-dev libnotify-dev libnss3 l
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME/bin:$PATH"
 RUN curl -fsSL https://get.pnpm.io/install.sh -o /tmp/install-pnpm.sh \
-    && PNPM_VERSION=12.18.0 PNPM_NO_MODIFY_PATH=1 SHELL=/bin/sh sh /tmp/install-pnpm.sh \
+    && PNPM_VERSION=12.30.1 PNPM_NO_MODIFY_PATH=1 SHELL=/bin/sh sh /tmp/install-pnpm.sh \
     && rm /tmp/install-pnpm.sh \
     && chown -R circleci:circleci "$PNPM_HOME"
 
