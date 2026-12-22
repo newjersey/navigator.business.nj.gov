@@ -108,8 +108,9 @@ Before you can run locally, you will need to:
 - install [uv](https://docs.astral.sh/uv/) and set up the Python environment if
   working on Python helper scripts.
   1. **Install the uv version pinned in `pyproject.toml`** (if you haven't
-     already). The installation script above handles this for new installations.
-     To install it manually:
+     already). The installation script uses a matching uv on `PATH`, or installs
+     a separate copy in `.tools/uv/<version>` without changing your existing uv
+     or shell profiles. To install uv manually instead:
 
      ```shell
      # macOS / Linux / WSL (curl; replace with the version in pyproject.toml)
@@ -117,9 +118,16 @@ Before you can run locally, you will need to:
      export PATH="$HOME/.local/bin:$PATH"
      ```
 
-     If another version of uv is already installed, including via Homebrew,
-     ensure the pinned version appears first in `PATH`. Check with
-     `command -v uv` and `uv --version`.
+     If another version is installed, update it with the tool that installed it
+     (for example, `brew upgrade uv` for Homebrew or `uv self update` for an
+     Astral standalone installation). Package managers may install a newer
+     version than the project's pin. Check `command -v uv` and `uv --version`.
+     After using the installation script, its project-local copy is on `PATH`
+     in the current shell. In a new shell, add the pinned copy when needed:
+
+     ```shell
+     export PATH="$PWD/.tools/uv/0.14.0:$PATH"
+     ```
 
   2. **(Optional) Enable shell completions for uv:**
 

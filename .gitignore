@@ -98,6 +98,7 @@ web/fundings.csv
 
 # Python
 .venv/
+/.tools/uv/
 **/__pycache__/
 
 # yaml file generated from the build
