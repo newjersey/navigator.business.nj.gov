@@ -10,7 +10,7 @@
             "text": "Owners are not personally liable for business debts"
           },
           {
-            "text": "A hybrid between a corporation and a partnership"
+            "text": "The business is a hybrid between a corporation and a partnership"
           },
           {
             "text": "The business does not file separate taxes"
@@ -21,13 +21,13 @@
         ],
         "advantages": [
           {
-            "text": "Limited personal liability for business debts even if you take part in management"
+            "text": "Give owners limited personal liability for business debts, even if they take part in management"
           },
           {
-            "text": "Profit and loss can be allocated differently than ownership interests"
+            "text": "Allows profit and loss to be allocated differently than ownership interests"
           },
           {
-            "text": "The Internal Revenue Service (IRS) rules allow LLCs to choose between being taxed as a partnership or a corporation"
+            "text": "Allows LLCs to choose between being taxed as a partnership or a corporation under Internal Revenue Service (IRS) rules."
           }
         ],
         "disadvantages": [
@@ -35,7 +35,7 @@
             "text": "More expensive to create than a partnership or sole proprietorship"
           },
           {
-            "text": "State laws for creating LLCs may not reflect the latest federal tax changes"
+            "text": "May be affected by state laws that do not reflect the latest federal tax changes"
           },
           {
             "text": "Cannot get venture capital funding"
@@ -64,15 +64,15 @@
             "text": "Simple and inexpensive to create"
           },
           {
-            "text": "Report profits or losses on your personal tax return"
+            "text": "Lets you report profits or losses on your personal tax return"
           }
         ],
         "disadvantages": [
           {
-            "text": "Personally liable for business debts"
+            "text": "Makes you personally liable for business debts"
           },
           {
-            "text": "Cannot give/share equity, limiting funding opportunities and potential partners"
+            "text": "Cannot give or share equity, which limits funding opportunities and potential partners"
           }
         ]
       },
@@ -87,24 +87,24 @@
             "text": "Suggested for larger companies with many employees"
           },
           {
-            "text": "Separate entity from those who own it, meaning it can be taxed (or sued) independently from its owners, known as shareholders."
+            "text": "A separate entity from those who own it, so it can be taxed (or sued) independently from its owners, known as shareholders."
           },
           {
-            "text": "They elect a board of directors to oversee major policies and decisions"
+            "text": "Shareholders elect a board of directors to oversee major policies and decisions"
           },
           {
-            "text": "Appoint officers who carry out the daily operations of the business"
+            "text": "The board appoints officers who carry out the daily operations of the business"
           }
         ],
         "advantages": [
           {
-            "text": "Limited liability for business debts"
+            "text": "Limits liability for business debts"
           },
           {
-            "text": "Fringe benefits, such as an employer-paid insurance premium, can be deducted as a business expense"
+            "text": "Lets fringe benefits, such as an employer-paid insurance premium, be deducted as a business expense"
           },
           {
-            "text": "Shareholders can split corporate profit among owners and corporation"
+            "text": "Lets shareholders split corporate profit among owners and the corporation"
           }
         ],
         "disadvantages": [
@@ -112,10 +112,10 @@
             "text": "More expensive to create than a partnership or sole proprietorship"
           },
           {
-            "text": "Paperwork can seem burdensome to some shareholders"
+            "text": "Can seem burdensome to some stakeholders because of the paperwork"
           },
           {
-            "text": "Separate taxable entity"
+            "text": "Acts as a separate taxable entity"
           }
         ]
       },
@@ -124,35 +124,35 @@
         "displayName": "S-Corporation (S-Corp)",
         "simpleWords": [
           {
-            "text": "When you form a corporation, your default tax status is C corp"
+            "text": "A new S-Corp starts out as a C-corp for tax purposes"
           },
           {
-            "text": "Then, after you register your business with the state, you can elect to be taxed as an S corp with the IRS by filing Form 2553"
+            "text": "A corporation can choose S-Corp status with the IRS by filing Form 2553, after it registers with the state"
           },
           {
-            "text": "Profits and losses pass through to shareholders' personal tax returns instead of being taxed at the business level"
+            "text": "As S-Corp passes profits and losses through to shareholders' personal tax returns instead of being taxed at the business level"
           },
           {
-            "text": "S-Corps are limited to 100 shareholders and one class of stock"
+            "text": "S-Corps can have no more than 100 shareholders and 1 class of stock"
           }
         ],
         "advantages": [
           {
-            "text": "Limited liability for business debts"
+            "text": "Limits what owners owe"
           },
           {
-            "text": "Shareholders report their share of corporate profit or loss on their personal tax returns"
+            "text": "Lets shareholders report their share of corporate profit or loss on their personal tax returns"
           },
           {
-            "text": "Shareholders can use a corporate loss to offset income from other sources"
+            "text": "Lets shareholders use a corporate loss to offset income from other sources"
           }
         ],
         "disadvantages": [
           {
-            "text": "Venture capitals aren't willing to fund S-Corps or any other pass-through entity"
+            "text": "Venture capitals will not fund S-Corps or any other pass-through entity"
           },
           {
-            "text": "Income must be allocated to owners according to their ownership interests"
+            "text": "An S-Corp must split income among owners based on how much of the company each one owns"
           }
         ]
       },
@@ -161,13 +161,13 @@
         "displayName": "General Partnership",
         "simpleWords": [
           {
-            "text": "Two or more people sharing ownership of a single business"
+            "text": "Has 2 or more people sharing ownership of a single business"
           },
           {
             "text": "The partners manage the business and are responsible for all debts and obligations"
           },
           {
-            "text": "The details of this agreement should be written out formally to define the roles of each partner"
+            "text": "The partners should write their agreement formally to define each partner's role"
           }
         ],
         "advantages": [
