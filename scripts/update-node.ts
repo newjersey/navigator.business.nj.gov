@@ -1,7 +1,6 @@
 // Usage:
 // pnpm exec tsx ./scripts/update-node.ts [node_version]
 
-import { execSync } from "node:child_process";
 import { promises as fs } from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -39,9 +38,45 @@ async function fetchNodeReleases(): Promise<NodeRelease[]> {
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}: ${response.statusText}`);
     }
-    return (await response.json()) as NodeRelease[];
+    const releases: unknown = await response.json();
+    if (
+      !Array.isArray(releases) ||
+      !releases.every(
+        (release) =>
+          typeof release === "object" &&
+          release !== null &&
+          typeof release.version === "string" &&
+          /^v\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(release.version) &&
+          (typeof release.lts === "string" || release.lts === false),
+      )
+    ) {
+      throw new Error("Invalid Node.js releases response");
+    }
+    return releases;
   } catch (error) {
-    throw new Error(`Failed to fetch Node.js releases: ${error.message}`, { cause: error });
+    throw new Error("Failed to fetch Node.js releases", { cause: error });
+  }
+}
+
+async function fetchLatestPnpmVersion(): Promise<string> {
+  try {
+    const response = await fetch("https://registry.npmjs.org/pnpm/latest");
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+    }
+    const release: unknown = await response.json();
+    if (
+      typeof release !== "object" ||
+      release === null ||
+      !("version" in release) ||
+      typeof release.version !== "string" ||
+      !/^\d+\.\d+\.\d+$/.test(release.version)
+    ) {
+      throw new Error("Invalid pnpm release response");
+    }
+    return release.version;
+  } catch (error) {
+    throw new Error("Failed to fetch latest pnpm release", { cause: error });
   }
 }
 
@@ -121,74 +156,31 @@ export function resolveNodeVersion(nodeArg: string | undefined, releases: NodeRe
   return exactMatch.version.replace(/^v/, "");
 }
 
-/**
- * Reads the current Node.js version from .nvmrc
- *
- * @throws {Error} If .nvmrc cannot be read
- * @returns {Promise<string>} Current Node.js version (dots notation)
- */
-async function getCurrentNodeVersion(): Promise<string> {
-  try {
-    const nvmrcPath = path.resolve(".nvmrc");
-    const version = await fs.readFile(nvmrcPath, "utf8");
-    return version.trim();
-  } catch (error) {
-    throw new Error(`Failed to read .nvmrc: ${error.message}`, { cause: error });
+async function updateVersions(nodeVersion: string, pnpmVersion: string): Promise<void> {
+  const contents = await Promise.all(filesToUpdateDots.map((file) => fs.readFile(file, "utf8")));
+  const oldNodeVersion = contents[0].trim();
+  if (!/^\d+\.\d+\.\d+$/.test(oldNodeVersion)) {
+    throw new Error("Invalid Node.js version in .nvmrc");
   }
-}
 
-/**
- * Gets the current Git branch name
- *
- * @throws {Error} If Git command fails
- * @returns {string} Current Git branch name
- */
-function getCurrentBranchName(): string {
-  try {
-    return execSync("git rev-parse --abbrev-ref HEAD", {
-      encoding: "utf8",
-    }).trim();
-  } catch (error) {
-    throw new Error(`Failed to get current branch name: ${error.message}`, { cause: error });
+  const packageManager = /("packageManager"\s*:\s*")pnpm@\d+\.\d+\.\d+(?:\+[^"\s]+)?(")/;
+  const builderPnpm = /\bPNPM_VERSION=\d+\.\d+\.\d+\b/;
+  if (!packageManager.test(contents[1]) || !builderPnpm.test(contents[3])) {
+    throw new Error(
+      "Could not find the pnpm version pins in package.json and BuilderImage.Dockerfile",
+    );
   }
-}
 
-/**
- * Updates a file with the new Node.js version
- *
- * @param {string} filePath - Path to the file to update
- * @param {string} oldVersion - Old Node.js version
- * @param {string} newVersion - New Node.js version
- * @throws {Error} If file update fails
- */
-async function updateFile(filePath: string, oldVersion: string, newVersion: string): Promise<void> {
-  try {
-    const absolutePath = path.resolve(filePath);
-    let content = await fs.readFile(absolutePath, "utf8");
-    content = content.replace(new RegExp(oldVersion, "g"), newVersion);
-    await fs.writeFile(absolutePath, content, "utf8");
-    console.info(`✓ Updated ${filePath}`);
-  } catch (error) {
-    throw new Error(`Failed to update ${filePath}: ${error.message}`, { cause: error });
-  }
-}
+  const updates = contents.map((content) => content.replaceAll(oldNodeVersion, nodeVersion));
+  updates[0] = `${nodeVersion}\n`;
+  updates[1] = updates[1].replace(packageManager, `$1pnpm@${pnpmVersion}$2`);
+  updates[3] = updates[3].replace(builderPnpm, `PNPM_VERSION=${pnpmVersion}`);
 
-/**
- * Updates the verify:node script in package.json
- *
- * @param {string} filePath - Path to package.json
- * @throws {Error} If update fails
- */
-async function updateVerifyNodeScript(filePath: string): Promise<void> {
-  try {
-    const absolutePath = path.resolve(filePath);
-    const content = await fs.readFile(absolutePath, "utf8");
-    const jsonContent = JSON.parse(content);
-    jsonContent.scripts["verify:node"] = `check-node-version --node $(cat .nvmrc)`;
-    await fs.writeFile(absolutePath, `${JSON.stringify(jsonContent, null, 2)}\n`, "utf8");
-    console.info(`✓ Updated verify:node script in ${filePath}`);
-  } catch (error) {
-    throw new Error(`Failed to update verify:node script: ${error.message}`, { cause: error });
+  for (const [index, file] of filesToUpdateDots.entries()) {
+    if (updates[index] !== contents[index]) {
+      await fs.writeFile(file, updates[index], "utf8");
+      console.info(`✓ Updated ${file}`);
+    }
   }
 }
 
@@ -202,28 +194,18 @@ async function main() {
       throw new Error("Expected at most one Node.js version argument.");
     }
 
-    const currentBranch = getCurrentBranchName();
-    if (currentBranch !== "new-docker-image") {
-      throw new Error('You must be on the "new-docker-image" branch to run this script.');
-    }
+    const [releases, pnpmVersion] = await Promise.all([
+      fetchNodeReleases(),
+      fetchLatestPnpmVersion(),
+    ]);
+    const nodeVersion = resolveNodeVersion(args[0], releases);
+    console.info(`Updating to Node.js ${nodeVersion} and pnpm ${pnpmVersion}`);
 
-    const nodeVersion = resolveNodeVersion(args[0], await fetchNodeReleases());
-    console.info(`Updating to Node.js ${nodeVersion}`);
-
-    const oldNodeVersionDots = await getCurrentNodeVersion();
-
-    for (const filePath of filesToUpdateDots) {
-      await updateFile(filePath, oldNodeVersionDots, nodeVersion);
-    }
-
-    await fs.writeFile(path.resolve(".nvmrc"), `${nodeVersion}\n`, "utf8");
-    console.info(`✓ Updated .nvmrc to ${nodeVersion}`);
-
-    await updateVerifyNodeScript("package.json");
+    await updateVersions(nodeVersion, pnpmVersion);
 
     console.info("\nAll files updated successfully! 🎉");
   } catch (error) {
-    console.error("\n❌ Error:", error.message);
+    console.error("\n❌ Error:", error);
     console.error("\nUsage:");
     console.error("  ./scripts/update-node.ts                  # Latest LTS version");
     console.error("  ./scripts/update-node.ts 18              # Latest in 18.x line");

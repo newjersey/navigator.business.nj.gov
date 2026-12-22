@@ -36,68 +36,90 @@ test("rejects the obsolete npm version argument before updating files", () => {
   assert.match(result.stderr, /Expected at most one Node.js version argument/);
 });
 
-test("updates Node versions in an isolated checkout", () => {
+const updatedFiles = [
+  ".nvmrc",
+  "package.json",
+  "api/package.json",
+  "BuilderImage.Dockerfile",
+  "WebApp.Dockerfile",
+];
+
+function createFixture(): string {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "navigator-node-update-"));
+  fs.mkdirSync(path.join(directory, "api"));
+  fs.writeFileSync(path.join(directory, ".nvmrc"), "24.18.0\n");
+  fs.writeFileSync(
+    path.join(directory, "package.json"),
+    JSON.stringify({
+      engines: { node: ">=24.18.0" },
+      scripts: { "verify:node": "existing" },
+      packageManager: "pnpm@12.23.0",
+    }),
+  );
+  fs.writeFileSync(path.join(directory, "api/package.json"), '{"engines":{"node":">=24.18.0"}}');
+  fs.writeFileSync(
+    path.join(directory, "BuilderImage.Dockerfile"),
+    "FROM node:24.18.0\nRUN PNPM_VERSION=12.18.0 install\n",
+  );
+  fs.writeFileSync(path.join(directory, "WebApp.Dockerfile"), "FROM node:24.18.0\n");
+  return directory;
+}
+
+function runUpdater(directory: string, args: string[] = [], env: NodeJS.ProcessEnv = {}) {
+  const requireFromRoot = createRequire(path.join(process.cwd(), "package.json"));
+  return spawnSync(
+    process.execPath,
+    [
+      "--import",
+      requireFromRoot.resolve("tsx"),
+      "--import",
+      path.resolve("scripts/test-fixtures/mock-node-releases.mjs"),
+      path.resolve("scripts/update-node.ts"),
+      ...args,
+    ],
+    { cwd: directory, encoding: "utf8", env: { ...process.env, ...env } },
+  );
+}
+
+function readFixture(directory: string): string[] {
+  return updatedFiles.map((file) => fs.readFileSync(path.join(directory, file), "utf8"));
+}
+
+test("updates Node and pnpm without requiring a Git branch and is idempotent", () => {
+  const directory = createFixture();
   try {
-    const git = spawnSync("git", ["init", "--quiet", "--initial-branch=new-docker-image"], {
-      cwd: directory,
-      encoding: "utf8",
-    });
-    assert.equal(git.status, 0, git.stderr);
-    const commit = spawnSync(
-      "git",
-      [
-        "-c",
-        "user.name=Test",
-        "-c",
-        "user.email=test@example.com",
-        "-c",
-        "commit.gpgsign=false",
-        "-c",
-        "core.hooksPath=/dev/null",
-        "commit",
-        "--quiet",
-        "--allow-empty",
-        "-m",
-        "Initial commit",
-      ],
-      { cwd: directory, encoding: "utf8" },
-    );
-    assert.equal(commit.status, 0, commit.stderr);
-
-    fs.mkdirSync(path.join(directory, "api"));
-    fs.writeFileSync(path.join(directory, ".nvmrc"), "24.18.0\n");
-    fs.writeFileSync(
-      path.join(directory, "package.json"),
-      JSON.stringify({ engines: { node: ">=24.18.0" }, scripts: { "verify:node": "old" } }),
-    );
-    fs.writeFileSync(path.join(directory, "api/package.json"), '{"engines":{"node":">=24.18.0"}}');
-    for (const file of ["BuilderImage.Dockerfile", "WebApp.Dockerfile"]) {
-      fs.writeFileSync(path.join(directory, file), "FROM node:24.18.0\n");
-    }
-    const requireFromRoot = createRequire(path.join(process.cwd(), "package.json"));
-    const result = spawnSync(
-      process.execPath,
-      [
-        "--import",
-        requireFromRoot.resolve("tsx"),
-        "--import",
-        path.resolve("scripts/test-fixtures/mock-node-releases.mjs"),
-        path.resolve("scripts/update-node.ts"),
-        "22.9.0",
-      ],
-      { cwd: directory, encoding: "utf8" },
-    );
-
+    const result = runUpdater(directory);
     assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /Updating to Node.js 22.9.0/);
-    assert.doesNotMatch(result.stdout, /npm/);
-    assert.equal(fs.readFileSync(path.join(directory, ".nvmrc"), "utf8"), "22.9.0\n");
-    const root = JSON.parse(fs.readFileSync(path.join(directory, "package.json"), "utf8"));
+    assert.match(result.stdout, /Updating to Node.js 22.9.0 and pnpm 12.30.1/);
+    const [nvmrc, rootContent, api, builder, web] = readFixture(directory);
+    assert.equal(nvmrc, "22.9.0\n");
+    const root = JSON.parse(rootContent);
     assert.equal(root.engines.node, ">=22.9.0");
-    assert.equal(root.scripts["verify:node"], "check-node-version --node $(cat .nvmrc)");
-    for (const file of ["api/package.json", "BuilderImage.Dockerfile", "WebApp.Dockerfile"]) {
-      assert.match(fs.readFileSync(path.join(directory, file), "utf8"), /22\.9\.0/);
+    assert.equal(root.packageManager, "pnpm@12.30.1");
+    assert.equal(root.scripts["verify:node"], "existing");
+    assert.match(api, /22\.9\.0/);
+    assert.match(builder, /22\.9\.0/);
+    assert.match(builder, /PNPM_VERSION=12\.30\.1/);
+    assert.match(web, /22\.9\.0/);
+
+    const before = readFixture(directory);
+    const secondRun = runUpdater(directory, ["22.9.0"]);
+    assert.equal(secondRun.status, 0, secondRun.stderr);
+    assert.deepEqual(readFixture(directory), before);
+    assert.doesNotMatch(secondRun.stdout, /✓ Updated/);
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test("rejects invalid release responses without changing files", () => {
+  const directory = createFixture();
+  try {
+    const before = readFixture(directory);
+    for (const env of [{ MOCK_PNPM_VERSION: "invalid" }, { MOCK_INVALID_NODE: "1" }]) {
+      const result = runUpdater(directory, [], env);
+      assert.equal(result.status, 1);
+      assert.deepEqual(readFixture(directory), before);
     }
   } finally {
     fs.rmSync(directory, { recursive: true, force: true });
