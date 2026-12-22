@@ -313,28 +313,8 @@ echo ""
 echo "=== [3/7] Python environment (uv) ==="
 # ============================================================
 
-UV_VERSION="$(sed -nE 's/^required-version = "==([0-9]+\.[0-9]+\.[0-9]+)"$/\1/p' pyproject.toml)"
-if [[ ! "$UV_VERSION" =~ '^[0-9]+\.[0-9]+\.[0-9]+$' ]]; then
-    echo "Error: Expected an exact uv required-version in pyproject.toml."
-    exit 1
-fi
-
-if command -v uv &> /dev/null; then
-    echo "uv is installed."
-    uv --version
-else
-    echo "uv is not installed. Installing version $UV_VERSION..."
-    # https://docs.astral.sh/uv/getting-started/installation/
-    fetch_url "https://astral.sh/uv/${UV_VERSION}/install.sh" | sh
-    # Add uv to PATH for the rest of this session
-    export PATH="$HOME/.local/bin:$PATH"
-fi
-
-if [ "$(uv --version | awk '{print $2}')" != "$UV_VERSION" ]; then
-    echo "Error: This project requires uv $UV_VERSION; found $(command -v uv)."
-    echo "Install the pinned version and ensure it comes first in PATH. See README.md."
-    exit 1
-fi
+source scripts/setup-uv.sh
+setup_uv "$PWD"
 
 # Install the Python version pinned in .python-version (like nvm reads .nvmrc)
 uv python install
