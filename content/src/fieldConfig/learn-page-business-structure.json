@@ -175,15 +175,15 @@
             "text": "Simple and inexpensive to create and operate"
           },
           {
-            "text": "Partners report profit or loss on their personal tax returns"
+            "text": "Lets partners report profit or loss on their personal tax returns"
           }
         ],
         "disadvantages": [
           {
-            "text": "Partners are personally liable for business debts"
+            "text": "Makes partners personally liable for business debts"
           },
           {
-            "text": "Owner is personally liable for partners' or employees' actions"
+            "text": "The owner is personally liable for partners' or employees' actions"
           }
         ]
       },
@@ -192,21 +192,21 @@
         "displayName": "Nonprofit",
         "simpleWords": [
           {
-            "text": "It is a type of C-Corp"
+            "text": "A type of C-Corp"
           },
           {
-            "text": "Unlike for-profits companies, they have a mission to benefit the public rather than generating profit, including religious, charitable, educational, scientific, or social welfare causes"
+            "text": "Works to benefit the public rather than generating profit, including religious, charitable, educational, scientific, or social welfare causes"
           },
           {
-            "text": "Because they serve the public good, it can qualify for tax-exempt status with the IRS"
+            "text": "Serves the public good, so it can qualify for tax-exempt status with the IRS"
           }
         ],
         "advantages": [
           {
-            "text": "Personal liability protection"
+            "text": "Protects its owners and leaders from personal liability"
           },
           {
-            "text": "No federal or state corporate income tax for 501(c)(3) organizations"
+            "text": "501(c)(3) nonprofits pay no federal or state corporate income tax"
           }
         ],
         "disadvantages": [
@@ -217,7 +217,7 @@
             "text": "Members of the board of trustees can't be paid for their service"
           },
           {
-            "text": "You must manage a lot of paperwork and record keeping to remain compliant with the IRS and ensure that you are transparent about business operations"
+            "text": "Must manage a lot of paperwork and records to follow IRS rules"
           }
         ]
       },
@@ -226,38 +226,38 @@
         "displayName": "Limited Partnership (LP)",
         "simpleWords": [
           {
-            "text": "It has both limited and general partners"
+            "text": "Has both limited and general partners"
           },
           {
             "text": "The general partners own and operate the business"
           },
           {
-            "text": "Limited partners invest in the business but have limited liability and limited input in its management"
+            "text": "Limited partners invest in the business, but have limited liability and limited say in how it runs "
           },
           {
-            "text": "These business types are not usually used for retail or services"
+            "text": "Not usually used for retail or service businesses"
           }
         ],
         "advantages": [
           {
-            "text": "No mandatory corporate formalities, such as annual meetings or corporate filings"
+            "text": "Does not require formalities, such as annual meetings or corporate filings"
           },
           {
-            "text": "Personal liability of limited partners is limited to capital contributions"
+            "text": "Restricts personal liability of limited partners to capital contributions"
           },
           {
-            "text": "Limited partners don’t have to pay self-employment tax as general partners do"
+            "text": "Lets limited partners skip the self-employment tax that general partners pay"
           }
         ],
         "disadvantages": [
           {
-            "text": "General partners are responsible for their liability as well as the liabilities of any of the limited partners"
+            "text": "Makes general partners responsible for their own liability and the liabilities of any of the limited partners"
           },
           {
-            "text": "Limited partners are silent partners and cannot participate in management"
+            "text": "Keeps limited partners silent partners, so they cannot take part in management"
           },
           {
-            "text": "Limited partners can lose their status and be held personally responsible for business liabilities if they’re found to be actively involved in the management of the business"
+            "text": "Can make a limited partner personally liable for business debt if they take an active part in management"
           }
         ]
       },
@@ -266,35 +266,35 @@
         "displayName": "Limited Liability Partnership (LLP)",
         "simpleWords": [
           {
-            "text": "They are similar to limited partnerships, but in an LLP even the general partners have limited liability"
+            "text": "Similar to limited partnerships, but even the general partners have limited liability"
           },
           {
-            "text": "They are not responsible for the malpractice of the other partners"
+            "text": "A partner in an LLP is not responsible for the malpractice of other partners"
           },
           {
-            "text": "These business types are not usually used for retail or services"
+            "text": "Not usually used for retail or service businesses"
           }
         ],
         "advantages": [
           {
-            "text": "The personal liability in an LLP is limited to your capital contribution"
+            "text": "Limits each partners’ liability to the money they put in"
           },
           {
-            "text": "It is not required to maintain corporate formalities, such as annual meetings or corporate filings"
+            "text": "Does not require formalities such as annual meetings or corporate filings"
           },
           {
-            "text": "All partners can conduct business for the LLP and participate in management duties"
+            "text": "Lets all partners conduct business for the LLP and take part in management duties"
           },
           {
-            "text": "LLPs are pass-through entities, meaning the LLP doesn’t pay taxes for the business entity"
+            "text": "Are pass-through entities, so the businessP doesn’t pay taxes for the business entity"
           },
           {
-            "text": "Profits are “passed” to the partners and taxed as personal income"
+            "text": "Passes profits to the partners, who pay tax on them as personal income"
           }
         ],
         "disadvantages": [
           {
-            "text": "Any partner in the LLP that is actively involved in the management of the business can lose their limited liability status"
+            "text": "An LLP can take away a partner’s limited liability if that partner takes an active part in managing the business"
           }
         ]
       }
