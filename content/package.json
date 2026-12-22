@@ -29,7 +29,7 @@
     "cspell": "9.8.0",
     "rimraf": "6.1.6",
     "tsconfig-paths": "4.2.0",
-    "tsx": "4.23.15",
+    "tsx": "4.23.16",
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "vitest": "5.1.2"
   }

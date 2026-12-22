@@ -140,7 +140,7 @@
     "storybook": "11.0.7",
     "style-loader": "4.0.0",
     "ts-node": "10.9.2",
-    "tsx": "4.23.15",
+    "tsx": "4.23.16",
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "vite": "8.4.2",
     "webpack": "5.114.1"
