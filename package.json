@@ -233,7 +233,7 @@
     "wiremock": "3.13.2"
   },
   "engines": {
-    "node": ">=26.14.0"
+    "node": ">=26.15.1"
   },
   "repository": {
     "type": "git",
@@ -248,5 +248,5 @@
   "lint-staged": {
     "*.{js,mjs,cjs,mts,cts,jsx,ts,tsx,css,scss,json,jsonc,yml,yaml,md,html}": "biome check --write --error-on-warnings --no-errors-on-unmatched"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.30.1"
 }
