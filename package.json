@@ -75,7 +75,7 @@
     "@types/mdast": "4.0.4",
     "airtable": "0.12.2",
     "aws-amplify": "6.19.0",
-    "axios": "1.22.0",
+    "axios": "1.23.0",
     "babel-jest": "30.5.2",
     "constructs": "10.8.1",
     "cors": "2.8.6",
