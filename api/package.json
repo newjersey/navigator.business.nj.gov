@@ -99,6 +99,6 @@
     "tsx": "4.23.16",
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "webpack": "5.114.1",
-    "wiremock": "3.13.2"
+    "wiremock": "3.13.3"
   }
 }
