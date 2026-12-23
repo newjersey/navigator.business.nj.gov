@@ -1,3 +1,11 @@
+## [2026.31.2](https://github.com/newjersey/navigator.business.nj.gov/compare/v2026.31.1...v2026.31.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** update dependency next to v16.5.3 ([21344fb](https://github.com/newjersey/navigator.business.nj.gov/commit/21344fbe3758ef5f660b30a4888820fb413d5f19))
+* **deps:** update dependency tsx to v4.23.16 ([d1cee63](https://github.com/newjersey/navigator.business.nj.gov/commit/d1cee634b4e8ed9ee9d06f7bea3a648411303825))
+
 ## [2026.31.1](https://github.com/newjersey/navigator.business.nj.gov/compare/v2026.31.0...v2026.31.1) (2026-12-18)
 
 
