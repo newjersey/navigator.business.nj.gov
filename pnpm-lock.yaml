@@ -198,17 +198,17 @@ importers:
   .:
     dependencies:
       '@aws-crypto/client-node':
-        specifier: 4.2.4
-        version: 4.2.4
+        specifier: 5.0.2
+        version: 5.0.2
       '@aws-crypto/material-management-node':
-        specifier: 4.2.4
-        version: 4.2.4
+        specifier: 5.0.2
+        version: 5.0.2
       '@aws-crypto/serialize':
-        specifier: 4.2.4
-        version: 4.2.4
+        specifier: 5.0.2
+        version: 5.0.2
       '@aws-crypto/sha256-browser':
-        specifier: 5.2.0
-        version: 5.2.0
+        specifier: 6.0.1
+        version: 6.0.1
       '@aws-sdk/client-cloudwatch':
         specifier: 3.1185.0
         version: 3.1185.0
@@ -766,14 +766,14 @@ importers:
   api:
     dependencies:
       '@aws-crypto/client-node':
-        specifier: 4.2.4
-        version: 4.2.4
+        specifier: 5.0.2
+        version: 5.0.2
       '@aws-crypto/material-management-node':
-        specifier: 4.2.4
-        version: 4.2.4
+        specifier: 5.0.2
+        version: 5.0.2
       '@aws-crypto/serialize':
-        specifier: 4.2.4
-        version: 4.2.4
+        specifier: 5.0.2
+        version: 5.0.2
       '@aws-sdk/client-cloudwatch':
         specifier: 3.1185.0
         version: 3.1185.0
@@ -1257,8 +1257,8 @@ importers:
   web:
     dependencies:
       '@aws-crypto/sha256-browser':
-        specifier: 5.2.0
-        version: 5.2.0
+        specifier: 6.0.1
+        version: 6.0.1
       '@aws-sdk/s3-request-presigner':
         specifier: 3.1185.0
         version: 3.1185.0
@@ -1669,66 +1669,73 @@ packages:
       - jsonschema
       - semver
 
-  '@aws-crypto/branch-keystore-node@4.2.4':
-    resolution: {integrity: sha512-fMkNjKgJMNIbhB5r7x8Cz6bR8fUAj1puHs8sBil9ZvZjjgARRcDmEdFhy2M8kVtYtUjSjeteBtizgHvK1XW7ig==}
+  '@aws-crypto/branch-keystore-node@5.0.2':
+    resolution: {integrity: sha512-Bpfa2DUHbcjj4XrZkgxldCUCeK+lZyQ/oSi3bapFJq4vHA+yA55ax2LbMZg2IP7ht6uH4kRG+iqWo5HPT5d+AQ==}
 
-  '@aws-crypto/cache-material@4.2.4':
-    resolution: {integrity: sha512-y4hw8o/qjy0k6mGmLcDIpzRw2bYAj/SBcCL7Wy7D8HWjA1Rseiunwm7/lRDErpVAQ+753RMp3QJsP4KNIUZoEA==}
+  '@aws-crypto/cache-material@5.0.2':
+    resolution: {integrity: sha512-IYddhLIE6QownHsr3g8sjAmQxt7t5R2tIeHRu3OBynswqqSEM1i3dIjnbZADYvKIv7mb9ye7hHZw6NbqS02ucw==}
 
-  '@aws-crypto/caching-materials-manager-node@4.2.4':
-    resolution: {integrity: sha512-tf4vAGv9rGZoNg53sXQbxEbUIWzNion7AatCpTHkOygtGfoYWZZ/3cn99dgtxHXdlDWBWrvzeYE0h60OlRFgFA==}
+  '@aws-crypto/caching-materials-manager-node@5.0.2':
+    resolution: {integrity: sha512-FuCaTjuTUu/g0o0AAn8nIniB1HknLSg1Gt/28nCmTJKzTRBkoktt5Y4fSOQjN/2uGJH10QqGyT5E46P2ja17sA==}
 
-  '@aws-crypto/client-node@4.2.4':
-    resolution: {integrity: sha512-w14L7w8Ct8RVK3RFTvaaO8txXsqiU9fXz7ROYHa2VRsU9bLrzlDN/gvFtL6vHsTy7U/TfnBBnh6+Jz9j9o9WWQ==}
+  '@aws-crypto/client-node@5.0.2':
+    resolution: {integrity: sha512-MH4IAmIIJ/BMnSBCAPO6APRdapy7gEShRRLrvFV/a3VA7e92pjgej6UG8GDEWHgEpvGng2Jg67ysThlkyFcATw==}
 
-  '@aws-crypto/decrypt-node@4.2.4':
-    resolution: {integrity: sha512-gu5EFL/3sRg7af+v2u3WMKQ/lYUkAGYqpq6xeM9VhSLZXU1qanDRwZGvP6KWmcqpSt6tYWPwPwuxNnalaKZjTA==}
+  '@aws-crypto/decrypt-node@5.0.2':
+    resolution: {integrity: sha512-CCXjVeXIsMynlXxyNRmjYelazWYrtxSNVQuZuSyFxqIWIbbmSoY5ecmF3e6s7Qq2gUeiJsKexwb0y+0WvmZ4Qw==}
 
-  '@aws-crypto/encrypt-node@4.2.4':
-    resolution: {integrity: sha512-Yb2Y1qaE0nY9O3NvSgzkekCJX46aAz+bYzO4P8x7xQYuB36DUHXKe4iix3w5MfZU4rwLjBCIQYNvjTHtPrfLWA==}
+  '@aws-crypto/encrypt-node@5.0.2':
+    resolution: {integrity: sha512-PQq1rJ2spoQSd1xX/r/1yEfycjp05JSewytyEizKyaxhOT6zaG01h9kBWJhf68CKPUw68uMBKoWrB4fDw+oq3Q==}
 
-  '@aws-crypto/hkdf-node@4.2.4':
-    resolution: {integrity: sha512-ZxLFLKey0Zj1gWapH0+XMbYfn7og3U/Julb5bsJvMZ4JXexoUAvlu+IkkT8BU8Zw175GmqObKg5I+pP9LESJ/g==}
+  '@aws-crypto/hkdf-node@5.0.2':
+    resolution: {integrity: sha512-VJC1zsQ9e/u/ru0Gtk0MTXmokzWzNgc0d9txqwLK/ZQT0LzHDDsrdvNqLmXnu9u+Wx3/E+hB17ZDnmaTpsklYQ==}
 
-  '@aws-crypto/kdf-ctr-mode-node@4.2.4':
-    resolution: {integrity: sha512-shLX2IKCojBoq/I81fqf2wHTZEIXvbdQ97226OPF9OOpNj4aFeBVdXtf+sujFHlyOmfqV8zv5rJypBfkZDGq+w==}
+  '@aws-crypto/kdf-ctr-mode-node@5.0.2':
+    resolution: {integrity: sha512-b2gxEa4zF+kvVyS35TdvxYBfwKaTE18wfZFNvBqYzNymAS3PtYMEah50DxGhvb35U/3j5pXBugTb6cfZ1qHwpQ==}
 
-  '@aws-crypto/kms-keyring-node@4.2.4':
-    resolution: {integrity: sha512-Bjz8DGtqoL9JkEAR0fuLc15eNrJFx1diiXegYOZsfWN9ZtN5RVO8UhmSFtM48ZE5zcDcutzBf+gsV7Zl0rJCmA==}
+  '@aws-crypto/kms-keyring-node@5.0.2':
+    resolution: {integrity: sha512-AL1Gtz69EILFlwNSEStRr87MwalkLnV3znRDVeCFNV0A5SwRT3FVPj6m1r8+/ExGsVbp+IFG/oemlITmScBmtQ==}
 
-  '@aws-crypto/kms-keyring@4.2.4':
-    resolution: {integrity: sha512-JGR38rBepH+eeUcdx021ZBQHGhBrZvPWJLX+OgLh43IQyqepT5cUPWlJNxBCR1YvVL7/rn0iOVutnvKrV8XKGQ==}
+  '@aws-crypto/kms-keyring@5.0.2':
+    resolution: {integrity: sha512-05iY+lmtkDUNP+2awmTdaSRU6MkmqurqurArHhrMG27bN6VNf+PtspAUlN1K+LPhhhY6TQY/zNLxGpIzLFdcMw==}
 
-  '@aws-crypto/material-management-node@4.2.4':
-    resolution: {integrity: sha512-XtktACylZRE21bcAi59M/wZTjlZxeQdj5CrFfOCmxiewle3L5gePAXUTjXQ4sr3JByjhQrUSNdVJQjE8rxSCVg==}
+  '@aws-crypto/material-management-node@5.0.2':
+    resolution: {integrity: sha512-36DOENaITlydQ6xduVGpX3G9U67n/tpLUT9QGDH75kAhhK7s1RJcBrLJ4Bhz3piRL4D5FkY18h4AXfqQlw3BoA==}
 
-  '@aws-crypto/material-management@4.2.4':
-    resolution: {integrity: sha512-wCot8jAhy0tTW+9yMXDCIGG8qMEBVnu1r/YaqxNMe4AoaK2F2fRX4/8SiGg/SukaG+UOyC0mrEdZwqJZSIgZVw==}
+  '@aws-crypto/material-management@5.0.2':
+    resolution: {integrity: sha512-LyrgDGPfd4w/ZRgsqGYAH+i0hbYNllk8VWd5ZkRd/ofFmlmm5UfTiirxOzVYTN8QmRhgwWvVhtCkN9Ipyn4hPw==}
 
-  '@aws-crypto/raw-aes-keyring-node@4.2.4':
-    resolution: {integrity: sha512-YN8VQAAyNYvXaCJm1nArdPWOLmr8/49YUyBJc11q5HNuhGkHj1f88xrfYAaugAQ4GdXBB2iCLzorI4L25rSX9Q==}
+  '@aws-crypto/raw-aes-keyring-node@5.0.2':
+    resolution: {integrity: sha512-BuYJQq1Q1RJAkaxXj/VAT2nQCC1t4v3tChE44jHNm0S2afID/A2ChvMtJb/bvWNMgvoIB+sViV5ieG6Rk/RqJQ==}
 
-  '@aws-crypto/raw-keyring@4.2.4':
-    resolution: {integrity: sha512-qhXJAQJYy0xqX9fccNJMsg9Dk3nPLa1rx1wim7kuUYgN5OV2cn9pesR/Y264RfrWE+e7Kcq70dcOCof3GPz3AQ==}
+  '@aws-crypto/raw-keyring@5.0.2':
+    resolution: {integrity: sha512-ITtsg+HmvVe1wISGtVElKMCtvnR+lNYT+2bkuxKLvRmo4mBXqc76A5fl+XcJK4hp5ZYqJp9aQeolVGja587e6A==}
 
-  '@aws-crypto/raw-rsa-keyring-node@4.2.4':
-    resolution: {integrity: sha512-0UJ3mAmn2bXBJufJPJq123aQ85quvF+fJ8x2MLrL0pqXKX2tEyYQUkW4vw0b5crHHXuUqDuUFBvIVvRGmtGkQA==}
+  '@aws-crypto/raw-rsa-keyring-node@5.0.2':
+    resolution: {integrity: sha512-wM8HB9lkUb5o3c299hL51x55j8yVMvZRZaj0YLTwg4qVl+4pYCjY/rbo9iRDQA1VDm/Une9By77c2FcoQjWEug==}
 
-  '@aws-crypto/serialize@4.2.4':
-    resolution: {integrity: sha512-y8EU4ahcR3Plhpycgd4GH754SKOEb88A18AUS3i0erIgx2fnL0xXITNUgG791INv1ge41L6l3O9fzMX25kL2Vg==}
+  '@aws-crypto/serialize@5.0.2':
+    resolution: {integrity: sha512-TKFABiTVow9VYk0m1nUKQYzj/DYG6x7HquBuva+VByFO5rJDxdsPrHNehTXgcQop3Huz5juP/vwrJK4F9/vMpg==}
 
-  '@aws-crypto/sha256-browser@5.2.0':
-    resolution: {integrity: sha512-AXfN/lGotSQwu6HNcEsIASo7kWXZ5HYWvfOmSNKDsEqC4OashTp8alTmaz+F7TC2L083SFv5RdB+qU3Vs1kZqw==}
+  '@aws-crypto/sha256-browser@6.0.1':
+    resolution: {integrity: sha512-yYztItmiDG3Sb2aYpDdcJl2k/qS5BqMON5h8aX++fl2mxQVaOqMyhSOSBPHUd+sYnX7gw50kjg/cLe3UIU+TMA==}
 
   '@aws-crypto/sha256-js@5.2.0':
     resolution: {integrity: sha512-FFQQyu7edu4ufvIZ+OadFpHHOt+eSTBaYaki44c+akjg7qZg9oOQeLlk77F6tSYqjDAFClrHJk9tMf0HdVyOvA==}
     engines: {node: '>=16.0.0'}
 
-  '@aws-crypto/supports-web-crypto@5.2.0':
-    resolution: {integrity: sha512-iAvUotm021kM33eCdNfwIN//F77/IADDSs58i+MDaOqFrVjZo9bAal0NK7HurRuWLLpF1iLX7gbWrjHjeo+YFg==}
+  '@aws-crypto/sha256-js@6.0.1':
+    resolution: {integrity: sha512-mCuicv5ytI6EeyXFLFZLf0rkSrlT7LjU2iQKtFdzwcz9DCh1sfvItBLYWZN06kfwGbjyG3gZ7eAGZLilxZ/YTQ==}
+    engines: {node: '>=18.0.0'}
+
+  '@aws-crypto/supports-web-crypto@6.0.1':
+    resolution: {integrity: sha512-gzfxKwb1Q6ONiaP/BD2x/sJQ8IYu8z8kd8xxfyG8/31igKQQbRbg8f4oX5W3LKV/yj8QAa0ZMkUYivxqtIsnLw==}
 
   '@aws-crypto/util@5.2.0':
     resolution: {integrity: sha512-4RkU9EsI6ZpBve5fseQlGNUWKMa1RLPQ1dnjnQoe07ldfIzcsGb5hC5W0Dm7u423KWzawlrpbjXBrXCEv9zazQ==}
+
+  '@aws-crypto/util@6.0.1':
+    resolution: {integrity: sha512-K9EMCgWbnoFW4bbM8E/QoQUYWB/yosMVfgKOY5EeRwpS7GVmtoZ4128hnRinYakHCWNUNrYrmnu2+VvNJl2UKA==}
 
   '@aws-sdk/checksums@3.1003.0':
     resolution: {integrity: sha512-W8qHobioYECJiH7Z6VvkFhkvpFKvN0Uup4MMYvSdWypZvHyd2bmeRwjpI/UWPHOUbYgU6RzoW39pr5YTkloj5Q==}
@@ -1874,6 +1881,10 @@ packages:
     peerDependenciesMeta:
       '@aws-sdk/client-sso-oidc':
         optional: true
+
+  '@aws-sdk/types@3.413.0':
+    resolution: {integrity: sha512-j1xib0f/TazIFc5ySIKOlT1ujntRbaoG4LJFeEezz4ji03/wSJMI8Vi4KjzpBp8J1tTu0oRDnsxRIGixsUBeYQ==}
+    engines: {node: '>=14.0.0'}
 
   '@aws-sdk/types@3.975.2':
     resolution: {integrity: sha512-i5x3rnVFwM3ILVRDwCYDEFME/ij1peaqXyS0QiQprTMlUSkjIDp/YQ54KvUkKSjowovJstHVkqafog25RzfTTg==}
@@ -5134,6 +5145,10 @@ packages:
   '@smithy/util-utf8@3.0.0':
     resolution: {integrity: sha512-rUeT12bxFnplYDe815GXbq/oixEGHfRFFtcTF3YdDi/JaENIM6aSYYLJydG83UNzLXeRI5K8abYd/8Sp/QM0kA==}
     engines: {node: '>=16.0.0'}
+
+  '@smithy/util-utf8@4.5.2':
+    resolution: {integrity: sha512-7wNWV7SugHpcMA7uzEawJNpE0GrasXM7a9E+1+Wm6NxVuDClESac/AKt+G7jMZNUz5vBLWqKlqVV7Sv7AtUr6Q==}
+    engines: {node: '>=18.0.0'}
 
   '@so-ric/colorspace@1.1.6':
     resolution: {integrity: sha512-/KiKkpHNOBgkFJwu9sh48LkHSMYGyuTcSFK/qMBdnOAlrRJzRSXAOFB5qwzaVQuDl8wAvHVMkaASQDReTahxuw==}
@@ -13220,6 +13235,9 @@ packages:
   tslib@1.14.1:
     resolution: {integrity: sha512-Xni35NKzjgMrwevysHTCArtLDpPvye8zV/0E4EyYn43P7/7qvQwPh9BGkHewbMulVntbigmcT7rdX3BNo9wRJg==}
 
+  tslib@2.6.3:
+    resolution: {integrity: sha512-xNvxJEOUiWPGhUuUdQgAJPKOOJfGnIyKySOc09XkKsgdUV/3E2zvwZYdejjmRgPCgcym1juLH3226yA7sEFJKQ==}
+
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
@@ -14211,9 +14229,9 @@ snapshots:
 
   '@aws-cdk/cloud-assembly-schema@55.7.0': {}
 
-  '@aws-crypto/branch-keystore-node@4.2.4':
+  '@aws-crypto/branch-keystore-node@5.0.2':
     dependencies:
-      '@aws-crypto/kms-keyring': 4.2.4
+      '@aws-crypto/kms-keyring': 5.0.2
       '@aws-sdk/client-dynamodb': 3.1185.0
       '@aws-sdk/client-kms': 3.1194.0
       '@aws-sdk/util-dynamodb': 3.996.9(@aws-sdk/client-dynamodb@3.1185.0)
@@ -14223,70 +14241,70 @@ snapshots:
       - '@aws-sdk/client-sso-oidc'
       - '@aws-sdk/client-sts'
 
-  '@aws-crypto/cache-material@4.2.4':
+  '@aws-crypto/cache-material@5.0.2':
     dependencies:
-      '@aws-crypto/material-management': 4.2.4
-      '@aws-crypto/serialize': 4.2.4
+      '@aws-crypto/material-management': 5.0.2
+      '@aws-crypto/serialize': 5.0.2
       '@types/lru-cache': 5.1.1
       lru-cache: 6.0.0
       tslib: 2.9.1
 
-  '@aws-crypto/caching-materials-manager-node@4.2.4':
+  '@aws-crypto/caching-materials-manager-node@5.0.2':
     dependencies:
-      '@aws-crypto/cache-material': 4.2.4
-      '@aws-crypto/material-management-node': 4.2.4
+      '@aws-crypto/cache-material': 5.0.2
+      '@aws-crypto/material-management-node': 5.0.2
       tslib: 2.9.1
 
-  '@aws-crypto/client-node@4.2.4':
+  '@aws-crypto/client-node@5.0.2':
     dependencies:
-      '@aws-crypto/branch-keystore-node': 4.2.4
-      '@aws-crypto/caching-materials-manager-node': 4.2.4
-      '@aws-crypto/decrypt-node': 4.2.4
-      '@aws-crypto/encrypt-node': 4.2.4
-      '@aws-crypto/kms-keyring': 4.2.4
-      '@aws-crypto/kms-keyring-node': 4.2.4
-      '@aws-crypto/material-management-node': 4.2.4
-      '@aws-crypto/raw-aes-keyring-node': 4.2.4
-      '@aws-crypto/raw-rsa-keyring-node': 4.2.4
+      '@aws-crypto/branch-keystore-node': 5.0.2
+      '@aws-crypto/caching-materials-manager-node': 5.0.2
+      '@aws-crypto/decrypt-node': 5.0.2
+      '@aws-crypto/encrypt-node': 5.0.2
+      '@aws-crypto/kms-keyring': 5.0.2
+      '@aws-crypto/kms-keyring-node': 5.0.2
+      '@aws-crypto/material-management-node': 5.0.2
+      '@aws-crypto/raw-aes-keyring-node': 5.0.2
+      '@aws-crypto/raw-rsa-keyring-node': 5.0.2
       tslib: 2.9.1
     transitivePeerDependencies:
       - '@aws-sdk/client-sso-oidc'
       - '@aws-sdk/client-sts'
 
-  '@aws-crypto/decrypt-node@4.2.4':
+  '@aws-crypto/decrypt-node@5.0.2':
     dependencies:
-      '@aws-crypto/material-management-node': 4.2.4
-      '@aws-crypto/serialize': 4.2.4
+      '@aws-crypto/material-management-node': 5.0.2
+      '@aws-crypto/serialize': 5.0.2
       '@types/duplexify': 3.6.5
       duplexify: 4.1.3
       readable-stream: 3.6.2
       tslib: 2.9.1
 
-  '@aws-crypto/encrypt-node@4.2.4':
+  '@aws-crypto/encrypt-node@5.0.2':
     dependencies:
-      '@aws-crypto/material-management-node': 4.2.4
-      '@aws-crypto/serialize': 4.2.4
+      '@aws-crypto/material-management-node': 5.0.2
+      '@aws-crypto/serialize': 5.0.2
       '@types/duplexify': 3.6.5
       duplexify: 4.1.3
       readable-stream: 3.6.2
       tslib: 2.9.1
 
-  '@aws-crypto/hkdf-node@4.2.4':
+  '@aws-crypto/hkdf-node@5.0.2':
     dependencies:
       tslib: 2.9.1
 
-  '@aws-crypto/kdf-ctr-mode-node@4.2.4':
+  '@aws-crypto/kdf-ctr-mode-node@5.0.2':
     dependencies:
       tslib: 2.9.1
 
-  '@aws-crypto/kms-keyring-node@4.2.4':
+  '@aws-crypto/kms-keyring-node@5.0.2':
     dependencies:
-      '@aws-crypto/branch-keystore-node': 4.2.4
-      '@aws-crypto/cache-material': 4.2.4
-      '@aws-crypto/kdf-ctr-mode-node': 4.2.4
-      '@aws-crypto/kms-keyring': 4.2.4
-      '@aws-crypto/material-management-node': 4.2.4
-      '@aws-crypto/serialize': 4.2.4
+      '@aws-crypto/branch-keystore-node': 5.0.2
+      '@aws-crypto/cache-material': 5.0.2
+      '@aws-crypto/kdf-ctr-mode-node': 5.0.2
+      '@aws-crypto/kms-keyring': 5.0.2
+      '@aws-crypto/material-management-node': 5.0.2
+      '@aws-crypto/serialize': 5.0.2
       '@aws-sdk/client-dynamodb': 3.1185.0
       '@aws-sdk/client-kms': 3.1194.0
       tslib: 2.9.1
@@ -14294,61 +14312,61 @@ snapshots:
       - '@aws-sdk/client-sso-oidc'
       - '@aws-sdk/client-sts'
 
-  '@aws-crypto/kms-keyring@4.2.4':
+  '@aws-crypto/kms-keyring@5.0.2':
     dependencies:
-      '@aws-crypto/material-management': 4.2.4
+      '@aws-crypto/material-management': 5.0.2
       tslib: 2.9.1
 
-  '@aws-crypto/material-management-node@4.2.4':
+  '@aws-crypto/material-management-node@5.0.2':
     dependencies:
-      '@aws-crypto/hkdf-node': 4.2.4
-      '@aws-crypto/material-management': 4.2.4
-      '@aws-crypto/serialize': 4.2.4
+      '@aws-crypto/hkdf-node': 5.0.2
+      '@aws-crypto/material-management': 5.0.2
+      '@aws-crypto/serialize': 5.0.2
       tslib: 2.9.1
 
-  '@aws-crypto/material-management@4.2.4':
+  '@aws-crypto/material-management@5.0.2':
     dependencies:
       asn1.js: 5.4.1
       bn.js: 5.2.5
       tslib: 2.9.1
       uuid: 11.1.1
 
-  '@aws-crypto/raw-aes-keyring-node@4.2.4':
+  '@aws-crypto/raw-aes-keyring-node@5.0.2':
     dependencies:
-      '@aws-crypto/material-management-node': 4.2.4
-      '@aws-crypto/raw-keyring': 4.2.4
-      '@aws-crypto/serialize': 4.2.4
+      '@aws-crypto/material-management-node': 5.0.2
+      '@aws-crypto/raw-keyring': 5.0.2
+      '@aws-crypto/serialize': 5.0.2
       tslib: 2.9.1
 
-  '@aws-crypto/raw-keyring@4.2.4':
+  '@aws-crypto/raw-keyring@5.0.2':
     dependencies:
-      '@aws-crypto/material-management': 4.2.4
-      '@aws-crypto/serialize': 4.2.4
+      '@aws-crypto/material-management': 5.0.2
+      '@aws-crypto/serialize': 5.0.2
       tslib: 2.9.1
 
-  '@aws-crypto/raw-rsa-keyring-node@4.2.4':
+  '@aws-crypto/raw-rsa-keyring-node@5.0.2':
     dependencies:
-      '@aws-crypto/material-management-node': 4.2.4
-      '@aws-crypto/raw-keyring': 4.2.4
+      '@aws-crypto/material-management-node': 5.0.2
+      '@aws-crypto/raw-keyring': 5.0.2
       tslib: 2.9.1
 
-  '@aws-crypto/serialize@4.2.4':
+  '@aws-crypto/serialize@5.0.2':
     dependencies:
-      '@aws-crypto/material-management': 4.2.4
+      '@aws-crypto/material-management': 5.0.2
       asn1.js: 5.4.1
       bn.js: 5.2.5
       tslib: 2.9.1
       uuid: 11.1.1
 
-  '@aws-crypto/sha256-browser@5.2.0':
+  '@aws-crypto/sha256-browser@6.0.1':
     dependencies:
-      '@aws-crypto/sha256-js': 5.2.0
-      '@aws-crypto/supports-web-crypto': 5.2.0
-      '@aws-crypto/util': 5.2.0
-      '@aws-sdk/types': 3.975.2
+      '@aws-crypto/sha256-js': 6.0.1
+      '@aws-crypto/supports-web-crypto': 6.0.1
+      '@aws-crypto/util': 6.0.1
+      '@aws-sdk/types': 3.413.0
       '@aws-sdk/util-locate-window': 3.965.10
-      '@smithy/util-utf8': 2.3.0
-      tslib: 2.9.1
+      '@smithy/util-utf8': 4.5.2
+      tslib: 2.6.3
 
   '@aws-crypto/sha256-js@5.2.0':
     dependencies:
@@ -14356,15 +14374,27 @@ snapshots:
       '@aws-sdk/types': 3.975.2
       tslib: 2.9.1
 
-  '@aws-crypto/supports-web-crypto@5.2.0':
+  '@aws-crypto/sha256-js@6.0.1':
     dependencies:
-      tslib: 2.9.1
+      '@aws-crypto/util': 6.0.1
+      '@aws-sdk/types': 3.413.0
+      tslib: 2.6.3
+
+  '@aws-crypto/supports-web-crypto@6.0.1':
+    dependencies:
+      tslib: 2.6.3
 
   '@aws-crypto/util@5.2.0':
     dependencies:
       '@aws-sdk/types': 3.975.2
       '@smithy/util-utf8': 2.3.0
       tslib: 2.9.1
+
+  '@aws-crypto/util@6.0.1':
+    dependencies:
+      '@aws-sdk/types': 3.413.0
+      '@smithy/util-utf8': 4.5.2
+      tslib: 2.6.3
 
   '@aws-sdk/checksums@3.1003.0':
     dependencies:
@@ -14739,6 +14769,11 @@ snapshots:
       '@smithy/types': 4.21.0
       tslib: 2.9.1
 
+  '@aws-sdk/types@3.413.0':
+    dependencies:
+      '@smithy/types': 2.12.0
+      tslib: 2.6.3
+
   '@aws-sdk/types@3.975.2':
     dependencies:
       '@smithy/types': 4.21.0
@@ -14756,7 +14791,7 @@ snapshots:
 
   '@aws-sdk/util-locate-window@3.965.10':
     dependencies:
-      tslib: 2.9.1
+      tslib: 2.6.3
 
   '@aws-sdk/xml-builder@3.972.45':
     dependencies:
@@ -18102,7 +18137,7 @@ snapshots:
 
   '@smithy/types@2.12.0':
     dependencies:
-      tslib: 2.9.1
+      tslib: 2.6.3
 
   '@smithy/types@3.7.2':
     dependencies:
@@ -18156,6 +18191,11 @@ snapshots:
     dependencies:
       '@smithy/util-buffer-from': 3.0.0
       tslib: 2.9.1
+
+  '@smithy/util-utf8@4.5.2':
+    dependencies:
+      '@smithy/core': 3.43.3
+      tslib: 2.6.3
 
   '@so-ric/colorspace@1.1.6':
     dependencies:
@@ -27665,6 +27705,8 @@ snapshots:
       strip-bom: 3.0.0
 
   tslib@1.14.1: {}
+
+  tslib@2.6.3: {}
 
   tslib@2.9.1: {}
 
