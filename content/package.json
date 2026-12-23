@@ -24,7 +24,7 @@
     "@businessnjgovnavigator/content-types": "workspace:*",
     "@businessnjgovnavigator/shared": "workspace:*",
     "@types/node": "26.6.12",
-    "@typescript/native": "npm:typescript@7.0.2",
+    "@typescript/native": "npm:typescript@7.1.2",
     "@vitest/coverage-v8": "5.1.2",
     "cspell": "9.8.0",
     "rimraf": "6.1.6",
