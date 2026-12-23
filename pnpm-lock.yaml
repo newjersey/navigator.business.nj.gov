@@ -358,13 +358,13 @@ importers:
         version: 4.18.1
       next:
         specifier: 16.5.3
-        version: 16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)
+        version: 16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)
       next-intl:
         specifier: 4.17.4
-        version: 4.17.4(@swc/helpers@0.5.24)(@types/react@19.2.17)(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2))(react@19.2.8)
+        version: 4.17.4(@swc/helpers@0.5.24)(@types/react@19.2.17)(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2))(react@19.2.8)
       next-seo:
         specifier: 7.3.0
-        version: 7.3.0(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2))(react@19.2.8)
+        version: 7.3.0(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2))(react@19.2.8)
       react:
         specifier: 19.2.8
         version: 19.2.8
@@ -449,7 +449,7 @@ importers:
         version: 3.1185.0
       '@axe-core/playwright':
         specifier: 4.14.1
-        version: 4.14.1(playwright-core@1.65.2)
+        version: 4.14.1(playwright-core@1.66.1)
       '@babel/core':
         specifier: 7.29.20
         version: 7.29.20(supports-color@11.0.0)
@@ -478,11 +478,11 @@ importers:
         specifier: 1.5.1
         version: 1.5.1
       '@playwright/test':
-        specifier: 1.65.2
-        version: 1.65.2
+        specifier: 1.66.1
+        version: 1.66.1
       '@react-email/ui':
         specifier: 6.11.19
-        version: 6.11.19(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)
+        version: 6.11.19(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)
       '@semantic-release/changelog':
         specifier: 6.0.3
         version: 6.0.3(semantic-release@19.0.5(supports-color@11.0.0))
@@ -524,10 +524,10 @@ importers:
         version: 8.6.14(storybook@11.1.0(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.8))
       '@storybook/nextjs':
         specifier: 11.1.0
-        version: 11.1.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0)(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)(sharp@0.35.6(@types/node@26.6.12))(storybook@11.1.0(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.8))(supports-color@11.0.0)(type-fest@4.41.0)(uglify-js@3.19.3)(webpack-hot-middleware@2.26.1)(webpack@5.114.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(uglify-js@3.19.3))
+        version: 11.1.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0)(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)(sharp@0.35.6(@types/node@26.6.12))(storybook@11.1.0(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.8))(supports-color@11.0.0)(type-fest@4.41.0)(uglify-js@3.19.3)(webpack-hot-middleware@2.26.1)(webpack@5.114.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(uglify-js@3.19.3))
       '@storybook/nextjs-vite':
         specifier: 11.1.0
-        version: 11.1.0(@babel/core@7.29.20(supports-color@11.0.0))(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0)(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(storybook@11.1.0(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.8))(supports-color@11.0.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
+        version: 11.1.0(@babel/core@7.29.20(supports-color@11.0.0))(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0)(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(storybook@11.1.0(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.8))(supports-color@11.0.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
       '@storybook/react':
         specifier: 11.1.0
         version: 11.1.0(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(@typescript/typescript6@6.0.2)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(storybook@11.1.0(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.8))
@@ -701,13 +701,13 @@ importers:
         version: https://codeload.github.com/dsueltenfuss/nc/tar.gz/c1b8baf157cbd94a3142dc90c0d530bd2ee5f0a0(supports-color@11.0.0)
       next-router-mock:
         specifier: 1.0.5
-        version: 1.0.5(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2))(react@19.2.8)
+        version: 1.0.5(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2))(react@19.2.8)
       playwright:
-        specifier: 1.65.2
-        version: 1.65.2
+        specifier: 1.66.1
+        version: 1.66.1
       playwright-core:
-        specifier: 1.65.2
-        version: 1.65.2
+        specifier: 1.66.1
+        version: 1.66.1
       raw-loader:
         specifier: 4.0.2
         version: 4.0.2(webpack@5.114.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(uglify-js@3.19.3))
@@ -4712,6 +4712,11 @@ packages:
 
   '@playwright/test@1.65.2':
     resolution: {integrity: sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  '@playwright/test@1.66.1':
+    resolution: {integrity: sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -11526,8 +11531,18 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
+  playwright-core@1.66.1:
+    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
+    engines: {node: '>=20'}
+    hasBin: true
+
   playwright@1.65.2:
     resolution: {integrity: sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  playwright@1.66.1:
+    resolution: {integrity: sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -14799,6 +14814,11 @@ snapshots:
       axe-core: 4.14.1
       playwright-core: 1.65.2
 
+  '@axe-core/playwright@4.14.1(playwright-core@1.66.1)':
+    dependencies:
+      axe-core: 4.14.1
+      playwright-core: 1.66.1
+
   '@babel/code-frame@7.29.20':
     dependencies:
       '@babel/helper-validator-identifier': 7.29.20
@@ -17733,6 +17753,10 @@ snapshots:
     dependencies:
       playwright: 1.65.2
 
+  '@playwright/test@1.66.1':
+    dependencies:
+      playwright: 1.66.1
+
   '@pmmmwh/react-refresh-webpack-plugin@0.5.17(react-refresh@0.14.2)(type-fest@4.41.0)(webpack-hot-middleware@2.26.1)(webpack@5.114.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(uglify-js@3.19.3))':
     dependencies:
       ansi-html: 0.0.9
@@ -17819,11 +17843,11 @@ snapshots:
     optionalDependencies:
       react-dom: 19.2.8(react@19.2.8)
 
-  '@react-email/ui@6.11.19(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)':
+  '@react-email/ui@6.11.19(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)':
     dependencies:
       esbuild: 0.28.2
       jiti: 2.6.1
-      next: 16.5.0(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)
+      next: 16.5.0(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)
     transitivePeerDependencies:
       - '@babel/core'
       - '@next/safe-image-optimization-wasm32'
@@ -18492,6 +18516,28 @@ snapshots:
       - rollup
       - supports-color
 
+  '@storybook/nextjs-vite@11.1.0(@babel/core@7.29.20(supports-color@11.0.0))(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0)(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(storybook@11.1.0(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.8))(supports-color@11.0.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))':
+    dependencies:
+      '@storybook/builder-vite': 11.1.0(storybook@11.1.0(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.8))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
+      '@storybook/react': 11.1.0(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(@typescript/typescript6@6.0.2)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(storybook@11.1.0(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.8))
+      '@storybook/react-vite': 11.1.0(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(@typescript/typescript6@6.0.2)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(storybook@11.1.0(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.8))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
+      next: 16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)
+      react: 19.2.8
+      react-dom: 19.2.8(react@19.2.8)
+      storybook: 11.1.0(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.8)
+      styled-jsx: 5.1.6(@babel/core@7.29.20(supports-color@11.0.0))(babel-plugin-macros@3.1.0)(react@19.2.8)
+      typescript: '@typescript/typescript6@6.0.2'
+      vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
+      vite-plugin-storybook-nextjs: 11.1.0(@typescript/typescript6@6.0.2)(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2))(storybook@11.1.0(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.8))(supports-color@11.0.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
+    optionalDependencies:
+      '@types/react': 19.2.17
+      '@types/react-dom': 19.2.3(@types/react@19.2.17)
+    transitivePeerDependencies:
+      - '@babel/core'
+      - babel-plugin-macros
+      - rollup
+      - supports-color
+
   '@storybook/nextjs@11.1.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0)(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)(sharp@0.35.6(@types/node@26.6.12))(storybook@11.1.0(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.8))(supports-color@11.0.0)(type-fest@4.41.0)(uglify-js@3.19.3)(webpack-hot-middleware@2.26.1)(webpack@5.114.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(uglify-js@3.19.3))':
     dependencies:
       '@babel/core': 7.29.20(supports-color@11.0.0)
@@ -18539,6 +18585,86 @@ snapshots:
       '@types/react': 19.2.17
       '@types/react-dom': 19.2.3(@types/react@19.2.17)
       next: 16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)
+      webpack: 5.114.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(uglify-js@3.19.3)
+    transitivePeerDependencies:
+      - '@minify-html/node'
+      - '@napi-rs/image'
+      - '@rspack/core'
+      - '@swc/core'
+      - '@swc/css'
+      - '@swc/html'
+      - '@types/webpack'
+      - babel-plugin-macros
+      - bufferutil
+      - clean-css
+      - cssnano
+      - csso
+      - esbuild
+      - html-minifier-terser
+      - imagemin
+      - lightningcss
+      - node-sass
+      - sass
+      - sass-embedded
+      - sharp
+      - sockjs-client
+      - supports-color
+      - svgo
+      - type-fest
+      - uglify-js
+      - utf-8-validate
+      - webpack-cli
+      - webpack-dev-server
+      - webpack-hot-middleware
+      - webpack-plugin-serve
+
+  '@storybook/nextjs@11.1.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(@typescript/typescript6@6.0.2)(babel-plugin-macros@3.1.0)(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)(sharp@0.35.6(@types/node@26.6.12))(storybook@11.1.0(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.8))(supports-color@11.0.0)(type-fest@4.41.0)(uglify-js@3.19.3)(webpack-hot-middleware@2.26.1)(webpack@5.114.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(uglify-js@3.19.3))':
+    dependencies:
+      '@babel/core': 7.29.20(supports-color@11.0.0)
+      '@babel/plugin-syntax-bigint': 7.8.3(@babel/core@7.29.20(supports-color@11.0.0))
+      '@babel/plugin-syntax-dynamic-import': 7.8.3(@babel/core@7.29.20(supports-color@11.0.0))
+      '@babel/plugin-syntax-import-assertions': 7.29.7(@babel/core@7.29.20(supports-color@11.0.0))
+      '@babel/plugin-transform-class-properties': 7.29.17(@babel/core@7.29.20(supports-color@11.0.0))(supports-color@11.0.0)
+      '@babel/plugin-transform-export-namespace-from': 7.29.17(@babel/core@7.29.20(supports-color@11.0.0))
+      '@babel/plugin-transform-numeric-separator': 7.29.17(@babel/core@7.29.20(supports-color@11.0.0))
+      '@babel/plugin-transform-object-rest-spread': 7.29.17(@babel/core@7.29.20(supports-color@11.0.0))(supports-color@11.0.0)
+      '@babel/plugin-transform-runtime': 7.29.20(@babel/core@7.29.20(supports-color@11.0.0))(supports-color@11.0.0)
+      '@babel/preset-env': 7.29.20(@babel/core@7.29.20(supports-color@11.0.0))(supports-color@11.0.0)
+      '@babel/preset-react': 7.29.17(@babel/core@7.29.20(supports-color@11.0.0))(supports-color@11.0.0)
+      '@babel/preset-typescript': 7.29.17(@babel/core@7.29.20(supports-color@11.0.0))(supports-color@11.0.0)
+      '@babel/runtime': 7.29.20
+      '@pmmmwh/react-refresh-webpack-plugin': 0.5.17(react-refresh@0.14.2)(type-fest@4.41.0)(webpack-hot-middleware@2.26.1)(webpack@5.114.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(uglify-js@3.19.3))
+      '@storybook/builder-webpack5': 11.1.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@typescript/typescript6@6.0.2)(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(storybook@11.1.0(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.8))(uglify-js@3.19.3)
+      '@storybook/preset-react-webpack': 11.1.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(@typescript/typescript6@6.0.2)(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sharp@0.35.6(@types/node@26.6.12))(storybook@11.1.0(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.8))(uglify-js@3.19.3)
+      '@storybook/react': 11.1.0(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(@typescript/typescript6@6.0.2)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(storybook@11.1.0(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.8))
+      babel-loader: 9.2.1(@babel/core@7.29.20(supports-color@11.0.0))(webpack@5.114.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(uglify-js@3.19.3))
+      browserify-zlib: 0.2.0
+      buffer: 6.0.3
+      css-loader: 7.1.5(webpack@5.114.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(uglify-js@3.19.3))
+      events: 3.3.0
+      loader-utils: 3.3.1
+      postcss: 8.5.35
+      postcss-loader: 8.2.2(@typescript/typescript6@6.0.2)(postcss@8.5.35)(webpack@5.114.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(uglify-js@3.19.3))
+      probe-image-size: 7.5.0(supports-color@11.0.0)
+      process: 0.11.10
+      react: 19.2.8
+      react-dom: 19.2.8(react@19.2.8)
+      react-refresh: 0.14.2
+      resolve-url-loader: 5.0.0
+      sass-loader: 16.0.8(sass@1.108.2)(webpack@5.114.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(uglify-js@3.19.3))
+      storybook: 11.1.0(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.8)
+      stream-browserify: 3.0.0
+      style-loader: 3.3.4(webpack@5.114.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(uglify-js@3.19.3))
+      styled-jsx: 5.1.7(@babel/core@7.29.20(supports-color@11.0.0))(babel-plugin-macros@3.1.0)(react@19.2.8)
+      tsconfig-paths: 4.2.0
+      tsconfig-paths-webpack-plugin: 4.2.0
+      typescript: '@typescript/typescript6@6.0.2'
+      util: 0.12.5
+      verkit: 0.5.0
+    optionalDependencies:
+      '@types/react': 19.2.17
+      '@types/react-dom': 19.2.3(@types/react@19.2.17)
+      next: 16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)
       webpack: 5.114.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(uglify-js@3.19.3)
     transitivePeerDependencies:
       - '@minify-html/node'
@@ -25159,7 +25285,7 @@ snapshots:
     transitivePeerDependencies:
       - '@swc/helpers'
 
-  next-intl@4.17.4(@swc/helpers@0.5.24)(@types/react@19.2.17)(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2))(react@19.2.8):
+  next-intl@4.17.4(@swc/helpers@0.5.24)(@types/react@19.2.17)(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2))(react@19.2.8):
     dependencies:
       '@eloqnt/extractor': 0.1.2(@swc/helpers@0.5.24)
       '@eloqnt/icu-minify': 4.16.1
@@ -25169,7 +25295,7 @@ snapshots:
       '@parcel/watcher': 2.6.0
       '@swc/core': 1.16.30(@swc/helpers@0.5.24)
       negotiator: 1.1.0
-      next: 16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)
+      next: 16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)
       react: 19.2.8
       use-intl: 4.16.2(@types/react@19.2.17)(react@19.2.8)
     optionalDependencies:
@@ -25182,12 +25308,22 @@ snapshots:
       next: 16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)
       react: 19.2.8
 
+  next-router-mock@1.0.5(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2))(react@19.2.8):
+    dependencies:
+      next: 16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)
+      react: 19.2.8
+
   next-seo@7.3.0(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2))(react@19.2.8):
     dependencies:
       next: 16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)
       react: 19.2.8
 
-  next@16.5.0(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2):
+  next-seo@7.3.0(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2))(react@19.2.8):
+    dependencies:
+      next: 16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)
+      react: 19.2.8
+
+  next@16.5.0(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2):
     dependencies:
       '@next/env': 16.5.0
       '@next/safe-image-optimization': 0.0.5
@@ -25207,7 +25343,7 @@ snapshots:
       '@next/swc-linux-x64-musl': 16.5.0
       '@next/swc-win32-arm64-msvc': 16.5.0
       '@next/swc-win32-x64-msvc': 16.5.0
-      '@playwright/test': 1.65.2
+      '@playwright/test': 1.66.1
       babel-plugin-react-compiler: 1.0.0
       sass: 1.108.2
       sharp: 0.35.6(@types/node@26.6.12)
@@ -25238,6 +25374,36 @@ snapshots:
       '@next/swc-win32-arm64-msvc': 16.5.3
       '@next/swc-win32-x64-msvc': 16.5.3
       '@playwright/test': 1.65.2
+      babel-plugin-react-compiler: 1.0.0
+      sass: 1.108.2
+      sharp: 0.35.6(@types/node@26.6.12)
+    transitivePeerDependencies:
+      - '@babel/core'
+      - '@next/safe-image-optimization-wasm32'
+      - '@types/node'
+      - babel-plugin-macros
+
+  next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2):
+    dependencies:
+      '@next/env': 16.5.3
+      '@next/safe-image-optimization': 0.0.5
+      '@swc/helpers': 0.5.24
+      baseline-browser-mapping: 2.11.46
+      caniuse-lite: 1.0.30001835
+      postcss: 8.5.35
+      react: 19.2.8
+      react-dom: 19.2.8(react@19.2.8)
+      styled-jsx: 5.1.6(@babel/core@7.29.20(supports-color@11.0.0))(babel-plugin-macros@3.1.0)(react@19.2.8)
+    optionalDependencies:
+      '@next/swc-darwin-arm64': 16.5.3
+      '@next/swc-darwin-x64': 16.5.3
+      '@next/swc-linux-arm64-gnu': 16.5.3
+      '@next/swc-linux-arm64-musl': 16.5.3
+      '@next/swc-linux-x64-gnu': 16.5.3
+      '@next/swc-linux-x64-musl': 16.5.3
+      '@next/swc-win32-arm64-msvc': 16.5.3
+      '@next/swc-win32-x64-msvc': 16.5.3
+      '@playwright/test': 1.66.1
       babel-plugin-react-compiler: 1.0.0
       sass: 1.108.2
       sharp: 0.35.6(@types/node@26.6.12)
@@ -25745,9 +25911,15 @@ snapshots:
 
   playwright-core@1.65.2: {}
 
+  playwright-core@1.66.1: {}
+
   playwright@1.65.2:
     dependencies:
       playwright-core: 1.65.2
+
+  playwright@1.66.1:
+    dependencies:
+      playwright-core: 1.66.1
 
   polished@4.3.1:
     dependencies:
@@ -28114,6 +28286,24 @@ snapshots:
       magic-string: 0.30.21
       module-alias: 2.3.5
       next: 16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.65.2)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)
+      pathe: 2.0.3
+      probe-image-size: 7.5.0(supports-color@11.0.0)
+      storybook: 11.1.0(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.8)
+      ts-dedent: 2.3.0
+      typescript: '@typescript/typescript6@6.0.2'
+      verkit: 0.5.0
+      vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
+    transitivePeerDependencies:
+      - rollup
+      - supports-color
+
+  vite-plugin-storybook-nextjs@11.1.0(@typescript/typescript6@6.0.2)(next@16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2))(storybook@11.1.0(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.8))(supports-color@11.0.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)):
+    dependencies:
+      '@next/env': 16.5.3
+      '@rollup/pluginutils': 5.6.1
+      magic-string: 0.30.21
+      module-alias: 2.3.5
+      next: 16.5.3(@babel/core@7.29.20(supports-color@11.0.0))(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)
       pathe: 2.0.3
       probe-image-size: 7.5.0(supports-color@11.0.0)
       storybook: 11.1.0(@types/react@19.2.17)(prettier@3.10.3)(react@19.2.8)
