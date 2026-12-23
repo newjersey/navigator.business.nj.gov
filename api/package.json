@@ -85,7 +85,7 @@
     "cli-highlight": "2.1.11",
     "concurrently": "10.1.0",
     "cspell": "9.8.0",
-    "dependency-cruiser": "17.4.3",
+    "dependency-cruiser": "18.9.1",
     "dotenv": "17.4.2",
     "esbuild": "0.28.2",
     "jest": "30.5.2",
@@ -98,7 +98,7 @@
     "tsconfig-paths": "4.2.0",
     "tsx": "4.23.16",
     "typescript": "npm:@typescript/typescript6@6.0.2",
-    "webpack": "5.114.1",
-    "wiremock": "3.13.2"
+    "webpack": "5.114.2",
+    "wiremock": "3.13.3"
   }
 }
