@@ -1,17 +1,20 @@
-import type { ReactElement } from "react";
+import { type ReactElement, useContext } from "react";
 import { Icon } from "@/components/njwds/Icon";
 import {
   SidebarPageLayout,
   type SidebarPageLayoutProps,
 } from "@/components/njwds-layout/SidebarPageLayout";
 import { DualTrackMiniRoadmap } from "@/components/roadmap/DualTrackMiniRoadmap";
+import { AuthContext } from "@/contexts/authContext";
 import { useConfig } from "@/lib/data-hooks/useConfig";
 import { useUserData } from "@/lib/data-hooks/useUserData";
+import { isLearnModeUser } from "@/lib/domain-logic/isLearnModeUser";
 import { templateEval } from "@/lib/utils/helpers";
 
 interface Props extends Omit<SidebarPageLayoutProps, "navChildren"> {
   taskId: string | undefined;
   hideMiniRoadmap?: boolean;
+  showBackButton?: boolean;
 }
 
 export const DualTrackRoadmapSidebarPageLayout = ({
@@ -21,8 +24,11 @@ export const DualTrackRoadmapSidebarPageLayout = ({
 }: Props): ReactElement => {
   const { Config } = useConfig();
   const { userData } = useUserData();
-  const isUserLoggedIn = !!userData?.user.myNJUserKey;
-  const steps = isUserLoggedIn ? [] : Config.dualTrackRoadmap.learnPages.steps;
+  const { state } = useContext(AuthContext);
+  const isLearnMode = isLearnModeUser({ userData, isAuthenticated: state.isAuthenticated });
+  const steps = isLearnMode
+    ? Config.dualTrackRoadmap.learnPages.steps
+    : Config.dualTrackRoadmap.loggedInPages.steps;
   const activeStepIndex = steps.findIndex((step) => step.id === taskId);
   const stepCounterText = templateEval(Config.dualTrackRoadmap.stepCounterText, {
     currentStep: String(activeStepIndex + 1),
@@ -49,15 +55,19 @@ export const DualTrackRoadmapSidebarPageLayout = ({
             aria-label={Config.dualTrackRoadmap.stepsHeader}
             className="learn-mobile-roadmap__nav"
           >
-            <DualTrackMiniRoadmap activeTaskId={taskId} hideHeader />
+            <DualTrackMiniRoadmap activeTaskId={taskId} hideHeader isLearnMode={isLearnMode} />
           </nav>
         </details>
       )}
       <SidebarPageLayout
-        navChildren={props.hideMiniRoadmap ? null : <DualTrackMiniRoadmap activeTaskId={taskId} />}
+        navChildren={
+          props.hideMiniRoadmap ? null : (
+            <DualTrackMiniRoadmap activeTaskId={taskId} isLearnMode={isLearnMode} />
+          )
+        }
         belowBoxComponent={props.belowBoxComponent}
         outlineBox={false}
-        showBackButton={false}
+        showBackButton={props.showBackButton}
         divider={false}
       >
         {children}

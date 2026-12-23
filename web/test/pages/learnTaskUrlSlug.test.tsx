@@ -1,12 +1,20 @@
-import { getMergedConfig } from "@businessnjgovnavigator/shared";
+import { generateUser, getMergedConfig } from "@businessnjgovnavigator/shared";
+import {
+  generateBusiness,
+  generateProfileData,
+  generateUserDataForBusiness,
+} from "@businessnjgovnavigator/shared/test/factories";
 import type * as materialUi from "@mui/material";
 import { useMediaQuery } from "@mui/material";
-import { fireEvent, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import type { GetStaticPropsContext } from "next";
 import { useRouter } from "next/router";
 import type { ReactNode } from "react";
+import { AuthContext } from "@/contexts/authContext";
+import { IsAuthenticated } from "@/lib/auth/AuthContext";
 import analytics from "@/lib/utils/analytics";
 import LearnTaskPage, { getStaticPaths, getStaticProps } from "@/pages/learn/[taskUrlSlug]";
+import { WithStatefulUserData } from "@/test/mock/withStatefulUserData";
 import { renderWithUserData } from "@/test/render/renderWithUserData";
 
 function mockMaterialUI(): typeof materialUi {
@@ -28,6 +36,9 @@ jest.mock("@/lib/utils/analytics", () => ({
           side_nav_click: jest.fn(),
           step_nav_click: jest.fn(),
         },
+      },
+      task_back_to_roadmap: {
+        click: jest.fn(),
       },
     },
   },
@@ -52,7 +63,11 @@ describe("learn task page", () => {
   it("renders CMS content and navigation for the selected step", () => {
     const learnStep = Config.dualTrackRoadmap.learnPages.steps[1];
 
-    renderWithUserData(<LearnTaskPage learnStep={learnStep} />);
+    render(
+      <WithStatefulUserData initialUserData={undefined}>
+        <LearnTaskPage learnStep={learnStep} />
+      </WithStatefulUserData>,
+    );
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       `${Config.dualTrackRoadmap.stepText} 2`,
@@ -76,9 +91,34 @@ describe("learn task page", () => {
   });
 
   it("sends analytics events when clicking links in sidebar nav", () => {
+    process.env.FEATURE_ENABLE_INTENT_SELECTION_FLOW = "true";
     const learnStepThree = Config.dualTrackRoadmap.learnPages.steps[2];
+    const userData = generateUserDataForBusiness(
+      generateBusiness({
+        profileData: generateProfileData({
+          businessPersona: "STARTING",
+        }),
+      }),
+      {
+        user: generateUser({
+          myNJUserKey: undefined,
+          onboardedAsLearningUser: true,
+        }),
+      },
+    );
 
-    renderWithUserData(<LearnTaskPage learnStep={learnStepThree} />);
+    render(
+      <AuthContext
+        value={{
+          state: { activeUser: undefined, isAuthenticated: IsAuthenticated.FALSE },
+          dispatch: jest.fn(),
+        }}
+      >
+        <WithStatefulUserData initialUserData={userData}>
+          <LearnTaskPage learnStep={learnStepThree} />
+        </WithStatefulUserData>
+      </AuthContext>,
+    );
 
     const desktopSidebar = screen.getByRole("navigation", { name: "Secondary" });
     const sideNavLinkToStepOne = within(desktopSidebar).getByRole("link", {

@@ -1,5 +1,5 @@
-import { completeBusinessStructureTask } from "@businessnjgovnavigator/cypress/support/helpers/helpers";
 import { onProfilePage } from "@businessnjgovnavigator/cypress/support/page_objects/profilePage";
+import { onBusinessStructurePage } from "cypress/support/page_objects/businessStructurePage";
 import { onDashboardPage } from "cypress/support/page_objects/dashboardPage";
 
 describe("Guest Dashboard [feature] [all] [group2]", () => {
@@ -14,14 +14,14 @@ describe("Guest Dashboard [feature] [all] [group2]", () => {
 
   it("enters user info and shows the dashboard if onboarded with query param", () => {
     cy.visit("/onboarding?industry=cosmetology");
-    cy.url().should("contain", "/dashboard");
+    cy.url().should("contain", "/tasks");
 
-    // check dashboard
-    onDashboardPage.getDashboardHeader().should("exist");
-    completeBusinessStructureTask({ legalStructureId });
+    onBusinessStructurePage.selectLegalStructure(legalStructureId as string);
+    onBusinessStructurePage.getLegalStructure(legalStructureId as string).should("be.checked");
+    onBusinessStructurePage.saveLegalStructure();
 
     // go to regular task
-    cy.get('[data-task="determine-naics-code"]').first().click({ force: true });
+    cy.get('[data-task="naics-code-determination"]').first().click({ force: true });
     cy.get('[data-testid="self-reg-modal"]').should("not.exist");
     cy.get('[data-testid="needs-account-alert"]').should("not.exist");
 

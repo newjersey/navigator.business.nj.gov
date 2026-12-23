@@ -8,11 +8,14 @@ interface Props {
   activeTaskId?: string | undefined;
   onTaskClick?: () => void;
   hideHeader?: boolean;
+  isLearnMode?: boolean;
 }
 
 export const DualTrackMiniRoadmap = (props: Props): ReactElement => {
   const { Config } = useConfig();
-  const learnSteps = Config.dualTrackRoadmap.learnPages.steps;
+  const steps = props.isLearnMode
+    ? Config.dualTrackRoadmap.learnPages.steps
+    : Config.dualTrackRoadmap.loggedInPages.steps;
 
   return (
     <>
@@ -23,20 +26,24 @@ export const DualTrackMiniRoadmap = (props: Props): ReactElement => {
       )}
 
       <div className="learn-mini-roadmap-steps">
-        {Config.dualTrackRoadmap.learnPages.steps.map((task, index) => {
+        {steps.map((task, index) => {
           return (
             <div key={task.id} className="learn-mini-roadmap-step padding-y-05">
               <DualTrackMiniRoadmapTask
                 task={task}
                 active={task.id === props.activeTaskId}
-                isLearnTask={true}
+                isLearnTask={props.isLearnMode}
                 onTaskClick={() => {
                   props.onTaskClick?.();
-                  analytics.event.learn_page.click.side_nav_click(
-                    learnSteps.findIndex((t) => t.id === props.activeTaskId) + 1,
-                    learnSteps.findIndex((t) => t.id === task.id) + 1,
-                    task.name,
-                  );
+                  const currentTaskId = steps.findIndex((t) => t.id === props.activeTaskId) + 1;
+                  const targetTaskId = steps.findIndex((t) => t.id === task.id) + 1;
+                  if (props.isLearnMode) {
+                    analytics.event.learn_page.click.side_nav_click(
+                      currentTaskId,
+                      targetTaskId,
+                      task.name,
+                    );
+                  }
                 }}
                 stepNumber={index + 1}
               />

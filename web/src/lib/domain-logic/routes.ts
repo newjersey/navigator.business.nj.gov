@@ -19,6 +19,7 @@ export const ROUTES = {
   taxClearanceCertificate: "/actions/tax-clearance-certificate-apply",
   environmentRequirements: "/tasks/environment-requirements",
   learnFlowLandingPage: "/learn/business-structure",
+  loggedInFlowLandingPage: "/tasks/business-structure",
 };
 
 export interface QUERY_PARAMS_VALUES {

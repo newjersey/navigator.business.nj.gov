@@ -43,6 +43,7 @@ describe("onboarding - additional business", () => {
     setupStatefulUserDataContext();
     mockSuccessfulApiSignups();
     jest.useFakeTimers();
+    process.env.FEATURE_ENABLE_INTENT_SELECTION_FLOW = "true";
   });
 
   it("displays Additional keyword in header", async () => {
@@ -97,7 +98,7 @@ describe("onboarding - additional business", () => {
     const emptyBusiness = createEmptyBusiness({ userId: userId });
     const initialBusiness = generateBusiness({ userId: userId });
     const initialData = generateUserDataForBusiness(initialBusiness, {
-      user: generateUser({ id: userId, myNJUserKey: "some-key" }),
+      user: generateUser({ id: userId, myNJUserKey: "some-key", onboardedAsLearningUser: false }),
     });
     expect(Object.keys(initialData.businesses)).toHaveLength(1);
 
@@ -113,17 +114,25 @@ describe("onboarding - additional business", () => {
     });
 
     page.chooseRadio("business-persona-starting");
-    await page.visitOnboardingPage(2);
+    page.clickNext();
+
+    await waitFor(() => {
+      expect(mockPush).toHaveBeenCalledWith(
+        expect.objectContaining({ query: expect.objectContaining({ page: 2 }) }),
+        undefined,
+        { shallow: true },
+      );
+    });
 
     const newBusinessId = currentBusiness().id;
     expect(currentBusiness().profileData.businessPersona).toEqual("STARTING");
-    page.selectByValue("Industry", "e-commerce");
 
+    page.chooseRadio("starting-learning-business");
     page.clickNext();
 
     await waitFor(() => {
       expect(mockPush).toHaveBeenCalledWith({
-        pathname: ROUTES.dashboard,
+        pathname: ROUTES.loggedInFlowLandingPage,
         query: { [QUERIES.fromAdditionalBusiness]: "true" },
       });
     });
@@ -143,8 +152,6 @@ describe("onboarding - additional business", () => {
             ...emptyBusiness.profileData,
             businessPersona: "STARTING",
             businessName: "",
-            industryId: "e-commerce",
-            sectorId: "retail-trade-and-ecommerce",
             homeBasedBusiness: undefined,
             municipality: undefined,
           },

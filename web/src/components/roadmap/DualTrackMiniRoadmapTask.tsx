@@ -11,10 +11,11 @@ interface Props {
 }
 
 export const DualTrackMiniRoadmapTask = (props: Props): ReactElement => {
+  const linkPrefix = props.isLearnTask ? "learn" : "tasks";
   return (
     <Link
       className="width-full display-block text-no-underline"
-      href={`/learn/${props.task.id}`}
+      href={`/${linkPrefix}/${props.task.id}`}
       onClick={props.onTaskClick}
     >
       <div

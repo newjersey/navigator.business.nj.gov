@@ -18,8 +18,14 @@
         { "id": "open-account", "name": "Open Your Business.NJ.gov Account" }
       ]
     },
-    "logged-in-pages": {
-
+    "loggedInPages": {
+      "steps": [
+        { "id": "business-structure", "name": "Select Your Business Structure" },
+        { "id": "form-business-entity", "name": "Form Your Business" },
+        { "id": "naics-code-determination", "name": "Determine Your NAICS Code" },
+        { "id": "ein-registration", "name": "Get Your Employer Identification Number (EIN)" },
+        { "id": "tax-registration", "name": "Register Your Business to Pay State Taxes" }
+      ]
     }
   }
 }

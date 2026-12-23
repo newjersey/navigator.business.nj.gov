@@ -107,7 +107,7 @@ describe("task page", () => {
     expect(screen.getByText("Submit The Form Here")).toBeInTheDocument();
 
     expect(
-      screen.getByText(Config.taskDefaults.backToRoadmapText, { exact: false }),
+      screen.getByRole("link", { name: Config.taskDefaults.backToRoadmapText }),
     ).toBeInTheDocument();
   });
 
@@ -239,7 +239,7 @@ describe("task page", () => {
     expect(screen.getByText("a whole brand new call to action")).toBeInTheDocument();
 
     expect(screen.queryByText("original name")).not.toBeInTheDocument();
-    expect(screen.queryAllByText("a whole brand new name")).toHaveLength(2);
+    expect(screen.queryAllByText("a whole brand new name")).toHaveLength(1);
   });
 
   it("displays form in task footer when defined value", () => {

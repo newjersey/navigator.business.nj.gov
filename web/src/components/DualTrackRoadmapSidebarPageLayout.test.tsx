@@ -1,10 +1,18 @@
 import { ConfigContext } from "@businessnjgovnavigator/shared";
 import { getMergedConfig } from "@businessnjgovnavigator/shared/contexts";
+import {
+  generateBusiness,
+  generateProfileData,
+  generateUser,
+  generateUserDataForBusiness,
+} from "@businessnjgovnavigator/shared/test/factories";
 import type * as materialUi from "@mui/material";
 import { useMediaQuery } from "@mui/material";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { DualTrackRoadmapSidebarPageLayout } from "@/components/DualTrackRoadmapSidebarPageLayout";
+import { IsAuthenticated } from "@/lib/auth/AuthContext";
 import { templateEval } from "@/lib/utils/helpers";
+import { withAuth } from "@/test/helpers/helpers-renderers";
 import { WithStatefulUserData } from "@/test/mock/withStatefulUserData";
 
 function mockMaterialUI(): typeof materialUi {
@@ -18,42 +26,60 @@ jest.mock("@mui/material", () => mockMaterialUI());
 
 const Config = getMergedConfig();
 const activeStep = Config.dualTrackRoadmap.learnPages.steps[0];
-const getStepCounterText = (currentStep: number): string =>
+const getStepCounterText = (currentStep: number, isLearnMode: boolean): string =>
   templateEval(Config.dualTrackRoadmap.stepCounterText, {
     currentStep: String(currentStep),
-    totalSteps: String(Config.dualTrackRoadmap.learnPages.steps.length),
+    totalSteps: isLearnMode
+      ? String(Config.dualTrackRoadmap.learnPages.steps.length)
+      : String(Config.dualTrackRoadmap.loggedInPages.steps.length),
   });
 
 describe("<DualTrackRoadmapSidebarPageLayout />", () => {
   beforeEach(() => {
+    process.env.FEATURE_ENABLE_INTENT_SELECTION_FLOW = "true";
     (useMediaQuery as jest.Mock).mockReturnValue(false);
   });
 
   type RenderProps = {
     hideMiniRoadmap?: boolean;
+    isLearnMode?: boolean;
   };
 
   const renderDualTrackRoadmapSidebarPageLayout = (props: RenderProps) => {
+    const business = generateBusiness({
+      profileData: generateProfileData({
+        businessPersona: "STARTING",
+      }),
+    });
+    const userData = generateUserDataForBusiness(business, {
+      user: generateUser({ onboardedAsLearningUser: props.isLearnMode }),
+    });
     render(
-      <WithStatefulUserData initialUserData={undefined}>
-        <DualTrackRoadmapSidebarPageLayout
-          taskId={activeStep.id}
-          hideMiniRoadmap={props.hideMiniRoadmap}
-        >
-          Page content
-        </DualTrackRoadmapSidebarPageLayout>
-        ,
-      </WithStatefulUserData>,
+      withAuth(
+        <WithStatefulUserData initialUserData={userData}>
+          <DualTrackRoadmapSidebarPageLayout
+            taskId={activeStep.id}
+            hideMiniRoadmap={props.hideMiniRoadmap}
+          >
+            Page content
+          </DualTrackRoadmapSidebarPageLayout>
+          ,
+        </WithStatefulUserData>,
+        {
+          activeUser: undefined,
+          isAuthenticated: props.isLearnMode ? IsAuthenticated.FALSE : IsAuthenticated.TRUE,
+        },
+      ),
     );
   };
 
   it("shows the active step and expands the mobile step navigation", () => {
-    renderDualTrackRoadmapSidebarPageLayout({});
+    renderDualTrackRoadmapSidebarPageLayout({ isLearnMode: true });
     const accordion = screen.getByRole("group");
     const summaryTitle = screen.getByText(activeStep.name, { selector: "summary span" });
 
     expect(accordion).not.toHaveAttribute("open");
-    expect(screen.getByText(getStepCounterText(1))).toBeInTheDocument();
+    expect(screen.getByText(getStepCounterText(1, true))).toBeInTheDocument();
     expect(summaryTitle).toBeInTheDocument();
     expect(screen.getByText("Page content")).toBeInTheDocument();
 
@@ -79,7 +105,7 @@ describe("<DualTrackRoadmapSidebarPageLayout />", () => {
 
   it("keeps the existing desktop sidebar", () => {
     (useMediaQuery as jest.Mock).mockReturnValue(true);
-    renderDualTrackRoadmapSidebarPageLayout({});
+    renderDualTrackRoadmapSidebarPageLayout({ isLearnMode: true });
 
     const navigation = screen.getByRole("navigation", { name: "Secondary" });
     expect(within(navigation).getByText(Config.dualTrackRoadmap.stepsHeader)).toBeInTheDocument();
@@ -109,7 +135,7 @@ describe("<DualTrackRoadmapSidebarPageLayout />", () => {
     );
 
     expect(
-      screen.getByText(`1/${Config.dualTrackRoadmap.learnPages.steps.length}`),
+      screen.getByText(`1/${Config.dualTrackRoadmap.loggedInPages.steps.length}`),
     ).toBeInTheDocument();
   });
 
@@ -123,7 +149,7 @@ describe("<DualTrackRoadmapSidebarPageLayout />", () => {
     );
     fireEvent.click(screen.getByText(activeStep.name, { selector: "summary span" }));
 
-    const nextStep = Config.dualTrackRoadmap.learnPages.steps[1];
+    const nextStep = Config.dualTrackRoadmap.loggedInPages.steps[1];
     rerender(
       <WithStatefulUserData initialUserData={undefined}>
         <DualTrackRoadmapSidebarPageLayout taskId={nextStep.id}>
@@ -133,7 +159,7 @@ describe("<DualTrackRoadmapSidebarPageLayout />", () => {
     );
 
     expect(screen.getByRole("group")).toHaveAttribute("open");
-    expect(screen.getByText(getStepCounterText(2))).toBeInTheDocument();
+    expect(screen.getByText(getStepCounterText(2, false))).toBeInTheDocument();
     expect(screen.getByText(nextStep.name, { selector: "summary span" })).toBeInTheDocument();
   });
 

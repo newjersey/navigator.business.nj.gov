@@ -57,9 +57,9 @@ describe("onboarding - shared", () => {
     jest.useFakeTimers();
   });
 
-  it("routes to the dashboard when the user is authenticated and userData is undefined", async () => {
+  it("routes to the first task when the user is authenticated and userData is undefined", async () => {
     renderPage({ userData: null });
-    expect(mockPush).toHaveBeenCalledWith(ROUTES.dashboard);
+    expect(mockPush).toHaveBeenCalledWith(ROUTES.loggedInFlowLandingPage);
   });
 
   it("routes to the first onboarding question when they have not answered the first question", async () => {
@@ -117,13 +117,13 @@ describe("onboarding - shared", () => {
     expect(screen.getByTestId("page-1-header")).toBeInTheDocument();
   });
 
-  it("autocompletes onboarding and routes to dashboard page when industry WITHOUT essential question is set by using industry query string", async () => {
+  it("autocompletes onboarding and routes to first task page when industry WITHOUT essential question is set by using industry query string", async () => {
     const industry = randomElementFromArray(industriesWithOutEssentialQuestion).id;
     useMockRouter({ isReady: true, query: { industry } });
     renderPage({});
     await waitFor(() => {
       expect(mockPush).toHaveBeenCalledWith({
-        pathname: ROUTES.dashboard,
+        pathname: ROUTES.loggedInFlowLandingPage,
         query: { [QUERIES.fromOnboarding]: "true" },
       });
     });
@@ -233,11 +233,7 @@ describe("onboarding - shared", () => {
       await page.visitOnboardingPage(2);
 
       expect(screen.getByTestId("page-2-header")).toBeInTheDocument();
-      if (isLoggedIn) {
-        page.selectByValue("Industry", "e-commerce");
-      } else {
-        page.chooseRadio("starting-learning-business");
-      }
+      page.chooseRadio("starting-learning-business");
 
       page.clickBack();
 
@@ -246,10 +242,7 @@ describe("onboarding - shared", () => {
       expect(screen.getByText(composeOnBoardingTitle())).toBeInTheDocument();
 
       page.chooseRadio("business-persona-owning");
-
-      if (!isLoggedIn) {
-        page.selectByValue("Sector", "retail-trade-and-ecommerce");
-      }
+      page.selectByValue("Sector", "retail-trade-and-ecommerce");
 
       page.clickNext();
       await waitFor(() => {
@@ -273,26 +266,6 @@ describe("onboarding - shared", () => {
       expect(currentUserData().user.onboardedAsLearningUser).toBe(undefined);
     },
   );
-
-  it("does not reset information when re-visiting page 1 but not switching the answer for signed in users", async () => {
-    const business = generateBusiness({
-      onboardingFormProgress: "UNSTARTED",
-      profileData: createEmptyProfileData(),
-    });
-    const { page } = renderPage({
-      userData: generateUserDataForBusiness(business, {
-        user: generateUser({ id: business.userId, myNJUserKey: "sample-key" }),
-      }),
-    });
-
-    page.chooseRadio("business-persona-starting");
-    await page.visitOnboardingPage(2);
-    page.selectByValue("Industry", "e-commerce");
-    page.clickBack();
-
-    await page.visitOnboardingPage(2);
-    expect(currentBusiness().profileData.industryId).toEqual("e-commerce");
-  });
 
   // This suite is skipped because routing between pages has been disabled for the duration of the AB test
   describe.skip("when query parameter sets onboarding flow", () => {

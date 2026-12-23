@@ -170,7 +170,6 @@ export const updateNewBusinessProfilePage = ({
   notes,
   entityId,
 }: Partial<StartingProfileData & { businessName: string }>): void => {
-  cy.url().should("contain", "/dashboard");
   onDashboardPage.clickEditProfileInDropdown();
   cy.url().should("contain", "/profile");
   cy.wait(1000);
