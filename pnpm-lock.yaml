@@ -303,8 +303,8 @@ importers:
         specifier: 0.12.2
         version: 0.12.2
       aws-amplify:
-        specifier: 6.19.0
-        version: 6.19.0
+        specifier: 6.22.3
+        version: 6.22.3
       axios:
         specifier: 1.23.0
         version: 1.23.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
@@ -1305,8 +1305,8 @@ importers:
         specifier: 3.0.1
         version: 3.0.1
       aws-amplify:
-        specifier: 6.19.0
-        version: 6.19.0
+        specifier: 6.22.3
+        version: 6.22.3
       axios:
         specifier: 1.23.0
         version: 1.23.0(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
@@ -1605,35 +1605,35 @@ packages:
   '@asamuzakjp/nwsapi@2.3.9':
     resolution: {integrity: sha512-n8GuYSrI9bF7FFZ/SjhwevlHc8xaVlb/7HmHelnc/PZXBD2ZR49NnN9sMMuDdEGPeeRQ5d0hqlSlEpgCX3Wl0Q==}
 
-  '@aws-amplify/analytics@7.1.0':
-    resolution: {integrity: sha512-O5IIxO+wMOtL3m2A+EPfqUVPkPaN+Re0AgOFSpVKV/9nDPWh9XVSQiocSqB2L+R0xMdhOkTY5tQLqGnbWMa5eA==}
+  '@aws-amplify/analytics@7.2.0':
+    resolution: {integrity: sha512-j4lM2A0vXbeEw67riRR3fTn5vC7p9fcv2LOuifWu8q4MsOPJE484W9qC+YQ/1FltjhD7AnGrLONi08Neb8tlEQ==}
     peerDependencies:
-      '@aws-amplify/core': ^6.16.2
+      '@aws-amplify/core': ^6.19.0
 
-  '@aws-amplify/api-graphql@4.8.9':
-    resolution: {integrity: sha512-vGYNxLrL+uaUpWJ9vWVkRJfsB75cvg4eb1aBS/vscfGY5XtkR/yePhR5u4qi/2qLSTjFc2KDkoXupmt6izi/rA==}
+  '@aws-amplify/api-graphql@4.10.3':
+    resolution: {integrity: sha512-cpXYVxfA13+HUyDZWPrXQ7ZBBLlMotkWC5ZXmzXw+pZeHmpPL4/3v1fsR0mhRcTZEVBmpgzoSHYkuRyW8EqDGg==}
 
-  '@aws-amplify/api-rest@4.6.4':
-    resolution: {integrity: sha512-/gGTP2/vWKma6ApVG56y9/1qh2/i4hDp37sm1zRSM0EMNdKr5RIgHbQ0W1l1gaJHRmPXb2lqUDfj9ZYFQATjQg==}
+  '@aws-amplify/api-rest@4.7.2':
+    resolution: {integrity: sha512-7cUAOPgk2P7WCqxYkU7+JOchlFbcjP4bWI4VXKJd3Ji0Yl98IL+rQs8TiPZq4Le6CHMMaXhHXw3iGzLt1rkx/w==}
     peerDependencies:
-      '@aws-amplify/core': ^6.16.2
+      '@aws-amplify/core': ^6.19.0
 
-  '@aws-amplify/api@6.3.28':
-    resolution: {integrity: sha512-Q6r3X9sfqUnIZS0RiG4q9pRtPXEO4iUDVN36uwo3g7qbT8MIx2AztJfYvP0B9RV6EfesYCDoD5suTs40SgRnJA==}
+  '@aws-amplify/api@6.4.4':
+    resolution: {integrity: sha512-YXkfEWhRBiMEZTSzusT1WqHpgBbNeAEMFT7lkMqKt4FTy4u4VoKcy3kgUXTlq0f6b2HQdleHAi0wYuIOouJf0A==}
     peerDependencies:
-      '@aws-amplify/core': ^6.16.2
+      '@aws-amplify/core': ^6.19.0
 
-  '@aws-amplify/auth@6.20.0':
-    resolution: {integrity: sha512-y58KFRvmq7PoAboeiubU0qschyzcvis6erP+K3rsMBImjbwGLJGfDWYikdpw//JLw7L7NZzqt+mvtrZW9ITqeg==}
+  '@aws-amplify/auth@6.22.0':
+    resolution: {integrity: sha512-O1MxWU+hFc/QPxrrPi9PpM2wkveTTU4i8qipw1z7+44fBhfuravjce823d69EdCQNPR5RgjpCCwTVAIEBJXXNA==}
     peerDependencies:
-      '@aws-amplify/core': ^6.16.2
+      '@aws-amplify/core': ^6.19.0
       '@aws-amplify/react-native': ^1.1.10
     peerDependenciesMeta:
       '@aws-amplify/react-native':
         optional: true
 
-  '@aws-amplify/core@6.17.0':
-    resolution: {integrity: sha512-Obp6Aeg3gv3haO7FI5eXeZfnqetB9reWEPba3NBrrbuOarvxpAZA3Nz4laE6y59eJatGnmwcu0MsvqBFQV7sEg==}
+  '@aws-amplify/core@6.19.3':
+    resolution: {integrity: sha512-19hqaZgTVVjYRcOTnLYH9+Nlk+A4fBfdmqo6WDpI1hN+mPXEfXUv2k8O5W6hdImnkjP5icT27opVI3kD6p/8Yw==}
 
   '@aws-amplify/data-schema-types@1.3.2':
     resolution: {integrity: sha512-9LyiyY7JCIHM3x5E3dDFnTKqWnLP6gL0SYVbSBpe5ZhsU9zRhDY5/pOHHDVAD3npcSOQTC4OFL9SiUIPHA93MA==}
@@ -1641,20 +1641,20 @@ packages:
   '@aws-amplify/data-schema@1.26.3':
     resolution: {integrity: sha512-s5Tmid6NR4ADFUf+EbemwG0bhaFujChDPEVOSEgPnZJoXDFf+usAOWP/98AAZrQn5DXtpnWYG2t9piV6h6fZXA==}
 
-  '@aws-amplify/datastore@5.1.9':
-    resolution: {integrity: sha512-5qH+93y4nsnttJzH4Oy6s5TQDox/5+1BYYQgS36mgj8i5A1desFTnBQzK/pbBqYjn7E0DfDyEV39C420/2LMoQ==}
+  '@aws-amplify/datastore@5.1.15':
+    resolution: {integrity: sha512-huFFgi0TIUPuT2f4kATXHN4kUzbzDwgXqqY3Z9zww7eiRbkl2EJC/cbFxboqZSiAbA1Fo43V2b49K/krTTKNlQ==}
     peerDependencies:
-      '@aws-amplify/core': ^6.16.2
+      '@aws-amplify/core': ^6.19.0
 
-  '@aws-amplify/notifications@2.0.94':
-    resolution: {integrity: sha512-SFROWgXVWRoaO4vKXoQV/rDIS3gb7+LQT2W6HSpLsuVuNgHjvR1fUnOeGiZq0x3FhSJnHi9nlqZLtgQZ1aUYkQ==}
+  '@aws-amplify/notifications@2.2.0':
+    resolution: {integrity: sha512-B+FWXdjjeQdNHKDIZqvY7KKwhh8e93m5tpdpmWV9j9ASmotUvWg8uCVecaOfEpyBL1Iqti0toMoUi0Stu86iYA==}
     peerDependencies:
-      '@aws-amplify/core': ^6.16.2
+      '@aws-amplify/core': ^6.19.0
 
-  '@aws-amplify/storage@6.16.0':
-    resolution: {integrity: sha512-f7xbVtvBXSuly2gUY3c0v/51Bm1UX708YtaKv1D2Hxmss29AdBc6MgTdKU/UmWRxfbheL3Ffr0Kdx4NQM9Ffbw==}
+  '@aws-amplify/storage@6.18.0':
+    resolution: {integrity: sha512-kVFDxdBuotnzd50tuMWGhA3mQ9iuBVBpYVUhXULqwQKzfXb3MtvUAx4OC0SgZbmHLzM/65vT87Q30gXzdWh3jQ==}
     peerDependencies:
-      '@aws-amplify/core': ^6.16.2
+      '@aws-amplify/core': ^6.19.0
 
   '@aws-cdk/asset-awscli-v1@2.2.298':
     resolution: {integrity: sha512-RdZtjdGvEU2LXxjtXWKpWgaacFELzUzr/dLv+a7CdlfVqEtieDPDJi29XhxRlNkLk0pKt3N23dBFLE1ELZkbLA==}
@@ -6709,8 +6709,8 @@ packages:
     resolution: {integrity: sha512-wvUjBtSGN7+7SjNpq/9M2Tg350UZD3q62IFZLbRAR1bSMlCo1ZaeW+BJ+D090e4hIIZLBcTDWe4Mh4jvUDajzQ==}
     engines: {node: '>= 0.4'}
 
-  aws-amplify@6.19.0:
-    resolution: {integrity: sha512-8REKoYp7PtELJ8cRl/zWiUwNjFgR65XjCs/hxODEa32OG1T1+berj6k017CYkv4fjc43sK8if8YgonG3iLzfLw==}
+  aws-amplify@6.22.3:
+    resolution: {integrity: sha512-K81Es5+LEtc+Og3+0KWd1CH9GPX0boNlBpBzjwhFVZ03ByKdfQrGzd2EjjAJ/286zOjYdB6R7SJGZJiRKlMVZQ==}
 
   aws-cdk-lib@2.279.0:
     resolution: {integrity: sha512-beYzen9rzw7GAtLypYJAC3jEGlH9jLtI0bx/dHt2EP74nZhvd3dJGSsUGSfxYRPzMo1ZngxMQKQEd/7/opUDNg==}
@@ -14110,9 +14110,9 @@ snapshots:
 
   '@asamuzakjp/nwsapi@2.3.9': {}
 
-  '@aws-amplify/analytics@7.1.0(@aws-amplify/core@6.17.0)':
+  '@aws-amplify/analytics@7.2.0(@aws-amplify/core@6.19.3)':
     dependencies:
-      '@aws-amplify/core': 6.17.0
+      '@aws-amplify/core': 6.19.3
       '@aws-sdk/client-firehose': 3.1194.0
       '@aws-sdk/client-kinesis': 3.1194.0
       '@aws-sdk/client-personalize-events': 3.1194.0
@@ -14122,38 +14122,38 @@ snapshots:
       - '@aws-sdk/client-sso-oidc'
       - '@aws-sdk/client-sts'
 
-  '@aws-amplify/api-graphql@4.8.9':
+  '@aws-amplify/api-graphql@4.10.3':
     dependencies:
-      '@aws-amplify/api-rest': 4.6.4(@aws-amplify/core@6.17.0)
-      '@aws-amplify/core': 6.17.0
+      '@aws-amplify/api-rest': 4.7.2(@aws-amplify/core@6.19.3)
+      '@aws-amplify/core': 6.19.3
       '@aws-amplify/data-schema': 1.26.3
       '@aws-sdk/types': 3.975.2
       graphql: 15.8.0
       rxjs: 7.8.2
       tslib: 2.9.1
 
-  '@aws-amplify/api-rest@4.6.4(@aws-amplify/core@6.17.0)':
+  '@aws-amplify/api-rest@4.7.2(@aws-amplify/core@6.19.3)':
     dependencies:
-      '@aws-amplify/core': 6.17.0
+      '@aws-amplify/core': 6.19.3
       tslib: 2.9.1
 
-  '@aws-amplify/api@6.3.28(@aws-amplify/core@6.17.0)':
+  '@aws-amplify/api@6.4.4(@aws-amplify/core@6.19.3)':
     dependencies:
-      '@aws-amplify/api-graphql': 4.8.9
-      '@aws-amplify/api-rest': 4.6.4(@aws-amplify/core@6.17.0)
-      '@aws-amplify/core': 6.17.0
+      '@aws-amplify/api-graphql': 4.10.3
+      '@aws-amplify/api-rest': 4.7.2(@aws-amplify/core@6.19.3)
+      '@aws-amplify/core': 6.19.3
       '@aws-amplify/data-schema': 1.26.3
       rxjs: 7.8.2
       tslib: 2.9.1
 
-  '@aws-amplify/auth@6.20.0(@aws-amplify/core@6.17.0)':
+  '@aws-amplify/auth@6.22.0(@aws-amplify/core@6.19.3)':
     dependencies:
-      '@aws-amplify/core': 6.17.0
+      '@aws-amplify/core': 6.19.3
       '@aws-crypto/sha256-js': 5.2.0
       '@smithy/types': 3.7.2
       tslib: 2.9.1
 
-  '@aws-amplify/core@6.17.0':
+  '@aws-amplify/core@6.19.3':
     dependencies:
       '@aws-crypto/sha256-js': 5.2.0
       '@aws-sdk/types': 3.975.2
@@ -14177,27 +14177,27 @@ snapshots:
       '@types/json-schema': 7.0.15
       rxjs: 7.8.2
 
-  '@aws-amplify/datastore@5.1.9(@aws-amplify/core@6.17.0)':
+  '@aws-amplify/datastore@5.1.15(@aws-amplify/core@6.19.3)':
     dependencies:
-      '@aws-amplify/api': 6.3.28(@aws-amplify/core@6.17.0)
-      '@aws-amplify/api-graphql': 4.8.9
-      '@aws-amplify/core': 6.17.0
+      '@aws-amplify/api': 6.4.4(@aws-amplify/core@6.19.3)
+      '@aws-amplify/api-graphql': 4.10.3
+      '@aws-amplify/core': 6.19.3
       buffer: 4.9.2
       idb: 5.0.6
       immer: 11.2.15
       rxjs: 7.8.2
       ulid: 2.4.0
 
-  '@aws-amplify/notifications@2.0.94(@aws-amplify/core@6.17.0)':
+  '@aws-amplify/notifications@2.2.0(@aws-amplify/core@6.19.3)':
     dependencies:
-      '@aws-amplify/core': 6.17.0
+      '@aws-amplify/core': 6.19.3
       '@aws-sdk/types': 3.975.2
       lodash: 4.18.1
       tslib: 2.9.1
 
-  '@aws-amplify/storage@6.16.0(@aws-amplify/core@6.17.0)':
+  '@aws-amplify/storage@6.18.0(@aws-amplify/core@6.19.3)':
     dependencies:
-      '@aws-amplify/core': 6.17.0
+      '@aws-amplify/core': 6.19.3
       '@aws-sdk/types': 3.975.2
       '@smithy/md5-js': 2.0.7
       buffer: 4.9.2
@@ -19842,15 +19842,15 @@ snapshots:
     dependencies:
       possible-typed-array-names: 1.1.0
 
-  aws-amplify@6.19.0:
+  aws-amplify@6.22.3:
     dependencies:
-      '@aws-amplify/analytics': 7.1.0(@aws-amplify/core@6.17.0)
-      '@aws-amplify/api': 6.3.28(@aws-amplify/core@6.17.0)
-      '@aws-amplify/auth': 6.20.0(@aws-amplify/core@6.17.0)
-      '@aws-amplify/core': 6.17.0
-      '@aws-amplify/datastore': 5.1.9(@aws-amplify/core@6.17.0)
-      '@aws-amplify/notifications': 2.0.94(@aws-amplify/core@6.17.0)
-      '@aws-amplify/storage': 6.16.0(@aws-amplify/core@6.17.0)
+      '@aws-amplify/analytics': 7.2.0(@aws-amplify/core@6.19.3)
+      '@aws-amplify/api': 6.4.4(@aws-amplify/core@6.19.3)
+      '@aws-amplify/auth': 6.22.0(@aws-amplify/core@6.19.3)
+      '@aws-amplify/core': 6.19.3
+      '@aws-amplify/datastore': 5.1.15(@aws-amplify/core@6.19.3)
+      '@aws-amplify/notifications': 2.2.0(@aws-amplify/core@6.19.3)
+      '@aws-amplify/storage': 6.18.0(@aws-amplify/core@6.19.3)
       tslib: 2.9.1
     transitivePeerDependencies:
       - '@aws-amplify/react-native'
