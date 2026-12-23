@@ -348,8 +348,8 @@ importers:
         specifier: 8.3.1
         version: 8.3.1
       js-yaml:
-        specifier: 4.3.3
-        version: 4.3.3
+        specifier: 5.6.1
+        version: 5.6.1
       jsonwebtoken:
         specifier: 9.0.3
         version: 9.0.3
@@ -1202,8 +1202,8 @@ importers:
         specifier: 4.0.3
         version: 4.0.3
       js-yaml:
-        specifier: 4.3.3
-        version: 4.3.3
+        specifier: 5.6.1
+        version: 5.6.1
       lodash:
         specifier: 4.18.1
         version: 4.18.1
@@ -1332,8 +1332,8 @@ importers:
         specifier: 2.1.0
         version: 2.1.0
       js-yaml:
-        specifier: 4.3.3
-        version: 4.3.3
+        specifier: 5.6.1
+        version: 5.6.1
       lodash:
         specifier: 4.18.1
         version: 4.18.1
@@ -6633,6 +6633,9 @@ packages:
   argparse@2.0.1:
     resolution: {integrity: sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==}
 
+  argparse@3.0.5:
+    resolution: {integrity: sha512-U1dXhyJkpza1NJXMyVfCTWtELao3TFxb8BW060AdsHFNCOtfRxPCCB9vQTthvAJJv7WdSX1wFBc6r4/y/zeiyw==}
+
   argv-formatter@1.0.0:
     resolution: {integrity: sha512-F2+Hkm9xFaRg+GkaNnbwXNDV5O6pnCFEmqyhvfC/Ic5LbgOWjJh3L+mN/s91rxVL3znE7DYVpW0GJFT+4YBgWw==}
 
@@ -9910,6 +9913,10 @@ packages:
 
   js-yaml@4.3.3:
     resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
+    hasBin: true
+
+  js-yaml@5.6.1:
+    resolution: {integrity: sha512-4JvNA7WykflevZVCbqF7eXF6rlAf6MJnjaHtglP4ZL5IILblKtqDvlrQPoGZ9UayRXn+C8SRMCMj7YV7YJlPrw==}
     hasBin: true
 
   jsbn@0.1.1:
@@ -19776,6 +19783,8 @@ snapshots:
 
   argparse@2.0.1: {}
 
+  argparse@3.0.5: {}
+
   argv-formatter@1.0.0: {}
 
   aria-query@5.3.0:
@@ -23825,6 +23834,10 @@ snapshots:
   js-yaml@4.3.3:
     dependencies:
       argparse: 2.0.1
+
+  js-yaml@5.6.1:
+    dependencies:
+      argparse: 3.0.5
 
   jsbn@0.1.1: {}
 
