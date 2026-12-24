@@ -5,7 +5,7 @@
     "@react-email/render": "2.3.2",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "react-email": "6.11.21",
+    "react-email": "6.11.23",
     "tsx": "4.23.16"
   },
   "scripts": {
