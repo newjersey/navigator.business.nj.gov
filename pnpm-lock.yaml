@@ -619,8 +619,8 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(vitest@5.1.2)
       aws-cdk:
-        specifier: 2.1151.0
-        version: 2.1151.0
+        specifier: 2.1152.0
+        version: 2.1152.0
       aws-cdk-lib:
         specifier: 2.279.0
         version: 2.279.0(constructs@10.8.1)
@@ -975,8 +975,8 @@ importers:
         specifier: npm:typescript@7.0.2
         version: typescript@7.0.2
       aws-cdk:
-        specifier: 2.1151.0
-        version: 2.1151.0
+        specifier: 2.1152.0
+        version: 2.1152.0
       aws-cdk-lib:
         specifier: 2.279.0
         version: 2.279.0(constructs@10.8.1)
@@ -6731,8 +6731,8 @@ packages:
       - yaml
       - mime-types
 
-  aws-cdk@2.1151.0:
-    resolution: {integrity: sha512-4oR/AQfajnFs5x69z/u6qgsimrG9Wv5feqjCqnhIbdojRqJKnAJBW8lqFgV/+7BWfptKlZyByM/3f33Dgy0D0A==}
+  aws-cdk@2.1152.0:
+    resolution: {integrity: sha512-3L3p2C0FC62rejd9jbJpPaUVxzrSMzCfDdCpNVe7JmNnxWfNfX+lwca9YIqEH7CJJaXXUnBmpvx6GHxM6QxDrQ==}
     engines: {node: '>= 22.0.0'}
     hasBin: true
 
@@ -19864,7 +19864,7 @@ snapshots:
       '@aws-cdk/cloud-assembly-schema': 55.7.0
       constructs: 10.8.1
 
-  aws-cdk@2.1151.0: {}
+  aws-cdk@2.1152.0: {}
 
   aws-sign2@0.7.0: {}
 
