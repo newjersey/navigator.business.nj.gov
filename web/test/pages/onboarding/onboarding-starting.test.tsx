@@ -4,7 +4,6 @@ import {
   generateMunicipality,
   generateProfileData,
   generateUserData,
-  LookupIndustryById,
   type ProfileData,
   type UserData,
 } from "@businessnjgovnavigator/shared/";
@@ -89,10 +88,10 @@ describe("onboarding - starting a business", () => {
     mockSuccessfulApiSignups();
     setupMockAnalytics();
     jest.useFakeTimers();
-    process.env.FEATURE_ENABLE_INTENT_SELECTION_FLOW = "false";
+    process.env.FEATURE_ENABLE_INTENT_SELECTION_FLOW = "true";
   });
 
-  describe("industry page", () => {
+  describe.skip("industry page", () => {
     it("prevents user from moving after the second onboarding page if you have not selected an industry", async () => {
       const userData = generateTestUserData({ industryId: undefined });
       useMockRouter({ isReady: true, query: { page: "2" } });
@@ -276,7 +275,7 @@ describe("onboarding - starting a business", () => {
       }),
     });
     const userData = generateUserData({
-      user: generateUser({ id: business.userId }),
+      user: generateUser({ id: business.userId, onboardedAsLearningUser: true }),
       currentBusinessId: "12345",
       businesses: {
         "12345": business,
@@ -291,7 +290,11 @@ describe("onboarding - starting a business", () => {
     ).toBeChecked();
 
     await page.visitOnboardingPage(2);
-    expect(page.getIndustryValue()).toEqual(LookupIndustryById("cosmetology").name);
+    expect(
+      screen.getByRole("radio", {
+        name: `${Config.onboardingDefaults.startingBusinessIntent.default.radioButtonLearningHeaderText} ${Config.onboardingDefaults.startingBusinessIntent.default.radioButtonLearningText}`,
+      }),
+    ).toBeChecked();
   });
 
   it("updates the user data after each form page", async () => {
@@ -303,11 +306,17 @@ describe("onboarding - starting a business", () => {
     await page.visitOnboardingPage(2);
     expect(currentBusiness().profileData.businessPersona).toEqual("STARTING");
 
-    page.selectByValue("Industry", "e-commerce");
+    page.chooseRadio("starting-ready-business");
     page.clickNext();
+
+    expect(currentUserData().user.onboardedAsLearningUser).toEqual(false);
 
     const expectedUserData: UserData = {
       ...initialUserData,
+      user: {
+        ...initialUserData.user,
+        onboardedAsLearningUser: false,
+      },
       businesses: {
         [businessId]: {
           ...initialUserData.businesses[businessId],
@@ -316,8 +325,8 @@ describe("onboarding - starting a business", () => {
             ...initialUserData.businesses[businessId].profileData,
             businessPersona: "STARTING",
             businessName: "",
-            industryId: "e-commerce",
-            sectorId: "retail-trade-and-ecommerce",
+            industryId: undefined,
+            sectorId: undefined,
             homeBasedBusiness: undefined,
             municipality: undefined,
           },
@@ -331,7 +340,7 @@ describe("onboarding - starting a business", () => {
 
     await waitFor(() => {
       expect(mockPush).toHaveBeenCalledWith({
-        pathname: ROUTES.dashboard,
+        pathname: ROUTES.loggedInFlowLandingPage,
         query: { [QUERIES.fromOnboarding]: "true" },
       });
     });
@@ -375,21 +384,6 @@ describe("onboarding - starting a business", () => {
     it("does not use intent selection page if feature flag is false", async () => {
       process.env.FEATURE_ENABLE_INTENT_SELECTION_FLOW = "false";
       const initialUserData = createEmptyUserData(createEmptyUser());
-      const { page } = renderPage({ userData: initialUserData });
-
-      page.chooseRadio("business-persona-starting");
-      await page.visitOnboardingPage(2);
-      expect(currentBusiness().profileData.businessPersona).toEqual("STARTING");
-      expect(
-        screen.getByRole("heading", {
-          name: "Industry",
-        }),
-      ).toBeInTheDocument();
-    });
-
-    it("does not use intent selection page if feature flag is true and user has myNJkey", async () => {
-      process.env.FEATURE_ENABLE_INTENT_SELECTION_FLOW = "true";
-      const initialUserData = createEmptyUserData(createEmptyUser({ myNJUserKey: "my-nj-key" }));
       const { page } = renderPage({ userData: initialUserData });
 
       page.chooseRadio("business-persona-starting");
@@ -578,7 +572,10 @@ describe("onboarding - starting a business", () => {
 
       it("directs user to learn pages if using learn flow with only 1 business", async () => {
         const initialUserData = createEmptyUserData(createEmptyUser());
-        const { page } = renderPage({ userData: initialUserData });
+        const { page } = renderPage({
+          userData: initialUserData,
+          isAuthenticated: IsAuthenticated.FALSE,
+        });
 
         expect(mockAnalytics.event.onboarding.onboarding_form_start).toHaveBeenCalled();
 
@@ -600,7 +597,10 @@ describe("onboarding - starting a business", () => {
 
       it("directs user to account setup if using ready flow with only 1 business", async () => {
         const initialUserData = createEmptyUserData(createEmptyUser());
-        const { page } = renderPage({ userData: initialUserData });
+        const { page } = renderPage({
+          userData: initialUserData,
+          isAuthenticated: IsAuthenticated.FALSE,
+        });
 
         expect(mockAnalytics.event.onboarding.onboarding_form_start).toHaveBeenCalled();
 

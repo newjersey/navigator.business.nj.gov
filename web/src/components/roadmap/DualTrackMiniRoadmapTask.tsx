@@ -1,19 +1,21 @@
 import Link from "next/link";
 import type { ReactElement } from "react";
-import { LearnStepIndicator } from "@/components/roadmap/LearnStepIndicator";
+import { DualTrackRoadmapStepIndicator } from "@/components/roadmap/DualTrackRoadmapStepIndicator";
 
 interface Props {
   task: { id: string; name: string };
   active: boolean;
   onTaskClick?: () => void;
   stepNumber: number;
+  isLearnTask?: boolean;
 }
 
-export const LearnMiniRoadmapTask = (props: Props): ReactElement => {
+export const DualTrackMiniRoadmapTask = (props: Props): ReactElement => {
+  const linkPrefix = props.isLearnTask ? "learn" : "tasks";
   return (
     <Link
       className="width-full display-block text-no-underline"
-      href={`/learn/${props.task.id}`}
+      href={`/${linkPrefix}/${props.task.id}`}
       onClick={props.onTaskClick}
     >
       <div
@@ -23,7 +25,7 @@ export const LearnMiniRoadmapTask = (props: Props): ReactElement => {
         data-task={props.task.id}
         data-testid={`mini-roadmap-task-${props.task.id}`}
       >
-        <LearnStepIndicator stepNumber={props.stepNumber} active={props.active} />
+        <DualTrackRoadmapStepIndicator stepNumber={props.stepNumber} active={props.active} />
         <div className="margin-left-5">{props.task.name}</div>
       </div>
     </Link>

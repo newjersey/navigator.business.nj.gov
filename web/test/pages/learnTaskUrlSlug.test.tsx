@@ -1,12 +1,20 @@
-import { getMergedConfig } from "@businessnjgovnavigator/shared";
+import { generateUser, getMergedConfig } from "@businessnjgovnavigator/shared";
+import {
+  generateBusiness,
+  generateProfileData,
+  generateUserDataForBusiness,
+} from "@businessnjgovnavigator/shared/test/factories";
 import type * as materialUi from "@mui/material";
 import { useMediaQuery } from "@mui/material";
-import { fireEvent, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import type { GetStaticPropsContext } from "next";
 import { useRouter } from "next/router";
 import type { ReactNode } from "react";
+import { AuthContext } from "@/contexts/authContext";
+import { IsAuthenticated } from "@/lib/auth/AuthContext";
 import analytics from "@/lib/utils/analytics";
 import LearnTaskPage, { getStaticPaths, getStaticProps } from "@/pages/learn/[taskUrlSlug]";
+import { WithStatefulUserData } from "@/test/mock/withStatefulUserData";
 import { renderWithUserData } from "@/test/render/renderWithUserData";
 
 function mockMaterialUI(): typeof materialUi {
@@ -29,6 +37,9 @@ jest.mock("@/lib/utils/analytics", () => ({
           step_nav_click: jest.fn(),
         },
       },
+      task_back_to_roadmap: {
+        click: jest.fn(),
+      },
     },
   },
 }));
@@ -50,37 +61,68 @@ describe("learn task page", () => {
   });
 
   it("renders CMS content and navigation for the selected step", () => {
-    const learnStep = Config.learnPages.steps[1];
+    const learnStep = Config.dualTrackRoadmap.learnPages.steps[1];
 
-    renderWithUserData(<LearnTaskPage learnStep={learnStep} />);
+    render(
+      <WithStatefulUserData initialUserData={undefined}>
+        <LearnTaskPage learnStep={learnStep} />
+      </WithStatefulUserData>,
+    );
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      `${Config.learnPages.stepText} 2`,
+      `${Config.dualTrackRoadmap.stepText} 2`,
     );
     expect(screen.getByRole("heading", { level: 2, name: learnStep.name })).toBeInTheDocument();
     expect(
       screen.getByText(Config.learnPageFormBusiness.overview.split("\n\n")[0]),
     ).toBeInTheDocument();
-    expect(screen.getByText(Config.learnPages.accountButtonHeading)).toBeInTheDocument();
-    expect(screen.getByText(Config.learnPages.accountButtonText)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: Config.learnPages.previousStepText })).toHaveAttribute(
-      "href",
-      `/learn/${Config.learnPages.steps[0].id}`,
-    );
-    expect(screen.getByRole("link", { name: Config.learnPages.nextStepText })).toHaveAttribute(
-      "href",
-      `/learn/${Config.learnPages.steps[2].id}`,
-    );
+    expect(
+      screen.getByText(Config.dualTrackRoadmap.learnPages.accountButtonHeading),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(Config.dualTrackRoadmap.learnPages.accountButtonText),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: Config.dualTrackRoadmap.previousStepText }),
+    ).toHaveAttribute("href", `/learn/${Config.dualTrackRoadmap.learnPages.steps[0].id}`);
+    expect(
+      screen.getByRole("link", { name: Config.dualTrackRoadmap.nextStepText }),
+    ).toHaveAttribute("href", `/learn/${Config.dualTrackRoadmap.learnPages.steps[2].id}`);
   });
 
   it("sends analytics events when clicking links in sidebar nav", () => {
-    const learnStepThree = Config.learnPages.steps[2];
+    process.env.FEATURE_ENABLE_INTENT_SELECTION_FLOW = "true";
+    const learnStepThree = Config.dualTrackRoadmap.learnPages.steps[2];
+    const userData = generateUserDataForBusiness(
+      generateBusiness({
+        profileData: generateProfileData({
+          businessPersona: "STARTING",
+        }),
+      }),
+      {
+        user: generateUser({
+          myNJUserKey: undefined,
+          onboardedAsLearningUser: true,
+        }),
+      },
+    );
 
-    renderWithUserData(<LearnTaskPage learnStep={learnStepThree} />);
+    render(
+      <AuthContext
+        value={{
+          state: { activeUser: undefined, isAuthenticated: IsAuthenticated.FALSE },
+          dispatch: jest.fn(),
+        }}
+      >
+        <WithStatefulUserData initialUserData={userData}>
+          <LearnTaskPage learnStep={learnStepThree} />
+        </WithStatefulUserData>
+      </AuthContext>,
+    );
 
     const desktopSidebar = screen.getByRole("navigation", { name: "Secondary" });
     const sideNavLinkToStepOne = within(desktopSidebar).getByRole("link", {
-      name: `Step 1 ${Config.learnPages.steps[0].name}`,
+      name: `Step 1 ${Config.dualTrackRoadmap.learnPages.steps[0].name}`,
     });
     expect(sideNavLinkToStepOne).toBeInTheDocument();
 
@@ -89,17 +131,17 @@ describe("learn task page", () => {
     expect(analytics.event.learn_page.click.side_nav_click).toHaveBeenCalledWith(
       3,
       1,
-      Config.learnPages.steps[0].name,
+      Config.dualTrackRoadmap.learnPages.steps[0].name,
     );
   });
 
   it("sends an analytics event when clicking Previous Step link", () => {
-    const learnStepThree = Config.learnPages.steps[2];
+    const learnStepThree = Config.dualTrackRoadmap.learnPages.steps[2];
 
     renderWithUserData(<LearnTaskPage learnStep={learnStepThree} />);
 
     const stepNavLinkPrevious = screen.getByRole("link", {
-      name: Config.learnPages.previousStepText,
+      name: Config.dualTrackRoadmap.previousStepText,
     });
     expect(stepNavLinkPrevious).toBeInTheDocument();
     stepNavLinkPrevious.click();
@@ -107,12 +149,12 @@ describe("learn task page", () => {
   });
 
   it("sends an analytics event when clicking Next Step link", () => {
-    const learnStepThree = Config.learnPages.steps[2];
+    const learnStepThree = Config.dualTrackRoadmap.learnPages.steps[2];
 
     renderWithUserData(<LearnTaskPage learnStep={learnStepThree} />);
 
     const stepNavLinkNext = screen.getByRole("link", {
-      name: Config.learnPages.nextStepText,
+      name: Config.dualTrackRoadmap.nextStepText,
     });
     expect(stepNavLinkNext).toBeInTheDocument();
     stepNavLinkNext.click();
@@ -120,7 +162,7 @@ describe("learn task page", () => {
   });
 
   it("renders the Find NAICS CMS content", () => {
-    const learnStep = Config.learnPages.steps[2];
+    const learnStep = Config.dualTrackRoadmap.learnPages.steps[2];
 
     renderWithUserData(<LearnTaskPage learnStep={learnStep} />);
 
@@ -131,7 +173,7 @@ describe("learn task page", () => {
   });
 
   it("renders the EIN overview and callout CMS content", () => {
-    const learnStep = Config.learnPages.steps[3];
+    const learnStep = Config.dualTrackRoadmap.learnPages.steps[3];
 
     renderWithUserData(<LearnTaskPage learnStep={learnStep} />);
 
@@ -148,7 +190,7 @@ describe("learn task page", () => {
   });
 
   it("renders the register for taxes overview and callout CMS content", () => {
-    const learnStep = Config.learnPages.steps[4];
+    const learnStep = Config.dualTrackRoadmap.learnPages.steps[4];
 
     renderWithUserData(<LearnTaskPage learnStep={learnStep} />);
 
@@ -167,7 +209,7 @@ describe("learn task page", () => {
   });
 
   it("renders the open account CMS content", () => {
-    const learnStep = Config.learnPages.steps[5];
+    const learnStep = Config.dualTrackRoadmap.learnPages.steps[5];
 
     renderWithUserData(<LearnTaskPage learnStep={learnStep} />);
 
@@ -192,16 +234,18 @@ describe("learn task page", () => {
   });
 
   it("only renders next navigation for the first step", () => {
-    renderWithUserData(<LearnTaskPage learnStep={Config.learnPages.steps[0]} />);
+    renderWithUserData(<LearnTaskPage learnStep={Config.dualTrackRoadmap.learnPages.steps[0]} />);
 
     expect(
-      screen.queryByRole("link", { name: Config.learnPages.previousStepText }),
+      screen.queryByRole("link", { name: Config.dualTrackRoadmap.previousStepText }),
     ).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: Config.learnPages.nextStepText })).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: Config.dualTrackRoadmap.nextStepText }),
+    ).toBeInTheDocument();
   });
 
   it("only renders previous navigation for the final step", () => {
-    const finalStep = Config.learnPages.steps.at(-1);
+    const finalStep = Config.dualTrackRoadmap.learnPages.steps.at(-1);
 
     expect(finalStep).toBeDefined();
     if (!finalStep) {
@@ -211,21 +255,21 @@ describe("learn task page", () => {
     renderWithUserData(<LearnTaskPage learnStep={finalStep} />);
 
     expect(
-      screen.getByRole("link", { name: Config.learnPages.previousStepText }),
+      screen.getByRole("link", { name: Config.dualTrackRoadmap.previousStepText }),
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("link", { name: Config.learnPages.nextStepText }),
+      screen.queryByRole("link", { name: Config.dualTrackRoadmap.nextStepText }),
     ).not.toBeInTheDocument();
   });
 
   it("navigates to account setup from the account button", () => {
-    renderWithUserData(<LearnTaskPage learnStep={Config.learnPages.steps[0]} />);
+    renderWithUserData(<LearnTaskPage learnStep={Config.dualTrackRoadmap.learnPages.steps[0]} />);
 
     fireEvent.click(screen.getByTestId("open-account-button"));
 
     expect(analytics.event.learn_page.click.account_setup).toHaveBeenCalledWith(
-      Config.learnPages.steps[0].name,
-      Config.learnPages.accountButtonHeading,
+      Config.dualTrackRoadmap.learnPages.steps[0].name,
+      Config.dualTrackRoadmap.learnPages.accountButtonHeading,
     );
     expect(mockPush).toHaveBeenCalledWith("/account-setup/");
   });
@@ -234,7 +278,7 @@ describe("learn task page", () => {
     const result = await getStaticPaths({});
 
     expect(result).toEqual({
-      paths: Config.learnPages.steps.map((step) => ({
+      paths: Config.dualTrackRoadmap.learnPages.steps.map((step) => ({
         params: { taskUrlSlug: step.id },
       })),
       fallback: false,
@@ -242,7 +286,7 @@ describe("learn task page", () => {
   });
 
   it("returns the matching CMS step from static props", () => {
-    const learnStep = Config.learnPages.steps[2];
+    const learnStep = Config.dualTrackRoadmap.learnPages.steps[2];
     const context: GetStaticPropsContext = {
       params: { taskUrlSlug: learnStep.id },
     };

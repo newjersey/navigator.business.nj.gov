@@ -115,8 +115,6 @@ const OnboardingPage = (props: Props): ReactElement => {
     REQUIRED_SELECT_INTENT: Config.profileDefaults.default.selectIntentAlertText,
   };
 
-  const usingIntentSelection = process.env.FEATURE_ENABLE_INTENT_SELECTION_FLOW === "true";
-
   const {
     FormFuncWrapper,
     onSubmit,
@@ -222,7 +220,7 @@ const OnboardingPage = (props: Props): ReactElement => {
       let currentUserData = updateQueue?.current();
 
       if (protectUpdateQueueAgainstRaceCondition(currentUserData)) {
-        await router.push(ROUTES.dashboard);
+        await router.push(ROUTES.loggedInFlowLandingPage);
         return;
       }
 
@@ -266,7 +264,11 @@ const OnboardingPage = (props: Props): ReactElement => {
           return;
         }
 
-        await router.replace(ROUTES.dashboard);
+        if (currentBusiness.profileData.businessPersona === "OWNING") {
+          await router.replace(ROUTES.dashboard);
+        }
+
+        await router.replace(ROUTES.loggedInFlowLandingPage);
         return;
       } else {
         const queryPage = Number(router.query[QUERIES.page]);
@@ -311,7 +313,7 @@ const OnboardingPage = (props: Props): ReactElement => {
           if (hasEssentialQuestion(queryIndustryId)) {
             setPage({ current: 2, previous: 1 });
           } else {
-            await completeOnboarding(newProfileData, localUpdateQueue, true);
+            await completeOnboarding(newProfileData, localUpdateQueue);
           }
         } else if (querySectorId && sectorQueryParamIsValid(querySectorId)) {
           const newProfileData: ProfileData = {
@@ -323,7 +325,7 @@ const OnboardingPage = (props: Props): ReactElement => {
 
           setProfileData(newProfileData);
           localUpdateQueue?.queueProfileData(newProfileData);
-          await completeOnboarding(newProfileData, localUpdateQueue, true);
+          await completeOnboarding(newProfileData, localUpdateQueue);
         } else if (pageQueryParamIsValid(onboardingFlows, currentBusiness, queryPage)) {
           setPage({ current: queryPage, previous: queryPage - 1 });
         } else if (flowQueryParamIsValid(queryFlow)) {
@@ -368,7 +370,6 @@ const OnboardingPage = (props: Props): ReactElement => {
   const completeOnboarding = async (
     newProfileData: ProfileData,
     updateQueue: UpdateQueue | undefined,
-    goToDashboard?: boolean,
   ): Promise<void> => {
     if (!updateQueue) return;
 
@@ -401,27 +402,36 @@ const OnboardingPage = (props: Props): ReactElement => {
     updateQueue.queue(newUserData);
     await updateQueue.update();
 
-    if (
-      usingIntentSelection &&
-      Object.keys(newUserData.businesses).length === 1 &&
-      !goToDashboard
-    ) {
-      let destination = ROUTES.accountSetup;
-      if (newUserData.user.onboardedAsLearningUser) {
-        destination = ROUTES.learnFlowLandingPage;
-      }
+    if (updateQueue.currentBusiness().profileData.businessPersona === "STARTING") {
+      const intentFlowUserState = {
+        userData: updateQueue.current(),
+        isAuthenticated: state.isAuthenticated,
+      };
 
-      router &&
-        (await router.push({
-          pathname: destination,
-        }));
+      if (isLearnModeUser(intentFlowUserState)) {
+        router &&
+          (await router.push({
+            pathname: ROUTES.learnFlowLandingPage,
+          }));
+      } else if (needsAccountSetup(intentFlowUserState)) {
+        router &&
+          (await router.push({
+            pathname: ROUTES.accountSetup,
+          }));
+      } else {
+        router &&
+          (await router.push({
+            pathname: ROUTES.loggedInFlowLandingPage,
+            query: isAdditionalBusiness
+              ? { [QUERIES.fromAdditionalBusiness]: "true" }
+              : { [QUERIES.fromOnboarding]: "true" },
+          }));
+      }
     } else {
       router &&
         (await router.push({
           pathname: ROUTES.dashboard,
-          query: isAdditionalBusiness
-            ? { [QUERIES.fromAdditionalBusiness]: "true" }
-            : { [QUERIES.fromOnboarding]: "true" },
+          query: { [QUERIES.fromOnboarding]: "true" },
         }));
     }
   };

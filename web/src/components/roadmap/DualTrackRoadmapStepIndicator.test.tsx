@@ -1,19 +1,19 @@
 import { render, screen } from "@testing-library/react";
-import { LearnStepIndicator } from "@/components/roadmap/LearnStepIndicator";
+import { DualTrackRoadmapStepIndicator } from "@/components/roadmap/DualTrackRoadmapStepIndicator";
 
-describe("LearnStepIndicator", () => {
+describe("DualTrackRoadmapStepIndicator", () => {
   it("renders the accessible step number", () => {
-    render(<LearnStepIndicator stepNumber={2} active={false} />);
+    render(<DualTrackRoadmapStepIndicator stepNumber={2} active={false} />);
 
     expect(screen.getByText("Step 2")).toBeInTheDocument();
   });
 
   it("marks an active step", () => {
-    const { rerender } = render(<LearnStepIndicator stepNumber={2} active={true} />);
+    const { rerender } = render(<DualTrackRoadmapStepIndicator stepNumber={2} active={true} />);
 
     expect(screen.getByTestId("learn-step-indicator")).toHaveClass("learn-step-indicator--active");
 
-    rerender(<LearnStepIndicator stepNumber={2} active={false} />);
+    rerender(<DualTrackRoadmapStepIndicator stepNumber={2} active={false} />);
 
     expect(screen.getByTestId("learn-step-indicator")).not.toHaveClass(
       "learn-step-indicator--active",

@@ -14,7 +14,7 @@ describe("FormBusiness", () => {
     useMockBusiness({});
 
     const Config = getMergedConfig();
-    render(<FormBusiness heading={Config.learnPages.steps[1].name} />);
+    render(<FormBusiness heading={Config.dualTrackRoadmap.learnPages.steps[1].name} />);
 
     const icons = screen.getAllByTestId("form-business-callout-icon");
     expect(icons).toHaveLength(3);

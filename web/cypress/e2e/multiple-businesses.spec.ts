@@ -37,7 +37,7 @@ describe("Multiple Businesses [feature] [all] [group2]", () => {
 
   it("adds a second business", () => {
     completeNewBusinessOnboarding();
-    cy.url().should("contain", "/dashboard");
+    cy.url().should("contain", "/tasks");
 
     onDashboardPage.getDropdown().click();
     cy.get('[data-testid="business-title-0"]').should("exist");
@@ -103,7 +103,7 @@ describe("Multiple Businesses [feature] [all] [group2]", () => {
 
   it("exits out of additional business onboarding without saving", () => {
     completeNewBusinessOnboarding();
-    cy.url().should("contain", "/dashboard");
+    cy.url().should("contain", "/tasks");
 
     onDashboardPage.getDropdown().click();
     onDashboardPage.getAddBusinessButtonInDropdown().click();
@@ -121,7 +121,7 @@ describe("Multiple Businesses [feature] [all] [group2]", () => {
 
   it("exits out of additional business onboarding without saving when new business is unsupported", () => {
     completeNewBusinessOnboarding();
-    cy.url().should("contain", "/dashboard");
+    cy.url().should("contain", "/tasks");
 
     onDashboardPage.getDropdown().click();
     onDashboardPage.getAddBusinessButtonInDropdown().click();

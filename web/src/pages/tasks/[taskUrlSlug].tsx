@@ -15,13 +15,13 @@ import type { FormationDbaDisplayContent, Task } from "@businessnjgovnavigator/s
 import type { GetStaticPathsResult, GetStaticPropsResult } from "next";
 import { useRouter } from "next/compat/router";
 import { type ReactElement, useContext, useMemo } from "react";
+import { DualTrackRoadmapSidebarPageLayout } from "@/components/DualTrackRoadmapSidebarPageLayout";
 import { Icon } from "@/components/njwds/Icon";
 import { UnStyledButton } from "@/components/njwds-extended/UnStyledButton";
 import { PageSkeleton } from "@/components/njwds-layout/PageSkeleton";
 import { PageCircularIndicator } from "@/components/PageCircularIndicator";
 import { PageSeo } from "@/components/Seo";
 import { TaskPageSwitchComponent } from "@/components/TaskPageSwitchComponent";
-import { TaskSidebarPageLayout } from "@/components/TaskSidebarPageLayout";
 import { AuthContext } from "@/contexts/authContext";
 import { HousingMunicipalitiesContext } from "@/contexts/housingMunicipalitiesContext";
 import { MunicipalitiesContext } from "@/contexts/municipalitiesContext";
@@ -111,8 +111,8 @@ const TaskPage = (props: Props): ReactElement => {
           showSidebar={!isAnonymousVisitor}
           task={props.task}
         >
-          <TaskSidebarPageLayout
-            task={props.task}
+          <DualTrackRoadmapSidebarPageLayout
+            taskId={props.task.urlSlug}
             belowBoxComponent={renderNextAndPreviousButtons()}
             hideMiniRoadmap={isAnonymousVisitor}
             showBackButton={!isAnonymousVisitor}
@@ -126,7 +126,7 @@ const TaskPage = (props: Props): ReactElement => {
                 roadmap={roadmap}
               />
             )}
-          </TaskSidebarPageLayout>
+          </DualTrackRoadmapSidebarPageLayout>
         </PageSkeleton>
       </HousingMunicipalitiesContext.Provider>
     </MunicipalitiesContext.Provider>

@@ -10,8 +10,10 @@ import analytics from "@/lib/utils/analytics";
 
 export const StartingBusinessIntent = <T,>(props: FormContextFieldProps<T>): ReactElement => {
   const { Config } = useConfig();
-  const [isLearningBusiness] = useState<boolean | undefined>(undefined);
   const { userData, updateQueue } = useUserData();
+  const [isLearningBusiness] = useState<boolean | undefined>(
+    userData?.user.onboardedAsLearningUser ?? undefined,
+  );
 
   const { RegisterForOnSubmit, setIsValid } = useFormContextFieldHelpers(
     "onboardedAsLearningUser",
@@ -29,11 +31,13 @@ export const StartingBusinessIntent = <T,>(props: FormContextFieldProps<T>): Rea
     setIsValid(true);
     const value = event.target.value === "true";
     analytics.event.onboarding.business_intent_radio_select(value ? "learning" : "ready");
-    await updateQueue
-      ?.queueUser({
-        onboardedAsLearningUser: value,
-      })
-      .update();
+    if (userData?.user.onboardedAsLearningUser === undefined) {
+      await updateQueue
+        ?.queueUser({
+          onboardedAsLearningUser: value,
+        })
+        .update();
+    }
   };
 
   useEffect(() => {
